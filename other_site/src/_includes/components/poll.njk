@@ -1,0 +1,97 @@
+<div class="flex w-full text-gray-900 dark:text-gray-400">
+  <div class="w-full bg-white dark:bg-gray-700 rounded shadow-lg p-8 md:max-w-lg md:mx-auto">
+      <form name="interest" class="mb-4 md:flex md:flex-wrap md:justify-between" action="/poll/success" method="post"  netlify netlify-honeypot="do-not-use">
+      <h1>Attendance Estimation Poll</h1>
+      <div class="flex flex-col mb-4 md:w-full">
+        <p>The first Fluidity Forum will be in Detroit, Michigan, USA, in <s>mid-to-late</s> 2023. [Update: September 22-24] Imagine you are in 2023 right now, assume nothing unexpected has happened and the unknown factors worked out:</p>
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400" for="likelihood">How likely are you to attend?</label>
+        <select class="border py-2 px-3 text-grey-darkest md:mr-2" name="likelihood" id="likelihood" required>
+          <option disabled selected value> -- select an option -- </option>
+          <option>Almost completely certain</option>
+          <option>Probably</option>
+          <option>It could go equally either way</option>
+          <option>Maybe but probably not</option>
+          <option>Definitely not</option>
+        </select>
+        <p class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">That's it, that was the only required question. We would appreciate you answering more questions, if you want to. Or <a href="#submit-button">skip to the Submit button</a>.</p>
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400" for="country">What country do you live in?</label>
+        <input class="border py-2 px-3 text-grey-darkest md:mr-2" type="text" name="country" id="country">
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400" for="city">What major metropolitan area are you closest to, and in which state or province (if applicable)?</label>
+        <input class="border py-2 px-3 text-grey-darkest md:mr-2" type="text" name="city" id="city">
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400" for="creator">Do you create a blog, podcast, or other organized form of online content?</label>
+        <select class="border py-2 px-3 text-grey-darkest md:mr-2" name="creator" id="creator">
+          <option disabled selected value> -- select an option -- </option>
+          <option>No</option>
+          <option>Yes</option>
+          <option>Kind of/it's complicated</option>
+        </select>
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <h3>Which of these do you read, listen to, tell others about, or participate in?</h3>
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="davidchapman"><input type="checkbox" name="davidchapman" id="davidchapman"/> Meaningness / In The Cells Of The Eggplant / Vividness.live / Buddhism For Vampires (David Chapman)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="acx"><input type="checkbox" name="acx" id="acx"/> Astral Codex Ten (Scott Alexander)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="ribbonfarm"><input type="checkbox" name="ribbonfarm" id="ribbonfarm"/> Ribbonfarm (Venkatesh Rao, Sarah Perry)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="lesswrong"><input type="checkbox" name="lesswrong" id="lesswrong"/> Less Wrong</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="everythingstudies"><input type="checkbox" name="everythingstudies" id="everythingstudies"/> Everything Studies (John Nerst)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="frameproblems"><input type="checkbox" name="frameproblems" id="frameproblems"/> Frame Problems (Jake Orthwein)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="desystemize"><input type="checkbox" name="desystemize" id="desystemize"/> Desystemize (Collin Lysford)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="thestoa"><input type="checkbox" name="thestoa" id="thestoa"/> The Stoa</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="interintellect"><input type="checkbox" name="interintellect" id="interintellect"/> Interintellect</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="expandingawareness"><input type="checkbox" name="expandingawareness" id="expandingawareness"/> Expanding Awareness (Michael Ashcroft)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="tisso"><input type="checkbox" name="tisso" id="tisso"/> tis.so</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="theviewfromhell"><input type="checkbox" name="theviewfromhell" id="theviewfromhell"/> The View From Hell (Sarah Perry)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="thesequences"><input type="checkbox" name="thesequences" id="thesequences"/> The Sequences (Eliezer Yudkowsky)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="putanumonit"><input type="checkbox" name="putanumonit" id="putanumonit"/> PutANumOnIt (Yashkaf)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="bismarckbrief"><input type="checkbox" name="bismarckbrief" id="bismarckbrief"/> Bismarck Brief (Samo Burja)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="johnrobb"><input type="checkbox" name="johnrobb" id="johnrobb"/> Global Guerrillas Report (John Robb)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="evolvingground"><input type="checkbox" name="evolvingground" id="evolvingground"/> Evolving Ground/Vajrayana Now (Charlie Awbery, Jared Janes)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="buddhistgeeks"><input type="checkbox" name="buddhistgeeks" id="buddhistgeeks"/> Buddhist Geeks (Vince Fakhoury Horn, Emily West Horn et al)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="makingsense"><input type="checkbox" name="makingsense" id="makingsense"/> Making Sense (Sam Harris)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="gwern"><input type="checkbox" name="gwern" id="gwern"/> Gwern.net (Gwern Branwen)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="lastpsychiatrist"><input type="checkbox" name="lastpsychiatrist" id="lastpsychiatrist"/> The Last Psychiatrist (Edward Teach)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="hotelconcierge"><input type="checkbox" name="hotelconcierge" id="hotelconcierge"/> hotelconcierge</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="metamoderna"><input type="checkbox" name="metamoderna" id="metamoderna"/> Metamoderna (Hanzi Freinacht)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="knowingless"><input type="checkbox" name="knowingless" id="knowingless"/> Knowingless (Aella)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="rebelwisdom"><input type="checkbox" name="rebelwisdom" id="rebelwisdom"/> Rebel Wisdom</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="hazardoustimes"><input type="checkbox" name="hazardoustimes" id="hazardoustimes"/> Hazardous Times (Hazard Spence)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="compassrose"><input type="checkbox" name="compassrose" id="compassrose"/> Compass Rose (Ben Hoffman)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="suspendedreason"><input type="checkbox" name="suspendedreason" id="suspendedreason"/> Suspended Reason</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="rivalvoices"><input type="checkbox" name="rivalvoices" id="rivalvoices"/> Rival Voices</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="samzdat"><input type="checkbox" name="samzdat" id="samzdat"/> sam[ ]zdat (Lou Keep)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="overthinkingeverything"><input type="checkbox" name="overthinkingeverything" id="overthinkingeverything"/> Overthinking Everything (David R MacIver)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="sarahconstantin"><input type="checkbox" name="sarahconstantin" id="sarahconstantin"/> Sarah Constantin</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="jordanhall"><input type="checkbox" name="jordanhall" id="jordanhall"/> Jordan Hall</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="voiceswithvervaeke"><input type="checkbox" name="voiceswithvervaeke" id="voiceswithvervaeke"/> Voices With Vervaeke (John Vervaeke)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="consilienceproject"><input type="checkbox" name="consilienceproject" id="consilienceproject"/> The Concilience Project (Daniel Schmactenberger, Zach Stein et al)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="jimrutt"><input type="checkbox" name="jimrutt" id="jimrutt"/> The Jim Rutt Show</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="clearerthinking"><input type="checkbox" name="clearerthinking" id="clearerthinking"/> Clearer Thinking (Spencer Greenberg)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="zvi"><input type="checkbox" name="zvi" id="zvi"/> Don't Worry About The Vase (Zvi Mowshowitz)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="decodingthegurus"><input type="checkbox" name="decodingthegurus" id="decodingthegurus"/> Decoding The Gurus (Chris Kavanagh, Matt Browne)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="waitbutwhy"><input type="checkbox" name="waitbutwhy" id="waitbutwhy"/> Wait But Why (Tim Urban)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="tpot"><input type="checkbox" name="tpot" id="tpot"/> TPOT (This Part Of Twitter)</label>
+        <label class="mb-2 text-lg text-grey-darkest dark:text-gray-400" for="fluidity"><input type="checkbox" name="fluidity" id="fluidity"/> Fluidity Audiobooks/UNSONG Audiobook</label>
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 font-bold text-lg text-grey-darkest dark:text-gray-400" for="other">What is one thing that's not on that list, that most belongs on it?</label>
+        <input class="border py-2 px-3 text-grey-darkest md:mr-2" type="text" name="other" id="other">
+        <p class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">A blog, newsletter, podcast, YouTube channel, or online community related to our topics.</p>
+      </div>
+      <div>
+        <button class="submit-button block bg-green-600 hover:bg-blue-600 text-white uppercase text-lg mx-auto p-4 rounded" type="submit">
+          Submit Poll
+        </button>
+      </div>
+      </form>
+      <iframe src="https://fluidity.substack.com/embed" width="100%" height="320" style="border:1px solid #EEE; background:white;" frameborder="0" scrolling="no"></iframe>
+  </div>
+</div>
+<script>
+</script>

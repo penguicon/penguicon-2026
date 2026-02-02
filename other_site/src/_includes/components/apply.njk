@@ -1,0 +1,208 @@
+<div class="flex w-full text-gray-900 dark:text-gray-400">
+  <div class="w-full bg-white dark:bg-gray-700 rounded shadow-lg p-8 max-w-3xl lg:max-w-4xl mx-auto">
+    <form name="apply" class="mb-4 md:flex md:flex-wrap md:justify-between" action="/apply/success" method="post" netlify
+      netlify-honeypot="do-not-use">
+      <div class="flex flex-col mb-4 md:full">
+        <p>The fourth Fluidity Forum will be in Detroit, Michigan, USA,
+          6PM Thursday September 17 through 4PM Sunday September 20, 2026!
+        </p>
+        <table id="price-info" class="mb-4" style="width:auto; margin-left:auto; margin-right:auto; border-collapse:collapse;">
+          <thead>
+            <tr>
+              <th style="white-space:nowrap; padding:0.5em 1em;">Price Increase Date</th>
+              <th style="white-space:nowrap; padding:0.5em 1em;">Lodging Included</th>
+              <th style="white-space:nowrap; padding:0.5em 1em;">No Lodging</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="white-space:nowrap; padding:0.5em 1em;">October 1</td>
+              <td style="white-space:nowrap; padding:0.5em 1em;">$310</td>
+              <td style="white-space:nowrap; padding:0.5em 1em;">$220</td>
+            </tr>
+            <tr>
+              <td style="white-space:nowrap; padding:0.5em 1em;">December 1</td>
+              <td style="white-space:nowrap; padding:0.5em 1em;">$325</td>
+              <td style="white-space:nowrap; padding:0.5em 1em;">$225</td>
+            </tr>
+            <tr>
+              <td style="white-space:nowrap; padding:0.5em 1em;">March 1</td>
+              <td style="white-space:nowrap; padding:0.5em 1em;">$350</td>
+              <td style="white-space:nowrap; padding:0.5em 1em;">$250</td>
+            </tr>
+            <tr>
+              <td style="white-space:nowrap; padding:0.5em 1em;">June 1</td>
+              <td style="white-space:nowrap; padding:0.5em 1em;">$400</td>
+              <td style="white-space:nowrap; padding:0.5em 1em;">$275</td>
+            </tr>
+            <tr>
+              <td style="white-space:nowrap; padding:0.5em 1em;">September 1</td>
+              <td style="white-space:nowrap; padding:0.5em 1em;">$450</td>
+              <td style="white-space:nowrap; padding:0.5em 1em;">$300</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          <a href="#assistance">Financial assistance is available.</a>
+        </p>
+        <p style="background-color: blanchedalmond">
+          If you already had an application accepted for a previous Fluidity Forum, 
+          please use <a href="/reapply">the short form</a>.
+        </p>
+        <p>
+          <a href="/application-examples">Here are two example responses to this form</a> if you need them.
+          </p>
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400" for="applicant-name">
+          What's your name?
+        </label>
+        <input class="border py-2 px-3 text-grey-darkest md:mr-2" type="text" name="applicant-name" id="applicant-name"
+          required>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          Required
+        </p>
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400"
+          for="applicant-email">What's your email address?</label>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          We'll send the response to this address.
+        </p>
+        <input class="border py-2 px-3 text-grey-darkest md:mr-2" type="text" name="applicant-email"
+          id="applicant-email" required>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          Required
+        </p>
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400"
+          for="applicant-twitter">What's the username where we can find you on one of your social media accounts?</label>
+        <input class="border py-2 px-3 text-grey-darkest md:mr-2" type="text" name="applicant-twitter"
+          id="applicant-twitter">
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          Optional
+        </p>
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400"
+          for="applicant-get-from">What do you hope to get out of Fluidity Forum?</label>
+        <textarea class="border py-2 px-3 text-grey-darkest md:mr-2" type="text" name="applicant-get-from"
+          id="applicant-get-from"></textarea>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          Optional
+        </p>
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400"
+          for="applicant-bring-to">What would you like to create and bring to Fluidity Forum?</label>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          We ask each attendee to contribute something. It could be almost any form of creative participation, even 
+          if it's surprising or different. Give a presentation; Run a workshop; Bring your own homemade kombucha; 
+          Perform music; Exhibit an interactive art installation; Exhibit a “scent bar”; Bring and demo an EEG 
+          machine; etc. Bonus points if you relate it to our <a href="/glossary" target="_blank">list of topics</a> 
+          in some way. Or you can volunteer for Fluidity Forum: see the <a href="/volunteer" target="_blank">list of tasks</a>.
+        </p>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          Describe what kind of thing it is. You can add or edit details later over email.
+        </p>
+        <textarea class="border py-2 px-3 text-grey-darkest md:mr-2" name="applicant-bring-to" id="applicant-bring-to"
+          required></textarea>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          Required - up to 700 characters</p>
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400"
+          for="applicant-city">What major city are you closest to? (Also please provide state/province if applicable,
+          &amp; country)</label>
+        <input class="border py-2 px-3 text-grey-darkest md:mr-2" type="text" name="applicant-city" id="applicant-city">
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          Optional
+        </p>
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400" for="applicant-projects">
+          What projects are you working on? What are your specific interests or focus if any? Or to put it another way,
+          what's your deal?
+        </label>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          It's okay to be a polymath autodidact dillettante, but if so, just pick one or two of your projects for this
+          response.</p>
+        <textarea class="border py-2 px-3 text-grey-darkest md:mr-2" name="applicant-projects" id="applicant-projects"
+          maxlength="700"></textarea>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          Optional - up to 700 characters</p>
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400" for="applicant-about">
+          What else would you like to tell us about yourself?
+        </label>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          This is especially important if you left some of the optional fields blank.</p>
+        <textarea class="border py-2 px-3 text-grey-darkest md:mr-2" name="applicant-about" id="applicant-about"
+          maxlength="700"></textarea>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          Optional - up to 700 characters</p>
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400"
+          for="applicant-finances" id="assistance">Assistance Discounts</label>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          If the <a href="https://fluidity.substack.com/p/registration-plan-for-fluidity-forum#%C2%A7rates" target="_blank">registration
+          cost</a> makes you significantly less likely to attend in your circumstances, or if it leaves you with so 
+          little money left over for emergencies that you are likely to regret attending, please ask for an assistance 
+          discount. The number and size of discounts will depend on how many attendees provide extra to help.
+        </p>
+        <select class="border py-2 px-3 text-grey-darkest md:mr-2" name="applicant-finances" id="applicant-finances">
+          <option disabled selected value> -- select an option -- </option>
+          <option>I need a discount on registration to attend</option>
+          <option>I would like to provide extra to help someone else attend</option>
+          <option>Neither</option>
+        </select>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          Optional
+        </p>
+      </div>
+      <div class="flex flex-col mb-4 md:full">
+        <label class="mb-2 tracking-wide font-bold text-lg text-grey-darkest dark:text-gray-400" for="applicant-expectations">
+          <a href="/vision/#how-we-measure-success" target="_blank">In the "How We Measure Success" part of the Vision page, we briefly outlined five expectations.</a> Please confirm you've read them. What do you think of them?
+        </label>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          If there's something about them you need clarification on, we can answer your questions.</p>
+        <textarea class="border py-2 px-3 text-grey-darkest md:mr-2" name="applicant-expectations" id="applicant-expectations"
+          maxlength="700" required></textarea>
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          Required</p>
+      </div>
+      <div id="submit-section">
+        <p
+          class="block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full">
+          In the next few days, expect an email confirming that we received your application. You can reach us at
+          contact@fluidityforum.org.
+        </p>
+        <button
+          class="submit-button block bg-green-600 hover:bg-blue-600 text-white uppercase text-lg mx-auto p-4 rounded"
+          type="submit">
+          Submit Application
+        </button>
+      </div>
+    </form>
+    <iframe src="https://fluidity.substack.com/embed" width="100%" height="320"
+      style="border:1px solid #EEE; background:white;" frameborder="0" scrolling="no"></iframe>
+  </div>
+</div>

@@ -1,0 +1,221 @@
+.form-chip-qty-input{
+  /* Slightly wider so 00.00 is not clipped */
+  width: 64px;
+  max-width: 72px;
+  min-width: 56px;
+  display: inline-block;
+  margin: 0 6px;
+  padding: 2px 6px;
+  font-size: 0.85em;
+  text-align: right;
+  border: 1px solid var(--color-border, #d1d5db);
+  border-radius: 4px;
+}
+
+/* Dirty visual for per-person amount inputs */
+.form-chip-qty-input.dirty:not(.is-invalid),
+.form-chip-qty-input.is-dirty:not(.is-invalid) {
+  border-color: var(--dirty-accent, #d97706);
+  box-shadow: inset 4px 0 0 0 var(--dirty-accent, #d97706);
+  background:#fff;
+  color:#111827;
+}
+.form-chip-unit{
+  margin-right: 6px;
+  color: var(--color-text-secondary, #666);
+  font-size: 0.85em;
+}
+/* Menu Plan Component Styles */
+
+/* Main container styles - Mobile First */
+.menuplan-container {
+  @apply flex w-full px-4 py-2;
+}
+
+.menuplan-wrapper {
+  @apply w-full bg-white dark:bg-gray-700 rounded-lg shadow-lg p-4 mx-auto;
+  /* Mobile first: smaller padding, full width */
+}
+
+/* Larger screens */
+@media (min-width: 640px) {
+  .menuplan-container {
+    @apply px-6 py-4;
+  }
+  
+  .menuplan-wrapper {
+  @apply p-6 max-w-3xl;
+  }
+}
+
+@media (min-width: 768px) {
+  .menuplan-wrapper {
+  @apply p-8 max-w-4xl;
+  }
+}
+
+/* Login section styles - Mobile First */
+.menuplan-login {
+  @apply flex flex-col mb-6 w-full;
+}
+
+.menuplan-login-text {
+  @apply block mt-1 text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-sm w-full mb-4;
+  line-height: 1.5;
+}
+
+.menuplan-access-input {
+  @apply border py-3 px-4 text-gray-800 w-full rounded-lg text-base mb-4;
+  min-height: 44px; /* iOS recommended touch target */
+  border-color: #d1d5db;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.menuplan-access-input:focus {
+  @apply outline-none ring-2 ring-blue-500 border-blue-500;
+}
+
+.menuplan-submit-button {
+  @apply block bg-green-600 hover:bg-blue-600 text-white font-semibold text-base mx-auto py-3 px-6 rounded-lg w-full;
+  min-height: 44px;
+  transition: background-color 0.2s ease;
+}
+
+/* Larger screens */
+@media (min-width: 640px) {
+  .menuplan-login-text {
+    @apply text-sm;
+  }
+  
+  .menuplan-access-input {
+    @apply py-2 px-3 text-sm;
+    min-height: auto;
+  }
+  
+  .menuplan-submit-button {
+    @apply text-lg py-4 px-8 w-auto;
+  }
+}
+
+/* Alert styles - Mobile First */
+.menuplan-alert {
+  @apply hidden mt-3 p-4 rounded-lg text-sm;
+  border-width: 1px;
+  line-height: 1.5;
+}
+
+.menuplan-alert.show {
+  @apply block;
+}
+
+.menuplan-alert.error {
+  @apply text-red-800 bg-red-100 border-red-300 dark:text-red-300 dark:bg-red-900 dark:border-red-600;
+}
+
+.menuplan-alert.success {
+  @apply text-green-800 bg-green-100 border-green-300 dark:text-green-300 dark:bg-green-900 dark:border-green-600;
+}
+
+.menuplan-alert.warning {
+  @apply text-yellow-800 bg-yellow-100 border-yellow-300 dark:text-yellow-300 dark:bg-yellow-900 dark:border-yellow-600;
+}
+
+.menuplan-alert.info {
+  @apply text-blue-800 bg-blue-100 border-blue-300 dark:text-blue-300 dark:bg-blue-900 dark:border-blue-600;
+}
+
+/* Default alert styling */
+.menuplan-alert:not(.error):not(.success):not(.warning):not(.info) {
+  @apply text-blue-800 bg-blue-100 border-blue-300 dark:text-blue-300 dark:bg-blue-900 dark:border-blue-600;
+}
+
+/* Larger screens */
+@media (min-width: 640px) {
+  .menuplan-alert {
+    @apply mt-2 p-3 text-xs;
+  }
+}
+
+/* Inline alert inside a meal card */
+.meal-card-alert {
+  @apply mt-2 p-2 text-sm rounded;
+  border-left-width: 4px;
+}
+
+.meal-card-alert.warning {
+  @apply bg-yellow-100 text-yellow-800 border-yellow-400 dark:bg-yellow-900 dark:text-yellow-200 dark:border-yellow-600;
+}
+
+.meal-card-alert.error {
+  @apply bg-red-100 text-red-800 border-red-400 dark:bg-red-900 dark:text-red-200 dark:border-red-600;
+}
+
+.meal-card-alert.success {
+  @apply bg-green-100 text-green-800 border-green-400 dark:bg-green-900 dark:text-green-200 dark:border-green-600;
+}
+
+.meal-card-alert.info {
+  @apply bg-blue-100 text-blue-800 border-blue-400 dark:bg-blue-900 dark:text-blue-200 dark:border-blue-600;
+}
+
+/* Loading states and spinners */
+.menuplan-loading {
+  @apply hidden mt-2 p-3 rounded border border-blue-300 bg-blue-50 text-blue-800 dark:bg-blue-900 dark:text-blue-300 dark:border-blue-600;
+}
+
+.menuplan-loading.show {
+  @apply flex items-center;
+}
+
+.menuplan-spinner {
+  @apply inline-block w-4 h-4 mr-2 border-2 border-blue-600 border-t-transparent rounded-full animate-spin dark:border-blue-300;
+}
+
+/* Button loading states */
+.menuplan-submit-button:disabled {
+  @apply opacity-60 cursor-not-allowed;
+}
+
+.menuplan-submit-button.loading {
+  @apply relative overflow-hidden;
+}
+
+.menuplan-submit-button.loading::after {
+  content: '';
+  @apply absolute inset-0 bg-blue-600 bg-opacity-20 animate-pulse;
+}
+
+/* Main menuplan section styles - Mobile First */
+.menuplan-main {
+  @apply hidden;
+}
+
+.menuplan-main.show {
+  @apply block;
+}
+
+/* Dark mode specific adjustments - switched to class-based .dark for manual toggle */
+.dark .menuplan-access-input { @apply text-white bg-gray-800 border-gray-600; }
+.dark .menuplan-access-input:focus { @apply border-blue-400 ring-blue-400; }
+
+/* Touch-friendly enhancements for mobile */
+@media (hover: none) and (pointer: coarse) {
+  .menuplan-submit-button {
+    min-height: 48px; /* Larger touch target on mobile */
+  }
+  
+  .menuplan-access-input {
+    min-height: 48px;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .menuplan-access-input {
+    border-width: 2px;
+  }
+  
+  .menuplan-submit-button {
+    border: 2px solid currentColor;
+  }
+}

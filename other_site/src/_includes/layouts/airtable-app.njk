@@ -1,0 +1,45 @@
+---
+layout: layouts/base.njk
+---
+{% if staffAccess %}
+<script src="{{ 'staffAccessGate.js' | assetPath }}"></script>
+<div class="form-container">
+	<div class="form-wrapper w-full max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-auto">
+		<div id="staff-access-login" class="form-login">
+			<p class="form-login-text">Enter the staff access code to continue.</p>
+			<input class="form-access-input" type="text" id="staff-access-code" maxlength="20" placeholder="Staff access code" autocomplete="off" />
+			<button class="form-submit-button" id="staff-access-btn">Unlock</button>
+			<div id="staff-access-alert" class="form-alert"></div>
+			<div id="staff-access-loading" class="form-loading">
+				<div class="form-spinner"></div>
+				<span>Validating access code...</span>
+			</div>
+		</div>
+	</div>
+</div>
+<div id="staff-access-secure" style="display:none">
+	{# Top wrapper for page content (headings, intro text) — keep padding on mobile #}
+	<div class="prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none mt-8 px-4 md:px-6 lg:px-8">
+		{% if content %}
+			{{ content | safe }}
+		{% endif %}
+	</div>
+
+	{# Separate wrapper for the component (forms/dashboards) — edge-to-edge on mobile #}
+	<div class="px-0 md:px-6 lg:px-8">
+		{% include "components/" + page.fileSlug + ".njk" ignore missing %}
+	</div>
+</div>
+{% else %}
+{# Top wrapper for page content (headings, intro text) — keep padding on mobile #}
+<div class="prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none mt-8 px-4 md:px-6 lg:px-8">
+	{% if content %}
+		{{ content | safe }}
+	{% endif %}
+</div>
+
+{# Separate wrapper for the component (forms/dashboards) — edge-to-edge on mobile #}
+<div class="px-0 md:px-6 lg:px-8">
+	{% include "components/" + page.fileSlug + ".njk" ignore missing %}
+</div>
+{% endif %}

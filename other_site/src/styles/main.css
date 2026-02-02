@@ -1,0 +1,1106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: 'Source Serif Pro', Georgia, serif;
+  line-height: 1.6;
+  font-size: 17px;
+  color: #2d2d2d;
+  background: #fdfdfd;
+}
+
+h1, h2, h3 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+main {
+  @apply container mx-auto px-4;
+}
+
+h1, h2, h3, h4 {
+  @apply font-bold;
+}
+
+h1 {
+  @apply text-2xl;
+}
+
+h2 {
+  @apply text-xl;
+}
+
+h3 {
+  @apply text-lg;
+}
+
+h4 {
+  @apply text-base;
+}
+
+/* ---------------------------------------------
+   Dirty ("needs save") state design refresh
+   - Subtle, non-error accent (amber border-left bar / inset)
+   - Keeps .dirty for backward compatibility; new preferred class .is-dirty
+   - No background wash so it won't compete with future validation (error) styles
+   - Dark mode uses slightly brighter shade for contrast
+   --------------------------------------------- */
+:root {
+  --dirty-accent: #d97706; /* amber 600 */
+  --dirty-accent-dark: #f59e0b; /* amber 500 (brighter against dark bg) */
+  --dirty-chip-bg: rgba(217,119,6,0.08);
+  --dirty-outline: rgba(217,119,6,0.4);
+}
+
+h1, h2 {
+  margin-top: 2rem;
+}
+
+h1, h2, h3, h4, p {
+  margin-bottom: 1rem;
+}
+
+a {
+  @apply underline;
+  color: #457b9d;
+}
+
+li:not(.inline) {
+  margin-left: 1rem;
+  margin-bottom: 1rem;
+}
+
+ol li {
+  list-style-type: decimal;
+}
+
+ul li {
+  list-style-type: disc;
+}
+
+li img {
+  width: 100px;
+  float: left;
+  margin-right: 10px;
+}
+
+img, svg, video, canvas, audio, iframe, embed, object {
+  margin-bottom: 1rem;
+}
+
+.bg-lightBackground {
+  @apply bg-white;
+}
+
+.text-lightText {
+  @apply text-black;
+}
+
+.dark:bg-darkBackground {
+  @apply bg-gray-900;
+}
+
+.dark:text-darkText {
+  @apply text-white;
+}
+
+hr {
+  margin-bottom: 1rem;
+  color: rgba(69, 123, 157, 0.3);
+  border-color: rgba(69, 123, 157, 0.3);
+}
+
+blockquote {
+  @apply border-l-4 border-gray-300 pl-4 italic text-gray-700;
+}
+
+.dark blockquote {
+  @apply border-gray-600 text-gray-300;
+}
+
+.glossary-entry {
+  border-left: 4px solid #b3e5fc;
+  padding-left: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.glossary-entry:hover {
+  background-color: #f9f9f9;
+  border-left-color: #4fc3f7;
+  transition: border-left-color 0.2s ease;
+}
+
+.meta-insertion {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+/* Tooltip styles for dashboard field descriptions */
+.tooltip-container,
+.form-tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-trigger,
+.form-tooltip-trigger {
+  transition: all 0.2s ease;
+}
+
+.tooltip-trigger:hover,
+.form-tooltip-trigger:hover {
+  background-color: #3b82f6;
+  color: white;
+  transform: scale(1.1);
+}
+
+.tooltip-content,
+.form-tooltip-content {
+  visibility: hidden;
+  opacity: 0;
+  position: fixed;
+  bottom: auto;
+  top: auto;
+  left: 0;
+  right: 0;
+  background-color: #1f2937;
+  color: white;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: normal;
+  white-space: normal;
+  z-index: 1000;
+  margin: 0 auto;
+  max-width: 100%;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.tooltip-content::after,
+.form-tooltip-content::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--arrow-left, 50px);
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #1f2937 transparent transparent transparent;
+}
+
+.tooltip-container:hover .tooltip-content,
+.form-tooltip-container:hover .form-tooltip-content {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* API Form Component Styles */
+
+/* Main container styles */
+.form-container {
+  @apply flex w-full;
+}
+
+.form-wrapper {
+  /* Mobile-first: no extra horizontal spacing by default; no shadow on mobile */
+  @apply w-full bg-white dark:bg-gray-700 rounded p-0 mx-0;
+}
+
+/* Login section styles */
+.form-login {
+  @apply flex flex-col mb-4 md:w-full;
+}
+
+.form-login-text {
+  @apply block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full;
+}
+
+.form-access-input {
+  @apply border py-2 px-3 text-gray-800 md:mr-2;
+}
+
+.form-submit-button {
+  @apply block bg-green-600 hover:bg-blue-600 text-white uppercase text-lg mx-auto p-4 rounded;
+}
+
+.form-alert {
+  @apply hidden text-red-500 mt-2;
+}
+
+.form-alert.show {
+  @apply block;
+}
+
+/* Loading states and spinners */
+.form-loading {
+  @apply hidden mt-2 p-3 rounded border border-blue-300 bg-blue-50 text-blue-800 dark:bg-blue-900 dark:text-blue-300 dark:border-blue-600;
+}
+
+.form-loading.show {
+  @apply flex items-center;
+}
+
+.form-spinner {
+  @apply inline-block w-4 h-4 mr-2 border-2 border-blue-600 border-t-transparent rounded-full animate-spin dark:border-blue-300;
+}
+
+/* Button loading states */
+.form-submit-button:disabled,
+.form-save-button:disabled {
+  @apply opacity-60 cursor-not-allowed;
+}
+
+.form-submit-button.loading,
+.form-save-button.loading {
+  @apply relative overflow-hidden;
+}
+
+.form-submit-button.loading::after,
+.form-save-button.loading::after {
+  content: '';
+  @apply absolute inset-0 bg-blue-600 bg-opacity-20 animate-pulse;
+}
+
+/* Field loading states */
+.form-field.loading {
+  @apply relative opacity-75;
+}
+
+.form-field.loading::after {
+  content: '';
+  @apply absolute inset-0 bg-gray-100 bg-opacity-50 animate-pulse dark:bg-gray-800;
+}
+
+/* Skeleton loading for form fields */
+.form-skeleton {
+  @apply animate-pulse bg-gray-200 rounded dark:bg-gray-600;
+}
+
+.form-skeleton-text {
+  @apply h-4 bg-gray-200 rounded dark:bg-gray-600 mb-2;
+}
+
+.form-skeleton-input {
+  @apply h-10 bg-gray-200 rounded dark:bg-gray-600;
+}
+
+/* Main dashboard section styles */
+.form-main {
+  @apply flex flex-col mb-4 md:w-full;
+  display: none;
+}
+/* Utility: hidden */
+.hidden { display: none !important; }
+
+.form-main.show {
+  display: block;
+}
+
+.form-directory {
+  @apply mb-6 mt-4 rounded border border-gray-200 bg-gray-50 p-4;
+}
+
+.form-directory-title {
+  @apply text-xs uppercase tracking-wide text-gray-600 font-semibold mb-2;
+}
+
+.form-directory-links {
+  @apply flex flex-wrap gap-3;
+}
+
+.form-directory-link {
+  @apply text-sm font-medium;
+}
+
+.form-section {
+  scroll-margin-top: 6rem;
+}
+
+.form-section-title {
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.dark .form-directory {
+  @apply bg-gray-800 border-gray-600;
+}
+
+.dark .form-directory-title {
+  @apply text-gray-300;
+}
+
+.dark .form-directory-link {
+  @apply text-blue-300;
+}
+
+.sleep-preference-order {
+  @apply mb-4 rounded border border-blue-200 bg-blue-50 p-4;
+}
+
+.sleep-preference-header {
+  @apply text-sm font-semibold uppercase tracking-wide text-blue-900 mb-1;
+}
+
+.sleep-preference-help {
+  @apply text-xs text-blue-800 mb-3;
+}
+
+.sleep-preference-list {
+  @apply flex flex-wrap gap-3;
+}
+
+.sleep-preference-item {
+  @apply flex flex-col items-center gap-2 rounded bg-white border border-blue-100 px-3 py-2 min-w-[8rem];
+}
+
+.sleep-preference-label {
+  @apply text-sm font-medium text-gray-800;
+}
+
+.sleep-preference-position {
+  @apply text-xs uppercase tracking-wide text-blue-700;
+}
+
+.sleep-preference-actions {
+  @apply flex gap-2;
+}
+
+.sleep-preference-button {
+  @apply text-xs uppercase tracking-wide border border-blue-300 text-blue-700 rounded px-2 py-1 hover:bg-blue-100;
+}
+
+.sleep-preference-button:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.dark .sleep-preference-order {
+  @apply border-blue-900 bg-gray-800;
+}
+
+.dark .sleep-preference-header {
+  @apply text-blue-200;
+}
+
+.dark .sleep-preference-help {
+  @apply text-blue-300;
+}
+
+.dark .sleep-preference-item {
+  @apply bg-gray-900 border-blue-800;
+}
+
+.dark .sleep-preference-label {
+  @apply text-gray-100;
+}
+
+.dark .sleep-preference-position {
+  @apply text-blue-300;
+}
+
+.dark .sleep-preference-button {
+  @apply border-blue-700 text-blue-200 hover:bg-blue-900;
+}
+
+.form-save-section {
+  @apply flex flex-col mb-4 md:w-full;
+}
+
+.form-save-text {
+  @apply block mt-1 text-sm text-gray-500 hover:text-gray-600 dark:text-gray-400 font-normal text-xs sm:text-xs md:text-sm lg:text-sm w-full;
+}
+
+.form-save-button {
+  @apply block bg-green-600 hover:bg-blue-600 text-white uppercase text-lg mx-auto p-4 rounded;
+}
+
+/* Form field styles */
+.form-field-container {
+  @apply flex flex-col mb-4 md:w-full;
+}
+
+.form-field-container.checkbox {
+  @apply flex flex-row items-center mb-4 md:w-full;
+}
+
+.form-field-label {
+  @apply mb-2 tracking-wide font-bold text-lg text-gray-800 dark:text-gray-400;
+}
+
+.form-field-label.checkbox {
+  @apply ml-2 tracking-wide font-bold text-lg text-gray-800 dark:text-gray-400;
+}
+
+.form-field-label-container {
+  @apply flex items-center gap-2;
+}
+
+/* Input field styles */
+.form-input {
+  @apply border py-2 px-3 text-gray-800 md:mr-2;
+}
+
+.form-input.readonly {
+  @apply border py-2 px-3 text-gray-800 md:mr-2 bg-gray-100 cursor-not-allowed;
+}
+
+.form-input.readonly-rounded {
+  @apply border py-2 px-3 text-gray-800 md:mr-2 bg-gray-100 cursor-not-allowed rounded;
+}
+
+/* Validation: invalid field styling */
+.form-input.is-invalid,
+.form-select.is-invalid,
+.form-textarea.is-invalid {
+  border-color: #dc2626 !important; /* red-600 */
+  background: #fee2e2; /* red-100 */
+  box-shadow: inset 4px 0 0 0 #dc2626;
+}
+
+.dark .form-input.is-invalid,
+.dark .form-select.is-invalid,
+.dark .form-textarea.is-invalid {
+  border-color: #f87171 !important; /* red-400 */
+  background: #7f1d1d; /* dark red */
+  box-shadow: inset 4px 0 0 0 #f87171;
+  color: #fff;
+}
+
+/* Status helper (new ingredient) */
+#newIngredientStatus { display:inline-block; min-height:1em; }
+#newIngredientStatus:empty { display:none; }
+
+/* Dirty field styling (inputs/selects/textareas) */
+.form-input.dirty:not(.is-invalid),
+.form-select.dirty:not(.is-invalid),
+.form-textarea.dirty:not(.is-invalid),
+.form-input.is-dirty:not(.is-invalid),
+.form-select.is-dirty:not(.is-invalid),
+.form-textarea.is-dirty:not(.is-invalid) {
+  border-color: var(--dirty-accent);
+  /* Subtle left inset accent bar */
+  box-shadow: inset 4px 0 0 0 var(--dirty-accent);
+  background: #fff; /* remove previous gradient wash */
+}
+
+/* Record title input */
+.form-record-title-input.dirty:not(.is-invalid),
+.form-record-title-input.is-dirty:not(.is-invalid) {
+  border-color: var(--dirty-accent);
+  box-shadow: inset 4px 0 0 0 var(--dirty-accent);
+  background: #fff;
+}
+
+/* Checkbox / label dirty accents */
+.form-checkbox.dirty:not(.is-invalid),
+.volunteer-shift-checkbox.dirty:not(.is-invalid),
+.volunteer-shift-label.dirty:not(.is-invalid),
+.form-checkbox.is-dirty:not(.is-invalid),
+.volunteer-shift-checkbox.is-dirty:not(.is-invalid),
+.volunteer-shift-label.is-dirty:not(.is-invalid) {
+  outline: 2px solid var(--dirty-accent);
+  outline-offset: 2px;
+}
+
+/* Dirty field label styling (keep asterisk, tone down color) */
+.form-field-label.dirty:not(.is-invalid),
+.form-field-label.is-dirty:not(.is-invalid) {
+  color: var(--dirty-accent);
+}
+
+.form-field-label.dirty:not(.is-invalid)::after,
+.form-field-label.is-dirty:not(.is-invalid)::after {
+  content: " •"; /* bullet instead of asterisk to differentiate from required */
+  color: var(--dirty-accent);
+  font-weight: 600;
+}
+
+.form-checkbox {
+  @apply mr-2;
+}
+
+.form-select {
+  @apply border py-2 px-3 text-gray-800 md:mr-2;
+}
+
+.form-textarea {
+  @apply border py-2 px-3 text-gray-800 md:mr-2;
+}
+
+/* Volunteer shifts specific styles */
+.volunteer-shifts-container {
+  @apply flex flex-col mb-4 md:w-full;
+}
+
+.volunteer-shifts-toggle {
+  @apply block bg-green-600 hover:bg-blue-600 text-white uppercase text-lg mx-auto p-4 rounded mb-4;
+}
+
+.volunteer-shift-item {
+  @apply flex flex-row items-center mb-4 md:w-full;
+}
+
+.volunteer-shift-checkbox {
+  @apply mr-3;
+}
+
+.volunteer-shift-label {
+  @apply text-gray-800 dark:text-gray-400;
+}
+
+/* Multi-record container styles */
+.form-records-container {
+  /* Mobile-first: remove inner padding and shadow to avoid narrow, inset look */
+  @apply w-full bg-white dark:bg-gray-700 rounded p-0 max-w-none;
+}
+
+/* Menuplan-specific styling - remove container styling for cleaner hierarchy */
+#menuplan-main .form-records-container {
+  @apply bg-transparent shadow-none rounded-none p-0 mx-0 max-w-none;
+}
+
+/* Give each meal and shopping list section visual hierarchy on menuplan page */
+#menuplan-main .form-field-container {
+  @apply bg-white dark:bg-gray-700 rounded shadow-lg p-6 mb-6;
+  border: 1px solid #e5e7eb;
+}
+
+#menuplan-main .form-field-container:hover {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+/* Remove card styling from form-field-container when it's inside ingredients section */
+#menuplan-main .form-field-container .form-record-item .form-field-container {
+  @apply bg-transparent shadow-none rounded-none p-0 mb-2;
+  border: none;
+}
+
+#menuplan-main .form-field-container .form-record-item .form-field-container:hover {
+  box-shadow: none;
+}
+
+/* Style individual meal name headers within the Planned Meals section */
+#menuplan-main .form-record-title {
+  @apply text-xl font-bold text-gray-900 dark:text-white border-b-2 border-blue-500 pb-3 mb-4;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  /* Explicitly neutralize any previously compiled tailwind border/padding (border-b-2 pb-3) */
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+#menuplan-main .form-record-details {
+  margin-top: unset;
+}
+
+/* Ensure meal name input text is visible inside the gradient title container */
+#menuplan-main .form-record-title .form-record-title-input {
+  color: #111827; /* text-gray-900 */
+  -webkit-text-fill-color: #111827; /* override parent transparent fill */
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  background: white; /* normal input background */
+}
+
+/* Converted dark mode block to class-based */
+.dark #menuplan-main .form-record-title .form-record-title-input {
+  color: #f9fafb; /* near white in dark mode */
+  -webkit-text-fill-color: #f9fafb;
+  background: #374151; /* gray-700 */
+}
+
+/* Dark mode adjustments for menuplan field containers */
+/* Converted dark mode block to class-based */
+.dark #menuplan-main .form-field-container { border-color: #4b5563; }
+.dark #menuplan-main .form-record-title { border-color: #60a5fa; }
+.dark #menuplan-main .form-field-container .form-record-item { border-color: #4b5563; }
+
+.form-record-item {
+  @apply flex flex-col mb-4 md:w-full;
+}
+
+/* Give ingredient records card styling on menuplan page */
+#menuplan-main .form-field-container .form-record-item {
+  @apply bg-white dark:bg-gray-700 rounded shadow-lg p-4 mb-4;
+  border: 1px solid #e5e7eb;
+}
+
+#menuplan-main .form-field-container .form-record-item:hover {
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.form-record-title {
+  @apply mb-2 tracking-wide font-bold text-lg text-gray-800 dark:text-gray-400;
+}
+
+/* Enhanced tooltip styles for dashboard */
+.form-tooltip-container {
+  @apply relative inline-block;
+}
+
+.form-tooltip-trigger {
+  @apply w-4 h-4 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xs font-bold cursor-help;
+  transition: all 0.2s ease;
+}
+
+.form-tooltip-trigger.small {
+  @apply w-3 h-3;
+}
+
+.form-tooltip-trigger:hover {
+  @apply bg-blue-600 text-white;
+  transform: scale(1.1);
+}
+
+.form-tooltip-content {
+  visibility: hidden;
+  opacity: 0;
+  position: fixed;
+  bottom: auto;
+  top: auto;
+  left: 0;
+  right: 0;
+  background-color: #1f2937;
+  color: white;
+  text-align: left;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: normal;
+  white-space: normal;
+  z-index: 1000;
+  margin: 0 auto;
+  max-width: 100%;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.form-tooltip-content::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: var(--arrow-left, 50px);
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #1f2937 transparent transparent transparent;
+}
+
+.form-tooltip-container:hover .form-tooltip-content {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Fixed Save Button Styles - Mobile First - Upper Right Position */
+.form-fixed-save-button {
+  position: fixed;
+  right: 16px;
+  z-index: 40;
+  display: none;
+  padding: 8px 12px;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  border: 1px solid #e5e7eb;
+  max-width: calc(100vw - 32px);
+}
+
+.form-fixed-save-button.show {
+  display: block;
+}
+
+/* Position below header when header is visible - dynamically set via JavaScript */
+.form-fixed-save-button.below-header {
+  /* top value will be set dynamically by JavaScript based on actual header height */
+}
+
+/* Position at top when header is scrolled out */
+.form-fixed-save-button.at-top {
+  top: 12px;
+}
+
+.form-save-button-fixed {
+  @apply bg-green-600 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded text-sm transition-colors duration-200;
+  min-width: 120px;
+  white-space: nowrap;
+}
+
+/* Larger screens */
+@media (min-width: 640px) {
+  .form-fixed-save-button {
+    right: 24px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .form-fixed-save-button.at-top {
+    top: 16px;
+  }
+  
+  .form-save-button-fixed {
+    @apply py-3 px-6 text-base;
+    min-width: 140px;
+  }
+}
+
+.form-save-button-fixed:disabled {
+  @apply opacity-60 cursor-not-allowed;
+}
+
+.form-save-button-fixed.loading {
+  @apply relative overflow-hidden;
+}
+
+.form-save-button-fixed.loading::after {
+  content: '';
+  @apply absolute inset-0 bg-blue-600 bg-opacity-20 animate-pulse;
+}
+
+/* Dark mode adjustments for fixed save button */
+@media (prefers-color-scheme: dark) {
+  .form-fixed-save-button {
+    background: #374151;
+    border-color: #4b5563;
+  }
+}
+
+/* Responsive adjustments */
+/* Apply generous spacing only on desktop widths */
+@media (min-width: 768px) {
+  .form-wrapper {
+    @apply p-8 mx-auto max-w-3xl lg:max-w-4xl xl:max-w-5xl shadow-lg;
+  }
+  .form-records-container {
+    @apply p-8 shadow-lg;
+  }
+}
+@media (max-width: 768px) {
+  .form-wrapper {
+    /* On small screens, keep content edge-to-edge */
+    @apply mx-0 p-0;
+  }
+  
+  .form-submit-button,
+  .form-save-button,
+  .volunteer-shifts-toggle {
+    @apply p-3 text-base;
+  }
+  
+  .form-field-label {
+    @apply text-base;
+  }
+}
+
+/* Additional form elements for menuplan */
+.form-field-info {
+  @apply text-sm text-gray-600 mb-2 p-2 bg-gray-50 rounded border-l-4 border-blue-200;
+}
+
+.form-field-help {
+  @apply text-xs text-gray-500 mt-1 italic;
+}
+
+.form-button {
+  @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 cursor-pointer;
+}
+
+.form-button-secondary {
+  @apply bg-gray-100 text-gray-700 border border-gray-300 hover:bg-gray-200 hover:border-gray-400;
+}
+
+.form-button-secondary:hover {
+  @apply shadow-sm;
+}
+
+.form-button-secondary:active {
+  @apply bg-gray-300;
+}
+
+/* Hierarchical meal structure styles */
+.form-record-title-input {
+  /* Keep larger, bold typography but do not override border/background so it looks like a normal input */
+  @apply text-lg font-semibold;
+}
+
+.form-record-details {
+  @apply mt-4 space-y-4;
+}
+
+.form-record-section {
+  @apply bg-gray-50 p-3 rounded-lg border-l-4 border-gray-200;
+}
+
+.form-record-section-header {
+  @apply flex justify-between items-center mb-2;
+}
+
+.form-record-section-header strong {
+  @apply text-sm font-medium text-gray-700;
+}
+
+.form-record-current {
+  @apply text-xs text-gray-500 italic;
+}
+
+.form-record-field {
+  @apply mt-2 w-full;
+}
+
+/* Chip-based interface styles */
+.form-chips-container {
+  @apply flex flex-wrap gap-2 min-h-8;
+}
+
+.form-chips-container.dirty:not(.is-invalid),
+.form-chips-container.is-dirty:not(.is-invalid) {
+  border: 1px solid var(--dirty-accent);
+  box-shadow: inset 4px 0 0 0 var(--dirty-accent);
+  border-radius: 0.375rem;
+  padding: 0.5rem;
+  background: #fff;
+}
+
+/* Ingredient card soft-delete (pending removal) styling */
+.form-record-item.pending-soft-delete,
+.form-record-item.pending-soft-delete.dirty {
+  position: relative;
+  background: linear-gradient(90deg, rgba(239,68,68,0.10) 0%, rgba(239,68,68,0.05) 100%);
+  box-shadow: 0 0 0 1px rgba(239,68,68,0.35), inset 0 1px 3px rgba(239,68,68,0.15);
+  border-radius: 0.375rem;
+}
+
+/* Generic ingredient card dirty styling (non-delete) */
+.form-record-item.dirty:not(.pending-soft-delete):not(.is-invalid),
+.form-record-item.is-dirty:not(.pending-soft-delete):not(.is-invalid) {
+  position: relative;
+  border-radius: 0.375rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--dirty-outline);
+}
+
+/* Slim left bar for record items */
+.form-record-item.dirty:not(.pending-soft-delete):not(.is-invalid)::before,
+.form-record-item.is-dirty:not(.pending-soft-delete):not(.is-invalid)::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: var(--dirty-accent);
+  border-top-left-radius: inherit;
+  border-bottom-left-radius: inherit;
+}
+
+
+.form-chip {
+  @apply inline-flex items-center bg-white text-gray-700 px-3 py-1 rounded-full text-sm;
+  @apply border border-gray-200 hover:bg-gray-50 transition-colors shadow-sm;
+}
+
+.form-chip-text {
+  @apply mr-2;
+}
+
+.form-chip-remove {
+  @apply ml-1 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded-md;
+  @apply w-5 h-5 flex items-center justify-center text-lg leading-none cursor-pointer;
+  @apply transition-colors border-none bg-transparent;
+}
+
+.form-chip-remove:hover {
+  @apply bg-red-50;
+}
+
+.form-chips-empty {
+  @apply text-gray-500 italic text-sm py-2;
+}
+
+/* Chip add section styles */
+.form-chip-add-section {
+  @apply flex items-center gap-2 mt-3;
+}
+
+.form-chip-select {
+  @apply flex-1 border border-gray-300 rounded-md px-3 py-2 text-sm text-gray-700;
+  @apply focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white;
+  min-width: 200px;
+}
+
+.form-chip-add-button {
+  @apply w-8 h-8 bg-blue-500 hover:bg-blue-600 text-white rounded-full;
+  @apply flex items-center justify-center cursor-pointer transition-colors;
+  @apply focus:ring-2 focus:ring-blue-500 focus:ring-offset-2;
+}
+
+.form-chip-add-button:disabled {
+  @apply bg-gray-300 cursor-not-allowed opacity-50;
+  pointer-events: none;
+}
+
+.form-chip-add-icon {
+  @apply text-lg font-bold leading-none;
+}
+
+/* Dark mode for hierarchical elements (converted from prefers-color-scheme media query to class-based
+  so manual light/dark toggle via .dark class works even when OS prefers dark) */
+.dark .form-field-info { @apply text-gray-300 bg-gray-800 border-blue-600; }
+.dark .form-field-help { @apply text-gray-400; }
+.dark .form-button-secondary { @apply bg-gray-700 text-gray-200 border-gray-600 hover:bg-gray-600 hover:border-gray-500; }
+.dark .form-button-secondary:active { @apply bg-gray-500; }
+.dark .form-record-section { @apply bg-gray-800 border-gray-600; }
+.dark .form-record-section-header strong { @apply text-gray-200; }
+.dark .form-record-current { @apply text-gray-400; }
+.dark .form-chip { @apply bg-gray-700 text-gray-200 border-gray-600 hover:bg-gray-600 shadow-md; }
+.dark .form-chip-remove { @apply text-gray-400 hover:text-red-400 hover:bg-red-900; }
+.dark .form-chips-empty { @apply text-gray-400; }
+.dark .form-chip-select { @apply bg-gray-700 border-gray-600 text-gray-200 focus:ring-blue-400 focus:border-blue-400; }
+.dark .form-chip-add-button { @apply bg-blue-600 hover:bg-blue-500 focus:ring-blue-400; }
+.dark .form-chip-add-button:disabled { @apply bg-gray-600; opacity:0.4; }
+.dark .form-input.dirty:not(.is-invalid),
+.dark .form-select.dirty:not(.is-invalid),
+.dark .form-textarea.dirty:not(.is-invalid),
+.dark .form-input.is-dirty:not(.is-invalid),
+.dark .form-select.is-dirty:not(.is-invalid),
+.dark .form-textarea.is-dirty:not(.is-invalid) {
+  color: #f3f4f6; /* gray-100 */
+  border-color: var(--dirty-accent-dark);
+  box-shadow: inset 4px 0 0 0 var(--dirty-accent-dark);
+  background: #1f2937; /* gray-800 */
+}
+
+.dark .form-record-title-input.dirty:not(.is-invalid),
+.dark .form-record-title-input.is-dirty:not(.is-invalid) {
+  color: #f3f4f6;
+  border-color: var(--dirty-accent-dark);
+  box-shadow: inset 4px 0 0 0 var(--dirty-accent-dark);
+  background: #1f2937;
+}
+
+.dark .form-chips-container.dirty:not(.is-invalid),
+.dark .form-chips-container.is-dirty:not(.is-invalid) {
+  border: 1px solid var(--dirty-accent-dark);
+  box-shadow: inset 4px 0 0 0 var(--dirty-accent-dark);
+  background: #1f2937;
+}
+
+.dark .form-record-item.dirty:not(.pending-soft-delete):not(.is-invalid),
+.dark .form-record-item.is-dirty:not(.pending-soft-delete):not(.is-invalid) {
+  background: #1f2937;
+  box-shadow: 0 0 0 1px rgba(245,158,11,0.35);
+}
+
+.dark .form-record-item.dirty:not(.pending-soft-delete):not(.is-invalid)::before,
+.dark .form-record-item.is-dirty:not(.pending-soft-delete):not(.is-invalid)::before {
+  background: var(--dirty-accent-dark);
+}
+
+/* Attendee Intros Styles */
+.intros-nav a {
+  display: contents;
+}
+.intros-back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  background: #0f172a;
+  color: #fff;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  display: none;
+  z-index: 1000;
+  font-size: 0.9rem;
+}
+.intros-back-to-top.show {
+  display: inline-block;
+}
+.collapsible-header {
+  cursor: pointer;
+  outline: none;
+  font-weight: bold;
+  padding: 0.5rem 0;
+  transition: background 0.2s;
+  background: #f1f5f9;
+  border-radius: 0.375rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  margin-bottom: 0.25rem;
+  position: relative;
+}
+.collapsible-header:focus {
+  background: #e0e7ef;
+  border-color: #94a3b8;
+}
+.collapsible-header:hover {
+  background: #e0e7ef;
+  border-color: #94a3b8;
+}
+.chevron {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  margin-right: 0.25em;
+  transition: transform 0.2s;
+  content: '';
+  background: url('data:image/svg+xml;utf8,<svg fill="none" stroke="%23333" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></svg>') no-repeat center center;
+  background-size: 1em 1em;
+}
+.chevron.expanded {
+  transform: rotate(90deg);
+}
+.collapsible-content {
+  margin-top: 0.5rem;
+  transition: display 0.2s;
+}
+.collapsible[aria-expanded="false"] .collapsible-content {
+  display: none;
+}
+
+/* Overview page progress bar styles */
+.progress-bar {
+  width: 100%;
+  border-radius: 0.5em;
+  overflow: hidden;
+  background: #e5e7eb;
+  display: flex;
+  height: 1.5rem;
+  position: relative;
+}
+.progress-segment {
+  display: inline-block;
+  height: 100%;
+  position: relative;
+  flex-basis: var(--segment-width, 0%);
+  background-color: var(--segment-color, #a1a1aa);
+  align-items: center;
+  justify-content: center;
+}
+.progress-segment span {
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 1px 2px #0002;
+  position: relative;
+  z-index: 1;
+}
+.form-field-label .status-bullet {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  margin-right: 0.5em;
+  vertical-align: middle;
+  background: var(--bullet-color, #a1a1aa);
+}

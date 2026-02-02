@@ -1,0 +1,87 @@
+<div class="form-container">
+  <div class="form-wrapper w-full max-w-none md:max-w-3xl lg:max-w-4xl xl:max-w-5xl mx-0 md:mx-auto">
+    <h1>Update Your Info</h1>
+    <div id="login" class="form-login">
+      <p class="form-login-text">
+        Enter the access key you were given.
+      </p>
+      <input class="form-access-input" type="text" id="accessKey" maxlength="8"/>
+      <p></p>
+      <button
+        onclick="fetchRecord()"
+        class="form-submit-button">
+          Load Your Info
+      </button>
+      <div id="alert" class="form-alert">
+        Invalid access key. Please try again.
+      </div>
+      <div id="loading" class="form-loading">
+        <div class="form-spinner"></div>
+        <span></span>
+      </div>
+    </div>
+    
+    <!-- Fixed Save Button - appears only when there are dirty fields -->
+    <div id="fixedSaveButton" class="form-fixed-save-button">
+      <button
+        class="form-save-button-fixed"
+        onclick="updateRecord()">
+        Save Changes
+      </button>
+    </div>
+    
+    <div id="dashboard" class="form-main">
+  </div>
+</div>
+
+
+<!-- Load shared utilities first (cache-busted via asset manifest) -->
+<script src="{{ 'airtableUtils.js' | assetPath }}" defer></script>
+
+<!-- Load dashboard modules (order matters for globals) -->
+<script src="{{ 'dashboardVolunteerShiftConstants.js' | assetPath }}" defer></script>
+<script src="{{ 'dashboardState.js' | assetPath }}" defer></script>
+<script src="{{ 'dashboardErrorBoundaries.js' | assetPath }}" defer></script>
+<script src="{{ 'dashboardAPI.js' | assetPath }}" defer></script>
+<script src="{{ 'dashboardValidator.js' | assetPath }}" defer></script>
+<script src="{{ 'dashboardConfiguration.js' | assetPath }}" defer></script>
+<script src="{{ 'dashboardLoadingManager.js' | assetPath }}" defer></script>
+<script src="{{ 'dashboardUpdateService.js' | assetPath }}" defer></script>
+<script src="{{ 'dashboardFieldFactory.js' | assetPath }}" defer></script>
+<script src="{{ 'dashboardUI.js' | assetPath }}" defer></script>
+<script src="{{ 'dashboardController.js' | assetPath }}" defer></script>
+
+<!-- Load demo script in development -->
+{% if eleventy.env == "development" %}
+<script src="{{ 'dashboardDemo.js' | assetPath }}" defer></script>
+{% endif %}
+
+<script>
+  // Initialize dashboard when DOM is loaded
+  let dashboard;
+  
+  console.log('Dashboard script loading...');
+  
+  document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM loaded, initializing dashboard...');
+    try {
+      dashboard = new DashboardController();
+      dashboard.init();
+      console.log('Dashboard initialized successfully');
+      
+      // Expose globally for backward compatibility with onclick handlers
+      window.fetchRecord = () => {
+        console.log('fetchRecord called');
+        return dashboard.handleFetchRecord();
+      };
+      window.updateRecord = () => {
+        console.log('updateRecord called');
+        return dashboard.handleUpdateRecord();
+      };
+      
+      console.log('Global functions exposed');
+    } catch (error) {
+      console.error('Dashboard initialization failed:', error);
+    }
+  });
+</script>

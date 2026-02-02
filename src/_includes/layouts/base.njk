@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      {% if title %}{{ title }} | {% endif %}{{ site.name }}
+    </title>
+    {% if description %}<meta name="description" content="{{ description }}" />{% endif %}
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <script src="/assets/countdown.js" defer></script>
+  </head>
+  <body class="{{ bodyClass | default('') }}">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-hero">
+      <div class="hero-nav wrapper">
+        <nav aria-label="Primary">
+          <ul class="nav-list">
+            <li><a href="/">Home</a></li>
+            <li><a href="/news/">News</a></li>
+            <li><a href="/tickets/">Tickets</a></li>
+            <li><a href="/hotel/">Hotel</a></li>
+            <li><a href="/info/">Info</a></li>
+            <li><a href="/get-involved/">Get Involved</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/sponsor/">Sponsor</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="hero-content wrapper">
+        <h1 class="site-title glitch" data-text="{{ site.name }}">
+          <a href="/">{{ site.name }}</a>
+        </h1>
+        <p class="site-tagline glitch" data-text="{{ site.tagline }}">
+          {{ site.tagline }}
+        </p>
+        <button class="anim-toggle" type="button" data-anim-toggle aria-pressed="false">
+          Dejigamaflip
+        </button>
+        {% if page.url == "/" %}
+        <div class="hero-icon">
+          <img src="/assets/images/site-icon.png" alt="Penguicon firebird icon" />
+        </div>
+        <section class="countdown" aria-labelledby="countdown-title" data-countdown="{{ site.eventStart }}">
+          <div class="countdown-header">
+            <p class="countdown-kicker" id="countdown-title">
+              Countdown to {{ site.name }}!
+            </p>
+            <div class="countdown-meta">
+              <span>{{ site.eventDates }}</span>
+              <span>{{ site.eventVenue }}</span>
+              <span>{{ site.eventAddress }}</span>
+            </div>
+          </div>
+          <div class="countdown-grid" aria-live="off">
+            <div class="countdown-item">
+              <span class="countdown-number" data-countdown-weeks>--</span>
+              <span class="countdown-label">Weeks</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" data-countdown-days>--</span>
+              <span class="countdown-label">Days</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" data-countdown-hours>--</span>
+              <span class="countdown-label">Hours</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" data-countdown-minutes>--</span>
+              <span class="countdown-label">Minutes</span>
+            </div>
+            <div class="countdown-item">
+              <span class="countdown-number" data-countdown-seconds>--</span>
+              <span class="countdown-label">Seconds</span>
+            </div>
+          </div>
+        </section>
+        {% endif %}
+      </div>
+    </header>
+    <main id="main" class="site-main wrapper">
+      {{ content | safe }}
+    </main>
+    <footer class="site-footer">
+      <div class="wrapper">
+        <span>Built with 11ty + markdown-it.</span>
+      </div>
+    </footer>
+  </body>
+</html>
