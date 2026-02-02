@@ -16,31 +16,31 @@
     <script src="/assets/countdown.js" defer></script>
   </head>
   <body class="{{ bodyClass | default('') }}">
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="site-skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="site-header__bg" aria-hidden="true"></div>
       <div class="site-header__nav wrapper">
         <nav aria-label="Primary">
-          <ul class="nav-list">
-            <li><a href="/">Home</a></li>
-            <li><a href="/news/">News</a></li>
-            <li><a href="/tickets/">Tickets</a></li>
-            <li><a href="/hotel/">Hotel</a></li>
-            <li><a href="/info/">Info</a></li>
-            <li><a href="/get-involved/">Get Involved</a></li>
-            <li><a href="/contact/">Contact</a></li>
-            <li><a href="/sponsor/">Sponsor</a></li>
+          <ul class="site-header__nav-list">
+            <li><a class="site-header__nav-link" href="/">Home</a></li>
+            <li><a class="site-header__nav-link" href="/news/">News</a></li>
+            <li><a class="site-header__nav-link" href="/tickets/">Tickets</a></li>
+            <li><a class="site-header__nav-link" href="/hotel/">Hotel</a></li>
+            <li><a class="site-header__nav-link" href="/info/">Info</a></li>
+            <li><a class="site-header__nav-link" href="/get-involved/">Get Involved</a></li>
+            <li><a class="site-header__nav-link" href="/contact/">Contact</a></li>
+            <li><a class="site-header__nav-link" href="/sponsor/">Sponsor</a></li>
           </ul>
         </nav>
       </div>
       <div class="site-header__content wrapper">
-        <h1 class="site-title glitch" data-text="{{ site.name }}">
-          <a href="/">{{ site.name }}</a>
+        <h1 class="site-header__title glitch" data-text="{{ site.name }}">
+          <a class="site-header__title-link" href="/">{{ site.name }}</a>
         </h1>
-        <p class="site-tagline glitch" data-text="{{ site.tagline }}">
+        <p class="site-header__tagline glitch" data-text="{{ site.tagline }}">
           {{ site.tagline }}
         </p>
-        <button class="anim-toggle" type="button" data-anim-toggle aria-pressed="false">
+        <button class="button button--ghost" type="button" data-anim-toggle aria-pressed="false">
           Dejigamaflip
         </button>
       </div>
@@ -48,42 +48,42 @@
     <main id="main" class="site-main">
       <div class="site-main__content wrapper">
       {% if page.url == "/" %}
-        <section class="section section--tight">
-          <div class="home-hero-icon">
-          <img src="/assets/images/site-icon.png" alt="Penguicon firebird icon" />
+        <section class="home-hero section section--tight">
+          <div class="home-hero__icon">
+            <img class="home-hero__image" src="/assets/images/site-icon.png" alt="Penguicon firebird icon" />
           </div>
         </section>
         <section class="home-countdown section section--tight" aria-labelledby="countdown-title" data-home-countdown="{{ site.eventStart }}">
-          <div class="home-countdown-header">
-            <p class="home-countdown-kicker" id="countdown-title">
+          <div class="home-countdown__header">
+            <p class="home-countdown__kicker" id="countdown-title">
               Countdown to {{ site.name }}!
             </p>
-            <div class="home-countdown-meta">
+            <div class="home-countdown__meta">
               <span>{{ site.eventDates }}</span>
               <span>{{ site.eventVenue }}</span>
               <span>{{ site.eventAddress }}</span>
             </div>
           </div>
-          <div class="home-countdown-grid" aria-live="off">
-            <div class="panel home-countdown-item">
-              <span class="home-countdown-number" data-home-countdown-weeks>--</span>
-              <span class="home-countdown-label">Weeks</span>
+          <div class="home-countdown__grid" aria-live="off">
+            <div class="panel home-countdown__item">
+              <span class="home-countdown__number" data-home-countdown-weeks>--</span>
+              <span class="home-countdown__label">Weeks</span>
             </div>
-            <div class="panel home-countdown-item">
-              <span class="home-countdown-number" data-home-countdown-days>--</span>
-              <span class="home-countdown-label">Days</span>
+            <div class="panel home-countdown__item">
+              <span class="home-countdown__number" data-home-countdown-days>--</span>
+              <span class="home-countdown__label">Days</span>
             </div>
-            <div class="panel home-countdown-item">
-              <span class="home-countdown-number" data-home-countdown-hours>--</span>
-              <span class="home-countdown-label">Hours</span>
+            <div class="panel home-countdown__item">
+              <span class="home-countdown__number" data-home-countdown-hours>--</span>
+              <span class="home-countdown__label">Hours</span>
             </div>
-            <div class="panel home-countdown-item">
-              <span class="home-countdown-number" data-home-countdown-minutes>--</span>
-              <span class="home-countdown-label">Minutes</span>
+            <div class="panel home-countdown__item">
+              <span class="home-countdown__number" data-home-countdown-minutes>--</span>
+              <span class="home-countdown__label">Minutes</span>
             </div>
-            <div class="panel home-countdown-item">
-              <span class="home-countdown-number" data-home-countdown-seconds>--</span>
-              <span class="home-countdown-label">Seconds</span>
+            <div class="panel home-countdown__item">
+              <span class="home-countdown__number" data-home-countdown-seconds>--</span>
+              <span class="home-countdown__label">Seconds</span>
             </div>
           </div>
         </section>
@@ -92,7 +92,7 @@
       </div>
     </main>
     <footer class="site-footer">
-      <div class="wrapper">
+      <div class="site-footer__content wrapper">
         <span>Built with 11ty, markdown-it, Netlify, and Gitlab.</span>
       </div>
     </footer>
