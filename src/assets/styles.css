@@ -93,14 +93,24 @@ a:focus::after {
 .site-header {
   position: relative;
   padding: 0;
-  min-height: 420px;
   overflow: hidden;
 }
 
-.site-header::before {
+.site-header__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.site-header__bg::before,
+.site-header__bg::after {
   content: "";
   position: absolute;
   inset: 0;
+}
+
+.site-header__bg::before {
   background:
     url("images/glitch.svg") no-repeat center 74% / cover,
     linear-gradient(135deg, rgba(12, 10, 18, 0.98) 0%, rgba(11, 11, 25, 0.95) 100%),
@@ -109,25 +119,20 @@ a:focus::after {
     repeating-linear-gradient(-12deg, rgba(0, 243, 255, 0.2) 0 1px, transparent 1px 6px);
   opacity: 0.75;
   clip-path: polygon(0 0, 100vw 0, 100vw calc(100% - 17.7vw), 0 100%);
-  z-index: 0;
 }
 
-.site-header::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.site-header__bg::after {
   background-image:
     linear-gradient(0deg, rgba(7, 8, 18, 0.6) 0%, rgba(7, 8, 18, 0.9) 100%),
     repeating-linear-gradient(180deg, transparent, transparent 2px, rgba(0, 243, 255, 0.06) 3px, transparent 4px);
   opacity: 0.9;
   clip-path: polygon(0 0, 100vw 0, 100vw calc(100% - 17.7vw), 0 100%);
-  z-index: 1;
 }
 
 .site-header__nav,
 .site-header__content {
   position: relative;
-  z-index: 3;
+  z-index: 1;
 }
 
 .site-header__nav {
@@ -181,12 +186,11 @@ a:focus::after {
 }
 
 .anim-toggle {
-  margin: 0 auto 1.6rem;
+  margin: 0 auto;
   padding: 0.4rem 1.2rem;
   font-family: "Orbitron", "Oswald", sans-serif;
   font-size: 0.7rem;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
   color: var(--fg-color);
   background: rgba(8, 10, 18, 0.85);
   border: 1px solid rgba(0, 243, 255, 0.45);
@@ -287,7 +291,7 @@ a:focus::after {
 }
 
 .home-hero-icon {
-  margin: 2rem auto 0;
+  margin: 0 auto;
   display: flex;
   justify-content: center;
 }

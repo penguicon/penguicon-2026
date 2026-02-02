@@ -6,7 +6,7 @@ description: "Welcome to the Penguicon 2026 site."
 
 <hr class="site-divider" />
 
-<section class="start-here" aria-labelledby="start-here-title">
+<section class="start-here section" aria-labelledby="start-here-title">
   <h2 id="start-here-title">Not Sure Where to Start?</h2>
   <div class="start-panels">
     <article class="panel start-panel">
@@ -36,7 +36,7 @@ description: "Welcome to the Penguicon 2026 site."
   </div>
 </section>
 
-<section class="goh-section full-bleed" aria-labelledby="goh-title">
+<section class="goh-section full-bleed section section--roomy" aria-labelledby="goh-title">
   <div class="wrapper">
     <h2 id="goh-title">2026 Guests of Honor</h2>
     <div class="goh-grid">
