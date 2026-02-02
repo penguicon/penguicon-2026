@@ -13,7 +13,7 @@
   <body class="{{ bodyClass | default('') }}">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <div class="header-nav wrapper">
+      <div class="site-header__nav wrapper">
         <nav aria-label="Primary">
           <ul class="nav-list">
             <li><a href="/">Home</a></li>
@@ -27,7 +27,7 @@
           </ul>
         </nav>
       </div>
-      <div class="header-content wrapper">
+      <div class="site-header__content wrapper">
         <h1 class="site-title glitch" data-text="{{ site.name }}">
           <a href="/">{{ site.name }}</a>
         </h1>
@@ -83,7 +83,7 @@
     </main>
     <footer class="site-footer">
       <div class="wrapper">
-        <span>Built with 11ty + markdown-it.</span>
+        <span>Built with 11ty, markdown-it, Netlify, and Gitlab.</span>
       </div>
     </footer>
   </body>

@@ -124,13 +124,13 @@ a:focus::after {
   z-index: 1;
 }
 
-.header-nav,
-.header-content {
+.site-header__nav,
+.site-header__content {
   position: relative;
   z-index: 3;
 }
 
-.header-nav {
+.site-header__nav {
   padding-top: 0.5rem;
 }
 
@@ -162,7 +162,7 @@ a:focus::after {
   color: var(--primary-color);
 }
 
-.header-content {
+.site-header__content {
   margin-top: clamp(2rem, 6vw, 4rem);
   text-align: center;
 }
@@ -398,6 +398,24 @@ a:focus::after {
   letter-spacing: 0.12em;
 }
 
+.full-bleed {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+}
+
+.section {
+  padding: clamp(2rem, 4vw, 3rem) 0;
+}
+
+.section--tight {
+  padding: clamp(1.25rem, 3vw, 2rem) 0;
+}
+
+.section--roomy {
+  padding: clamp(3rem, 6vw, 4.5rem) 0;
+}
+
 .panel {
   background: var(--panel-bg, rgba(12, 14, 26, 0.9));
   border: 1px solid var(--panel-border, rgba(0, 243, 255, 0.22));
@@ -510,23 +528,8 @@ hr,
   position: relative;
   margin-top: 3.5rem;
   padding: clamp(2rem, 4vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
-  overflow: hidden;
-}
-
-.goh-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 100vw;
   background: linear-gradient(90deg, rgba(8, 8, 16, 0.95), rgba(36, 4, 52, 0.95), rgba(8, 8, 16, 0.95));
-  z-index: 0;
-}
-
-.goh-section > * {
-  position: relative;
-  z-index: 1;
+  overflow: hidden;
 }
 
 .goh-section h2 {

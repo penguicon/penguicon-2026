@@ -36,28 +36,30 @@ description: "Welcome to the Penguicon 2026 site."
   </div>
 </section>
 
-<section class="goh-section" aria-labelledby="goh-title">
-  <h2 id="goh-title">2026 Guests of Honor</h2>
-  <div class="goh-grid">
-    <figure class="goh-card">
-      <img src="/assets/images/gohs/David-Weber-GoH-300x300.png" alt="David Weber" loading="lazy" />
-      <figcaption>David Weber</figcaption>
-    </figure>
-    <figure class="goh-card">
-      <img src="/assets/images/gohs/Jennifer-Blackstream-GoH-300x300.png" alt="Jennifer Blackstream" loading="lazy" />
-      <figcaption>Jennifer Blackstream</figcaption>
-    </figure>
-    <figure class="goh-card">
-      <img src="/assets/images/gohs/Tracy-Barnett-GoH-300x300.png" alt="Tracy Barnett" loading="lazy" />
-      <figcaption>Tracy Barnett</figcaption>
-    </figure>
-    <figure class="goh-card">
-      <img src="/assets/images/gohs/Ryan-Rose-GoH-300x300.png" alt="Ryan Rose" loading="lazy" />
-      <figcaption>Ryan Rose</figcaption>
-    </figure>
-    <figure class="goh-card">
-      <img src="/assets/images/gohs/Tanuki-Dan-Icon-1-e1765154762196.png" alt="Tanuki Dan" loading="lazy" />
-      <figcaption>Tanuki Dan</figcaption>
-    </figure>
+<section class="goh-section full-bleed" aria-labelledby="goh-title">
+  <div class="wrapper">
+    <h2 id="goh-title">2026 Guests of Honor</h2>
+    <div class="goh-grid">
+      <figure class="goh-card">
+        <img src="/assets/images/gohs/David-Weber-GoH-300x300.png" alt="David Weber" loading="lazy" />
+        <figcaption>David Weber</figcaption>
+      </figure>
+      <figure class="goh-card">
+        <img src="/assets/images/gohs/Jennifer-Blackstream-GoH-300x300.png" alt="Jennifer Blackstream" loading="lazy" />
+        <figcaption>Jennifer Blackstream</figcaption>
+      </figure>
+      <figure class="goh-card">
+        <img src="/assets/images/gohs/Tracy-Barnett-GoH-300x300.png" alt="Tracy Barnett" loading="lazy" />
+        <figcaption>Tracy Barnett</figcaption>
+      </figure>
+      <figure class="goh-card">
+        <img src="/assets/images/gohs/Ryan-Rose-GoH-300x300.png" alt="Ryan Rose" loading="lazy" />
+        <figcaption>Ryan Rose</figcaption>
+      </figure>
+      <figure class="goh-card">
+        <img src="/assets/images/gohs/Tanuki-Dan-Icon-1-e1765154762196.png" alt="Tanuki Dan" loading="lazy" />
+        <figcaption>Tanuki Dan</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
