@@ -141,11 +141,13 @@ a:focus::after {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 1.6rem;
+  align-items: center;
+  flex-direction: column;
+  gap: 0.9rem;
   text-transform: uppercase;
   font-family: "Orbitron", "Oswald", sans-serif;
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
 }
 
 .nav-list a {
@@ -171,7 +173,7 @@ a:focus::after {
   margin: 0 auto 0.6rem;
   font-weight: 700;
   font-size: clamp(2.2rem, 6vw, 4rem);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-shadow: var(--text-shadow);
   font-family: "Orbitron", "Oswald", sans-serif;
@@ -215,7 +217,7 @@ a:focus::after {
 .site-tagline {
   margin: 0 auto 2.5rem;
   font-weight: 600;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: clamp(0.9rem, 2vw, 1.15rem);
   background: linear-gradient(90deg, var(--accent-color), var(--primary-color), var(--primary-alt-color));
@@ -300,7 +302,7 @@ a:focus::after {
 .home-countdown {
   position: relative;
   z-index: 4;
-  margin: 2.5rem auto 0;
+  margin: 2rem auto 0;
   padding: 1.75rem 1.5rem 2rem;
   max-width: 860px;
   background: rgba(12, 14, 26, 0.85);
@@ -625,33 +627,28 @@ pre {
   z-index: 1;
 }
 
-@media (max-width: 760px) {
+@media (min-width: 521px) {
   .nav-list {
-    gap: 0.9rem;
-    letter-spacing: 0.12em;
-    font-size: 0.7rem;
-  }
-
-  .site-header {
-    padding-bottom: 6rem;
-  }
-
-  .home-countdown {
-    margin-top: 2rem;
-  }
-}
-
-@media (max-width: 520px) {
-  .nav-list {
-    flex-direction: column;
-    align-items: center;
+    flex-direction: row;
   }
 
   .site-title {
-    letter-spacing: 0.12em;
+    letter-spacing: 0.2em;
   }
 
   .site-tagline {
-    letter-spacing: 0.08em;
+    letter-spacing: 0.15em;
+  }
+}
+
+@media (min-width: 761px) {
+  .nav-list {
+    gap: 1.6rem;
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+  }
+
+  .home-countdown {
+    margin-top: 2.5rem;
   }
 }
