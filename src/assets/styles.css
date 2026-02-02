@@ -90,20 +90,19 @@ a:focus::after {
   left: var(--gutter);
 }
 
-.site-hero {
+.site-header {
   position: relative;
-  padding: 1.5rem 0 7rem;
+  padding: 0;
   min-height: 420px;
-  clip-path: polygon(0 0, 100vw 0, 100vw calc(100% - 17.7vw), 0 100%);
   overflow: hidden;
 }
 
-.site-hero::before {
+.site-header::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    url("images/glitch.svg") no-repeat center 74%,
+    url("images/glitch.svg") no-repeat center 74% / cover,
     linear-gradient(135deg, rgba(12, 10, 18, 0.98) 0%, rgba(11, 11, 25, 0.95) 100%),
     repeating-linear-gradient(-12deg, rgba(0, 243, 255, 0.35) 0 2px, transparent 2px 10px),
     repeating-linear-gradient(-12deg, rgba(255, 0, 255, 0.35) 0 3px, transparent 3px 14px),
@@ -113,7 +112,7 @@ a:focus::after {
   z-index: 0;
 }
 
-.site-hero::after {
+.site-header::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -125,13 +124,13 @@ a:focus::after {
   z-index: 1;
 }
 
-.hero-nav,
-.hero-content {
+.header-nav,
+.header-content {
   position: relative;
   z-index: 3;
 }
 
-.hero-nav {
+.header-nav {
   padding-top: 0.5rem;
 }
 
@@ -163,7 +162,7 @@ a:focus::after {
   color: var(--primary-color);
 }
 
-.hero-content {
+.header-content {
   margin-top: clamp(2rem, 6vw, 4rem);
   text-align: center;
 }
@@ -285,20 +284,20 @@ a:focus::after {
   }
 }
 
-.hero-icon {
+.home-hero-icon {
   margin: 2rem auto 0;
   display: flex;
   justify-content: center;
 }
 
-.hero-icon img {
+.home-hero-icon img {
   max-width: min(360px, 72vw);
   width: 100%;
   height: auto;
   filter: drop-shadow(0 24px 35px rgba(46, 18, 68, 0.6));
 }
 
-.countdown {
+.home-countdown {
   position: relative;
   z-index: 4;
   margin: 2.5rem auto 0;
@@ -310,7 +309,7 @@ a:focus::after {
   backdrop-filter: blur(6px);
 }
 
-.countdown::before {
+.home-countdown::before {
   content: "";
   position: absolute;
   top: 0;
@@ -321,7 +320,7 @@ a:focus::after {
   box-shadow: 0 0 12px rgba(0, 243, 255, 0.6);
 }
 
-.countdown::after {
+.home-countdown::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -330,13 +329,13 @@ a:focus::after {
   pointer-events: none;
 }
 
-.countdown-header,
-.countdown-grid {
+.home-countdown-header,
+.home-countdown-grid {
   position: relative;
   z-index: 1;
 }
 
-.countdown-kicker {
+.home-countdown-kicker {
   margin: 0 0 0.75rem;
   font-family: "Orbitron", "Oswald", sans-serif;
   font-size: clamp(1rem, 2.4vw, 1.35rem);
@@ -346,7 +345,7 @@ a:focus::after {
   text-shadow: var(--text-shadow);
 }
 
-.countdown-meta {
+.home-countdown-meta {
   display: grid;
   gap: 0.35rem;
   text-transform: uppercase;
@@ -355,21 +354,21 @@ a:focus::after {
   color: var(--muted-color);
 }
 
-.countdown-grid {
+.home-countdown-grid {
   margin-top: 1.5rem;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
   gap: 1rem;
 }
 
-.countdown-item {
+.home-countdown-item {
+  --panel-bg: rgba(8, 10, 18, 0.8);
+  --panel-border: rgba(0, 243, 255, 0.2);
+  --panel-shadow: inset 0 0 12px rgba(0, 243, 255, 0.1);
   padding: 0.85rem 0.75rem;
-  background: rgba(8, 10, 18, 0.8);
-  border: 1px solid rgba(0, 243, 255, 0.2);
-  box-shadow: inset 0 0 12px rgba(0, 243, 255, 0.1);
 }
 
-.countdown-number {
+.home-countdown-number {
   display: block;
   font-family: "Orbitron", "Oswald", sans-serif;
   font-size: clamp(1.3rem, 3vw, 2.2rem);
@@ -378,7 +377,7 @@ a:focus::after {
   text-shadow: var(--text-shadow);
 }
 
-.countdown-label {
+.home-countdown-label {
   display: block;
   margin-top: 0.35rem;
   text-transform: uppercase;
@@ -388,7 +387,7 @@ a:focus::after {
 }
 
 .site-main {
-  padding: 3rem 0 4rem;
+  padding: 0;
 }
 
 .site-main h1,
@@ -397,6 +396,12 @@ a:focus::after {
   font-family: "Orbitron", "Oswald", sans-serif;
   text-transform: uppercase;
   letter-spacing: 0.12em;
+}
+
+.panel {
+  background: var(--panel-bg, rgba(12, 14, 26, 0.9));
+  border: 1px solid var(--panel-border, rgba(0, 243, 255, 0.22));
+  box-shadow: var(--panel-shadow, 0 0 18px rgba(0, 243, 255, 0.12), inset 0 0 16px rgba(0, 243, 255, 0.06));
 }
 
 hr,
@@ -429,9 +434,6 @@ hr,
 .start-panel {
   position: relative;
   padding: 1.7rem 1.5rem 2rem;
-  background: rgba(12, 14, 26, 0.9);
-  border: 1px solid rgba(0, 243, 255, 0.22);
-  box-shadow: 0 0 18px rgba(0, 243, 255, 0.12), inset 0 0 16px rgba(0, 243, 255, 0.06);
   display: grid;
   gap: 0.75rem;
 }
@@ -472,8 +474,7 @@ hr,
   color: var(--muted-color);
 }
 
-.start-panel-link {
-  margin-top: 0.4rem;
+.button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -490,15 +491,19 @@ hr,
   text-shadow: none;
 }
 
-.start-panel-link::after {
+.button::after {
   display: none;
 }
 
-.start-panel-link:hover,
-.start-panel-link:focus-visible {
+.button:hover,
+.button:focus-visible {
   color: var(--fg-color);
   border-color: rgba(255, 0, 255, 0.7);
   box-shadow: 0 0 16px rgba(255, 0, 255, 0.4);
+}
+
+.start-panel-link {
+  margin-top: 0.4rem;
 }
 
 .goh-section {
@@ -624,11 +629,11 @@ pre {
     font-size: 0.7rem;
   }
 
-  .site-hero {
+  .site-header {
     padding-bottom: 6rem;
   }
 
-  .countdown {
+  .home-countdown {
     margin-top: 2rem;
   }
 }

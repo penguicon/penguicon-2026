@@ -9,29 +9,29 @@ description: "Welcome to the Penguicon 2026 site."
 <section class="start-here" aria-labelledby="start-here-title">
   <h2 id="start-here-title">Not Sure Where to Start?</h2>
   <div class="start-panels">
-    <article class="start-panel">
+    <article class="panel start-panel">
       <span class="start-panel-number">1</span>
       <h3>Get Your Room!</h3>
       <p>
         Secure your hotel room ASAP. You don't want to be scrambling for a place to stay at the last minute!
       </p>
-      <a class="start-panel-link" href="/hotel/">Book Now!</a>
+      <a class="button start-panel-link" href="/hotel/">Book Now!</a>
     </article>
-    <article class="start-panel">
+    <article class="panel start-panel">
       <span class="start-panel-number">2</span>
       <h3>Get Your Badge!</h3>
       <p>
         Make sure to grab your badge in advance so we can print it for you! The earlier you buy, the more money you save.
       </p>
-      <a class="start-panel-link" href="/tickets/">Get Your Badge!</a>
+      <a class="button start-panel-link" href="/tickets/">Get Your Badge!</a>
     </article>
-    <article class="start-panel">
+    <article class="panel start-panel">
       <span class="start-panel-number">3</span>
       <h3>Submit Your Panels!</h3>
       <p>
         Want to run a panel? Or just have something you want to see at the con? Make sure to submit your ideas!
       </p>
-      <a class="start-panel-link" href="/get-involved/">Submit Ideas!</a>
+      <a class="button start-panel-link" href="/get-involved/">Submit Ideas!</a>
     </article>
   </div>
 </section>

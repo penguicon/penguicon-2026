@@ -1,15 +1,15 @@
-const countdown = document.querySelector("[data-countdown]");
+const countdown = document.querySelector("[data-home-countdown]");
 
 if (countdown) {
-  const targetIso = countdown.getAttribute("data-countdown");
+  const targetIso = countdown.getAttribute("data-home-countdown");
   const targetDate = new Date(targetIso);
 
   const parts = {
-    weeks: countdown.querySelector("[data-countdown-weeks]"),
-    days: countdown.querySelector("[data-countdown-days]"),
-    hours: countdown.querySelector("[data-countdown-hours]"),
-    minutes: countdown.querySelector("[data-countdown-minutes]"),
-    seconds: countdown.querySelector("[data-countdown-seconds]"),
+    weeks: countdown.querySelector("[data-home-countdown-weeks]"),
+    days: countdown.querySelector("[data-home-countdown-days]"),
+    hours: countdown.querySelector("[data-home-countdown-hours]"),
+    minutes: countdown.querySelector("[data-home-countdown-minutes]"),
+    seconds: countdown.querySelector("[data-home-countdown-seconds]"),
   };
 
   const pad = (value) => String(value).padStart(2, "0");

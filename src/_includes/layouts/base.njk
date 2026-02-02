@@ -12,8 +12,8 @@
   </head>
   <body class="{{ bodyClass | default('') }}">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-hero">
-      <div class="hero-nav wrapper">
+    <header class="site-header">
+      <div class="header-nav wrapper">
         <nav aria-label="Primary">
           <ul class="nav-list">
             <li><a href="/">Home</a></li>
@@ -27,7 +27,7 @@
           </ul>
         </nav>
       </div>
-      <div class="hero-content wrapper">
+      <div class="header-content wrapper">
         <h1 class="site-title glitch" data-text="{{ site.name }}">
           <a href="/">{{ site.name }}</a>
         </h1>
@@ -37,48 +37,48 @@
         <button class="anim-toggle" type="button" data-anim-toggle aria-pressed="false">
           Dejigamaflip
         </button>
-        {% if page.url == "/" %}
-        <div class="hero-icon">
-          <img src="/assets/images/site-icon.png" alt="Penguicon firebird icon" />
-        </div>
-        <section class="countdown" aria-labelledby="countdown-title" data-countdown="{{ site.eventStart }}">
-          <div class="countdown-header">
-            <p class="countdown-kicker" id="countdown-title">
-              Countdown to {{ site.name }}!
-            </p>
-            <div class="countdown-meta">
-              <span>{{ site.eventDates }}</span>
-              <span>{{ site.eventVenue }}</span>
-              <span>{{ site.eventAddress }}</span>
-            </div>
-          </div>
-          <div class="countdown-grid" aria-live="off">
-            <div class="countdown-item">
-              <span class="countdown-number" data-countdown-weeks>--</span>
-              <span class="countdown-label">Weeks</span>
-            </div>
-            <div class="countdown-item">
-              <span class="countdown-number" data-countdown-days>--</span>
-              <span class="countdown-label">Days</span>
-            </div>
-            <div class="countdown-item">
-              <span class="countdown-number" data-countdown-hours>--</span>
-              <span class="countdown-label">Hours</span>
-            </div>
-            <div class="countdown-item">
-              <span class="countdown-number" data-countdown-minutes>--</span>
-              <span class="countdown-label">Minutes</span>
-            </div>
-            <div class="countdown-item">
-              <span class="countdown-number" data-countdown-seconds>--</span>
-              <span class="countdown-label">Seconds</span>
-            </div>
-          </div>
-        </section>
-        {% endif %}
       </div>
     </header>
     <main id="main" class="site-main wrapper">
+      {% if page.url == "/" %}
+      <div class="home-hero-icon">
+        <img src="/assets/images/site-icon.png" alt="Penguicon firebird icon" />
+      </div>
+      <section class="home-countdown" aria-labelledby="countdown-title" data-home-countdown="{{ site.eventStart }}">
+        <div class="home-countdown-header">
+          <p class="home-countdown-kicker" id="countdown-title">
+            Countdown to {{ site.name }}!
+          </p>
+          <div class="home-countdown-meta">
+            <span>{{ site.eventDates }}</span>
+            <span>{{ site.eventVenue }}</span>
+            <span>{{ site.eventAddress }}</span>
+          </div>
+        </div>
+        <div class="home-countdown-grid" aria-live="off">
+          <div class="panel home-countdown-item">
+            <span class="home-countdown-number" data-home-countdown-weeks>--</span>
+            <span class="home-countdown-label">Weeks</span>
+          </div>
+          <div class="panel home-countdown-item">
+            <span class="home-countdown-number" data-home-countdown-days>--</span>
+            <span class="home-countdown-label">Days</span>
+          </div>
+          <div class="panel home-countdown-item">
+            <span class="home-countdown-number" data-home-countdown-hours>--</span>
+            <span class="home-countdown-label">Hours</span>
+          </div>
+          <div class="panel home-countdown-item">
+            <span class="home-countdown-number" data-home-countdown-minutes>--</span>
+            <span class="home-countdown-label">Minutes</span>
+          </div>
+          <div class="panel home-countdown-item">
+            <span class="home-countdown-number" data-home-countdown-seconds>--</span>
+            <span class="home-countdown-label">Seconds</span>
+          </div>
+        </div>
+      </section>
+      {% endif %}
       {{ content | safe }}
     </main>
     <footer class="site-footer">
