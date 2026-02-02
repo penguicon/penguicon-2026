@@ -39,47 +39,49 @@
         </button>
       </div>
     </header>
-    <main id="main" class="site-main wrapper">
-      {% if page.url == "/" %}
-      <div class="home-hero-icon">
-        <img src="/assets/images/site-icon.png" alt="Penguicon firebird icon" />
+    <main id="main" class="site-main">
+      <div class="site-main__content wrapper">
+        {% if page.url == "/" %}
+        <div class="home-hero-icon">
+          <img src="/assets/images/site-icon.png" alt="Penguicon firebird icon" />
+        </div>
+        <section class="home-countdown" aria-labelledby="countdown-title" data-home-countdown="{{ site.eventStart }}">
+          <div class="home-countdown-header">
+            <p class="home-countdown-kicker" id="countdown-title">
+              Countdown to {{ site.name }}!
+            </p>
+            <div class="home-countdown-meta">
+              <span>{{ site.eventDates }}</span>
+              <span>{{ site.eventVenue }}</span>
+              <span>{{ site.eventAddress }}</span>
+            </div>
+          </div>
+          <div class="home-countdown-grid" aria-live="off">
+            <div class="panel home-countdown-item">
+              <span class="home-countdown-number" data-home-countdown-weeks>--</span>
+              <span class="home-countdown-label">Weeks</span>
+            </div>
+            <div class="panel home-countdown-item">
+              <span class="home-countdown-number" data-home-countdown-days>--</span>
+              <span class="home-countdown-label">Days</span>
+            </div>
+            <div class="panel home-countdown-item">
+              <span class="home-countdown-number" data-home-countdown-hours>--</span>
+              <span class="home-countdown-label">Hours</span>
+            </div>
+            <div class="panel home-countdown-item">
+              <span class="home-countdown-number" data-home-countdown-minutes>--</span>
+              <span class="home-countdown-label">Minutes</span>
+            </div>
+            <div class="panel home-countdown-item">
+              <span class="home-countdown-number" data-home-countdown-seconds>--</span>
+              <span class="home-countdown-label">Seconds</span>
+            </div>
+          </div>
+        </section>
+        {% endif %}
+        {{ content | safe }}
       </div>
-      <section class="home-countdown" aria-labelledby="countdown-title" data-home-countdown="{{ site.eventStart }}">
-        <div class="home-countdown-header">
-          <p class="home-countdown-kicker" id="countdown-title">
-            Countdown to {{ site.name }}!
-          </p>
-          <div class="home-countdown-meta">
-            <span>{{ site.eventDates }}</span>
-            <span>{{ site.eventVenue }}</span>
-            <span>{{ site.eventAddress }}</span>
-          </div>
-        </div>
-        <div class="home-countdown-grid" aria-live="off">
-          <div class="panel home-countdown-item">
-            <span class="home-countdown-number" data-home-countdown-weeks>--</span>
-            <span class="home-countdown-label">Weeks</span>
-          </div>
-          <div class="panel home-countdown-item">
-            <span class="home-countdown-number" data-home-countdown-days>--</span>
-            <span class="home-countdown-label">Days</span>
-          </div>
-          <div class="panel home-countdown-item">
-            <span class="home-countdown-number" data-home-countdown-hours>--</span>
-            <span class="home-countdown-label">Hours</span>
-          </div>
-          <div class="panel home-countdown-item">
-            <span class="home-countdown-number" data-home-countdown-minutes>--</span>
-            <span class="home-countdown-label">Minutes</span>
-          </div>
-          <div class="panel home-countdown-item">
-            <span class="home-countdown-number" data-home-countdown-seconds>--</span>
-            <span class="home-countdown-label">Seconds</span>
-          </div>
-        </div>
-      </section>
-      {% endif %}
-      {{ content | safe }}
     </main>
     <footer class="site-footer">
       <div class="wrapper">
