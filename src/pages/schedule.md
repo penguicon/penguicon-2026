@@ -1,3 +1,11 @@
+---
+layout: layouts/base.njk
+title: "Schedule"
+description: "Draft schedule for Penguicon 2026."
+bodyClass: "page-schedule"
+permalink: "/schedule/index.html"
+---
+
 # Fake Schedule
 The following is a list of fictional events for Penguicon 2026. The only way they'll become real is if _YOU_ make them real!
 
@@ -41,7 +49,7 @@ How cuisine, trade, and scarcity shape believable fictional cultures more than m
 Participants design their own chess piece movement rules and then play a human-sized match. Strategy meets wearable signage.
 
 ## Podcasting for Weird Niches
-How to record, publish, and sustain a podcast when your target audience is “people who like Linux and Victorian horror.”
+How to record, publish, and sustain a podcast when your target audience is "people who like Linux and Victorian horror."
 
 ## Buffy, Rewatched by Engineers
 A critical viewing of one episode with commentary on plot logic, monster design, and emotional recursion.
@@ -70,7 +78,7 @@ A late-night block of bizarre, hilarious, or emotionally confusing anime selecte
 ## Lockpicking for Beginners (Legally and Theoretically)
 An introduction to physical security, locks as puzzles, and why doors are mostly a suggestion.
 
-## Writing Short Stories That Don’t Turn Into Novels
+## Writing Short Stories That Don't Turn Into Novels
 Tips and tricks for finishing fiction before it grows out of control and demands a trilogy.
 
 ## The Ritual of the Command Line
@@ -80,7 +88,7 @@ A humorous-but-serious exploration of shell prompts, aliases, and the strange po
 A curated demo session of modern tabletop games with explanations of why design has moved past dice and rage.
 
 ## Mad Science Show-and-Tell
-Attendees present their strangest projects: robots, art hacks, failed experiments, and things that probably shouldn’t be plugged in.
+Attendees present their strangest projects: robots, art hacks, failed experiments, and things that probably shouldn't be plugged in.
 
 ## Gender, Identity, and Aliens in Science Fiction
 How SF has explored (and avoided) questions of identity through nonhuman characters.
@@ -89,7 +97,7 @@ How SF has explored (and avoided) questions of identity through nonhuman charact
 Volunteers role-play impossible customer support scenarios submitted by the audience.
 
 ## Open Source Your Life
-A tongue-in-cheek panel on applying open source ideas—forking, version control, and bug reports—to personal projects and communities.
+A tongue-in-cheek panel on applying open source ideas--forking, version control, and bug reports--to personal projects and communities.
 
 ## Cosplay Repair Clinic
 Emergency sewing, glue guns, and duct tape for costumes that did not survive the hotel hallway.
@@ -154,7 +162,7 @@ A real-time episode recorded with audience participation and improvised segments
 ## Accessibility in Games and Software
 Designing for users with different bodies, senses, and cognitive styles.
 
-## The Ethics of Robots in Children’s Cartoons
+## The Ethics of Robots in Children's Cartoons
 Why animated shows keep sneaking serious philosophy into toy-friendly packaging.
 
 ## Costume Failure Stories
