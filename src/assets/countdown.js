@@ -47,30 +47,22 @@ if (countdown) {
 const animToggle = document.querySelector("[data-anim-toggle]");
 
 if (animToggle) {
-  const storageKey = "penguicon-animations";
-
   const setAnimations = (enabled) => {
-    document.body.classList.toggle("animations-off", !enabled);
+    document.body.classList.toggle("animations-on", enabled);
     animToggle.setAttribute("aria-pressed", enabled ? "true" : "false");
   };
 
-  let enabled = false;
-  try {
-    enabled = localStorage.getItem(storageKey) === "on";
-  } catch (error) {
-    enabled = false;
-  }
-
-  setAnimations(enabled);
+  setAnimations(false);
+  let hasActivated = false;
 
   animToggle.addEventListener("click", () => {
-    const nowEnabled = !document.body.classList.contains("animations-off");
-    const nextEnabled = !nowEnabled;
-    setAnimations(nextEnabled);
-    try {
-      localStorage.setItem(storageKey, nextEnabled ? "on" : "off");
-    } catch (error) {
-      // Ignore storage errors.
+    if (!hasActivated) {
+      hasActivated = true;
+      setAnimations(true);
+      return;
     }
+
+    const nowEnabled = document.body.classList.contains("animations-on");
+    setAnimations(!nowEnabled);
   });
 }

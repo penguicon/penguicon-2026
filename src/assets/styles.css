@@ -231,6 +231,11 @@ a:focus::after {
 
 .glitch::before,
 .glitch::after {
+  content: none;
+}
+
+.animations-on .glitch::before,
+.animations-on .glitch::after {
   content: attr(data-text);
   position: absolute;
   top: 0;
@@ -240,26 +245,21 @@ a:focus::after {
   background: transparent;
 }
 
-.glitch::before {
-  left: 2px;
+.animations-on .glitch::before {
+  left: 0;
   text-shadow: -1px 0 var(--primary-alt-color);
   clip: rect(20px, 9999px, 60px, 0);
   animation: glitch-anim 6s infinite linear alternate-reverse;
   -webkit-text-fill-color: rgba(255, 0, 255, 0.35);
 }
 
-.glitch::after {
-  left: -2px;
+.animations-on .glitch::after {
+  left: 0;
   text-shadow: -1px 0 var(--primary-color);
   clip: rect(45px, 9999px, 90px, 0);
   animation: glitch-anim 6s infinite linear alternate-reverse;
   animation-delay: 1s;
   -webkit-text-fill-color: rgba(0, 243, 255, 0.35);
-}
-
-.animations-off .glitch::before,
-.animations-off .glitch::after {
-  animation: none;
 }
 
 @keyframes glitch-anim {
