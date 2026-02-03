@@ -61,6 +61,23 @@ module.exports = function (eleventyConfig) {
       .sort((a, b) => a.localeCompare(b));
   });
 
+  eleventyConfig.addFilter("uniqueScheduleTags", (items = []) => {
+    const set = new Set();
+    items.forEach((item) => {
+      const tags = Array.isArray(item?.tags)
+        ? item.tags
+        : item?.tags
+          ? [item.tags]
+          : [];
+      tags.forEach((tag) => {
+        if (tag != null) set.add(String(tag));
+      });
+    });
+    return Array.from(set)
+      .filter((tag) => tag.length > 0)
+      .sort((a, b) => a.localeCompare(b));
+  });
+
   eleventyConfig.addFilter("truncateWords", (value, limit = 200) => {
     if (!value) return "";
     const text = value

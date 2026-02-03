@@ -1,0 +1,24 @@
+<aside class="page-shell__filters">
+  <div class="filters-panel">
+    {% if filtersTitle %}
+    <h2 class="filters-panel__title">{{ filtersTitle }}</h2>
+    {% endif %}
+    {% if filtersExpandedToggle %}
+    <button class="button button--ghost filters-toggle" type="button" data-expand-toggle aria-pressed="true">
+      {{ filtersExpandedLabel | default("Expanded") }}
+    </button>
+    {% endif %}
+    {% if filtersTags and filtersTags.length %}
+    <div class="filters-section">
+      <p class="filters-section__label">{{ filtersTagsLabel | default("Tags") }}</p>
+      <div class="filters-toggles" data-filters-tags>
+        <button class="toggle-button" type="button" data-tag-toggle="all" aria-pressed="true">All</button>
+        <button class="toggle-button" type="button" data-tag-toggle="none" aria-pressed="false">None</button>
+        {% for tag in filtersTags %}
+        <button class="toggle-button" type="button" data-tag="{{ tag }}" aria-pressed="true">{{ tag }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</aside>

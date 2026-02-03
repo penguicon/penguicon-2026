@@ -10,30 +10,11 @@ permalink: "/news/index.html"
   <h2 class="news-hero__title">Updates and announcements</h2>
 </section>
 
-{% set allTags = collections.news | uniqueTags %}
-{% if allTags.length %}
-  <section class="news-tags section section--tight" aria-label="Filter news by tag">
-    <div class="news-tags__list" data-news-tags>
-      <button class="news-tag-toggle" type="button" data-tag-toggle="all" aria-pressed="true">
-        All
-      </button>
-      <button class="news-tag-toggle" type="button" data-tag-toggle="none" aria-pressed="false">
-        None
-      </button>
-      {% for tag in allTags %}
-        <button class="news-tag-toggle" type="button" data-tag="{{ tag }}" aria-pressed="true">
-          {{ tag }}
-        </button>
-      {% endfor %}
-    </div>
-  </section>
-{% endif %}
-
 <section class="news-feed section" aria-labelledby="news-feed-title">
   {% if collections.news.length %}
-    <div class="news-feed__list">
+    <div class="news-feed__list" data-expand-target>
       {% for post in collections.news %}
-        <article class="news-article panel" data-tags="{{ post.data.tags | asArray | join(',') }}">
+        <article class="news-article panel" data-filter-item data-tags="{{ post.data.tags | asArray | join(',') }}">
           <header class="news-article__header">
             <p class="news-article__kicker">News</p>
             <h3 class="news-article__title">
@@ -70,5 +51,3 @@ permalink: "/news/index.html"
     </div>
   {% endif %}
 </section>
-
-<script src="/assets/news-filters.js" defer></script>

@@ -30,6 +30,8 @@
   --h2-size: clamp(1.5rem, 3.5vw, 2.1rem);
   --h3-size: clamp(1.15rem, 2.5vw, 1.5rem);
   --countdown-margin-top: 2rem;
+  --filters-width: 260px;
+  --filters-gap: 1.5rem;
 }
 
 *,
@@ -417,10 +419,100 @@ a:focus::after {
   line-height: 1.3;
 }
 
-.page-schedule .schedule-list {
+.page-shell {
   margin-top: 1.5rem;
   display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+.page-shell__filters {
+  width: 100%;
+}
+
+
+.page-shell__main {
+  min-width: 0;
+}
+
+.filters-panel {
+  padding: 1rem 1.1rem;
+  background: rgba(10, 12, 22, 0.6);
+  border: 1px solid rgba(0, 243, 255, 0.18);
+  border-radius: 18px;
+  box-shadow: inset 0 0 12px rgba(0, 243, 255, 0.08);
+}
+
+.filters-panel__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-color);
+}
+
+.filters-toggle {
+  width: 100%;
+  justify-content: center;
+  margin-bottom: 0.8rem;
+}
+
+.filters-section {
+  margin-top: 0.8rem;
+}
+
+.filters-section__label {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted-color);
+}
+
+.filters-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.toggle-button {
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 243, 255, 0.25);
+  background: rgba(0, 243, 255, 0.08);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  color: var(--primary-color);
+  cursor: pointer;
+  transition: border-color var(--duration) ease, color var(--duration) ease, background var(--duration) ease;
+}
+
+.toggle-button[aria-pressed="false"] {
+  border-color: rgba(138, 143, 179, 0.3);
+  background: rgba(10, 12, 22, 0.2);
+  color: var(--muted-color);
+}
+
+.page-schedule .schedule-list {
+  display: grid;
   gap: 1.2rem;
+}
+
+.page-schedule .schedule-list.is-collapsed {
+  gap: 0.8rem;
+}
+
+.page-schedule .schedule-list.is-collapsed .schedule-item {
+  padding: 0.85rem 1.1rem;
+}
+
+.page-schedule .schedule-list.is-collapsed .schedule-item__meta,
+.page-schedule .schedule-list.is-collapsed .schedule-item__description {
+  display: none;
 }
 
 .page-schedule .schedule-item {
@@ -458,6 +550,28 @@ a:focus::after {
 .page-schedule .schedule-item__description {
   margin: 0.6rem 0 0;
   color: var(--fg-color);
+}
+
+/* Note: CSS custom properties (var(--foo)) are not supported in media queries across browsers.
+   This breakpoint is derived from the current design tokens:
+   1100px (max content width) + 260px (filters) + 3rem (2 * 1.5rem gap). */
+@media (min-width: calc(1100px + 260px + 3rem)) {
+  .page-shell--with-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--max-width)) minmax(0, 1fr);
+    column-gap: var(--filters-gap);
+    align-items: start;
+  }
+
+  .page-shell__filters {
+    grid-column: 1;
+    align-self: start;
+    justify-self: end;
+    width: min(100%, var(--filters-width));
+  }
+
+  .page-shell__main {
+    grid-column: 2;
+  }
 }
 
 .full-bleed {
@@ -1076,6 +1190,20 @@ hr,
 
 .news-article__content > :first-child {
   margin-top: 0;
+}
+
+.page-news [data-expand-target].is-collapsed {
+  gap: 1.2rem;
+}
+
+.page-news [data-expand-target].is-collapsed .news-article.panel {
+  padding: 1rem 1.25rem;
+}
+
+.page-news [data-expand-target].is-collapsed .news-article__kicker,
+.page-news [data-expand-target].is-collapsed .news-article__meta,
+.page-news [data-expand-target].is-collapsed .news-article__content {
+  display: none;
 }
 
 .site-footer {

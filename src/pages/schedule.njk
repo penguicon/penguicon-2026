@@ -6,12 +6,15 @@ bodyClass: "page-schedule"
 permalink: "/schedule/index.html"
 ---
 
-# Schedule
-The following is a list of fictional events for Penguicon 2026. The only way they'll become real is if _YOU_ make them real!
+<h1>Schedule</h1>
+<p>
+  The following is a list of fictional events for Penguicon 2026. The only way they'll become real is if
+  <em>YOU</em> make them real!
+</p>
 
-<section class="schedule-list">
+<section class="schedule-list" data-expand-target>
   {% for item in schedule %}
-  <article class="schedule-item">
+  <article class="schedule-item" data-filter-item data-tags="{{ item.tags | join(",") }}">
     <header class="schedule-item__header">
       <h2>{{ item.title }}</h2>
       <p class="schedule-item__meta">
