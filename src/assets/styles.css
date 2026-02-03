@@ -1018,6 +1018,13 @@ hr,
   font-family: var(--font-human);
 }
 
+.news-read-more {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+}
+
 .news-article__content > :first-child {
   margin-top: 0;
 }

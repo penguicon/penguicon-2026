@@ -53,7 +53,13 @@ permalink: "/news/index.html"
             </div>
           </header>
           <div class="news-article__content">
-            {{ post.templateContent | safe }}
+            {% set totalWords = post.templateContent | wordCount %}
+            <p>{{ post.templateContent | truncateWords(200) }}</p>
+            {% if totalWords > 200 %}
+              <p>
+                <a class="news-read-more" href="{{ post.url }}">Read more</a>
+              </p>
+            {% endif %}
           </div>
         </article>
       {% endfor %}

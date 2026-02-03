@@ -58,6 +58,30 @@ module.exports = function (eleventyConfig) {
       .sort((a, b) => a.localeCompare(b));
   });
 
+  eleventyConfig.addFilter("truncateWords", (value, limit = 200) => {
+    if (!value) return "";
+    const text = value
+      .toString()
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!text) return "";
+    const words = text.split(" ");
+    if (words.length <= limit) return text;
+    return `${words.slice(0, limit).join(" ")}…`;
+  });
+
+  eleventyConfig.addFilter("wordCount", (value) => {
+    if (!value) return 0;
+    const text = value
+      .toString()
+      .replace(/<[^>]*>/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!text) return 0;
+    return text.split(" ").length;
+  });
+
   eleventyConfig.addCollection("news", (collectionApi) => {
     return collectionApi
       .getFilteredByGlob("./src/news/**/*.md")
