@@ -8,6 +8,14 @@
       {{ filtersExpandedLabel | default("Expanded") }}
     </button>
     {% endif %}
+    {% if (filtersTags and filtersTags.length) or (filtersParticipants and filtersParticipants.length) or (filtersAuthors and filtersAuthors.length) %}
+    <div class="filters-section">
+      <div class="filters-toggles" data-filters-global>
+        <button class="toggle-button" type="button" data-global-toggle="all" aria-pressed="false">All</button>
+        <button class="toggle-button" type="button" data-global-toggle="none" aria-pressed="false">None</button>
+      </div>
+    </div>
+    {% endif %}
     {% if filtersTags and filtersTags.length %}
     <div class="filters-section">
       <p class="filters-section__label">{{ filtersTagsLabel | default("Tags") }}</p>
@@ -16,6 +24,30 @@
         <button class="toggle-button" type="button" data-tag-toggle="none" aria-pressed="false">None</button>
         {% for tag in filtersTags %}
         <button class="toggle-button" type="button" data-tag="{{ tag }}" aria-pressed="true">{{ tag }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if filtersParticipants and filtersParticipants.length %}
+    <div class="filters-section">
+      <p class="filters-section__label">{{ filtersParticipantsLabel | default("Participants") }}</p>
+      <div class="filters-toggles" data-filters-participants>
+        <button class="toggle-button" type="button" data-participant-toggle="all" aria-pressed="true">All</button>
+        <button class="toggle-button" type="button" data-participant-toggle="none" aria-pressed="false">None</button>
+        {% for participant in filtersParticipants %}
+        <button class="toggle-button" type="button" data-participant="{{ participant }}" aria-pressed="true">{{ participant }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if filtersAuthors and filtersAuthors.length %}
+    <div class="filters-section">
+      <p class="filters-section__label">{{ filtersAuthorsLabel | default("Authors") }}</p>
+      <div class="filters-toggles" data-filters-authors>
+        <button class="toggle-button" type="button" data-author-toggle="all" aria-pressed="true">All</button>
+        <button class="toggle-button" type="button" data-author-toggle="none" aria-pressed="false">None</button>
+        {% for author in filtersAuthors %}
+        <button class="toggle-button" type="button" data-author="{{ author }}" aria-pressed="true">{{ author }}</button>
         {% endfor %}
       </div>
     </div>

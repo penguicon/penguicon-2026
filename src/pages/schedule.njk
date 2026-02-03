@@ -14,7 +14,7 @@ permalink: "/schedule/index.html"
 
 <section class="schedule-list" data-expand-target>
   {% for item in schedule %}
-  <article class="schedule-item" data-filter-item data-tags="{{ item.tags | join(",") }}">
+  <article class="schedule-item" data-filter-item data-tags="{{ item.tags | join(",") }}" data-participants="{{ item.programparticipants | join(",") }}">
     <header class="schedule-item__header">
       <h2>{{ item.title }}</h2>
       <p class="schedule-item__meta">

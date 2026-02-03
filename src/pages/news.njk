@@ -14,7 +14,8 @@ permalink: "/news/index.html"
   {% if collections.news.length %}
     <div class="news-feed__list" data-expand-target>
       {% for post in collections.news %}
-        <article class="news-article panel" data-filter-item data-tags="{{ post.data.tags | asArray | join(',') }}">
+        {% set authorList = (post.data.authors or post.data.author) | asArray %}
+        <article class="news-article panel" data-filter-item data-tags="{{ post.data.tags | asArray | join(',') }}" data-authors="{{ authorList | join(',') }}">
           <header class="news-article__header">
             <p class="news-article__kicker">News</p>
             <h3 class="news-article__title">
@@ -22,7 +23,7 @@ permalink: "/news/index.html"
             </h3>
             <div class="news-article__meta">
               <time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>
-              {% if post.data.author %}<span>By {{ post.data.author }}</span>{% endif %}
+              {% if authorList.length %}<span>By {{ authorList | join(", ") }}</span>{% endif %}
               {% set tagList = post.data.tags | asArray %}
               {% if tagList.length %}
                 <span class="news-article__tags-inline">

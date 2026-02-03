@@ -4,6 +4,7 @@ module.exports = {
   filtersExpandedToggle: true,
   filtersExpandedLabel: "Expanded",
   filtersTagsLabel: "Tags",
+  filtersParticipantsLabel: "Participants",
   eleventyComputed: {
     filtersTags: (data) => {
       const set = new Set();
@@ -19,6 +20,22 @@ module.exports = {
       });
       return Array.from(set)
         .filter((tag) => tag.length > 0)
+        .sort((a, b) => a.localeCompare(b));
+    },
+    filtersParticipants: (data) => {
+      const set = new Set();
+      (data.schedule || []).forEach((item) => {
+        const participants = Array.isArray(item?.programparticipants)
+          ? item.programparticipants
+          : item?.programparticipants
+            ? [item.programparticipants]
+            : [];
+        participants.forEach((name) => {
+          if (name != null) set.add(String(name));
+        });
+      });
+      return Array.from(set)
+        .filter((name) => name.length > 0)
         .sort((a, b) => a.localeCompare(b));
     },
   },
