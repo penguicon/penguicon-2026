@@ -1,0 +1,24 @@
+---
+layout: layouts/base.njk
+---
+
+<article class="news-article section">
+  <header class="news-article__header">
+    <h2 class="news-article__title">{{ title }}</h2>
+    <div class="news-article__meta">
+      <time datetime="{{ page.date | htmlDateString }}">{{ page.date | readableDate }}</time>
+      {% if author %}<span>By {{ author }}</span>{% endif %}
+      {% set tagList = tags | asArray %}
+      {% if tagList.length %}
+        <span class="news-article__tags-inline">
+          {% for tag in tagList %}
+            <span class="news-tag">{{ tag }}</span>
+          {% endfor %}
+        </span>
+      {% endif %}
+    </div>
+  </header>
+  <div class="news-article__content">
+    {{ content | safe }}
+  </div>
+</article>

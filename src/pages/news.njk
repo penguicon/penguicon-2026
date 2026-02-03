@@ -1,0 +1,47 @@
+---
+layout: layouts/base.njk
+title: "News"
+description: "Updates and announcements from the Penguicon team."
+bodyClass: "page-news"
+permalink: "/news/index.html"
+---
+
+<section class="news-hero section">
+  <h2 class="news-hero__title">Updates and announcements</h2>
+</section>
+
+<section class="news-feed section" aria-labelledby="news-feed-title">
+  {% if collections.news.length %}
+    <div class="news-feed__list">
+      {% for post in collections.news %}
+        <article class="news-article panel">
+          <header class="news-article__header">
+            <p class="news-article__kicker">News</p>
+            <h3 class="news-article__title">
+              <a href="{{ post.url }}">{{ post.data.title }}</a>
+            </h3>
+            <div class="news-article__meta">
+              <time datetime="{{ post.date | htmlDateString }}">{{ post.date | readableDate }}</time>
+              {% if post.data.author %}<span>By {{ post.data.author }}</span>{% endif %}
+              {% set tagList = post.data.tags | asArray %}
+              {% if tagList.length %}
+                <span class="news-article__tags-inline">
+                  {% for tag in tagList %}
+                    <span class="news-tag">{{ tag }}</span>
+                  {% endfor %}
+                </span>
+              {% endif %}
+            </div>
+          </header>
+          <div class="news-article__content">
+            {{ post.templateContent | safe }}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="panel news-empty">
+      <p>No news yet. Check back soon for updates on programming, fundraising, and guests of honor.</p>
+    </div>
+  {% endif %}
+</section>

@@ -1,0 +1,4 @@
+{
+  "layout": "layouts/news.njk",
+  "permalink": "/news/{{ (title or (page.fileSlug | stripLeadingDate)) | slugify }}/"
+}
