@@ -12,6 +12,16 @@
       .filter((btn) => btn.getAttribute("aria-pressed") === "true")
       .map((btn) => btn.dataset.tag);
 
+  const syncAllNoneButtons = () => {
+    const activeCount = getActiveTags().length;
+    if (allButton) {
+      allButton.setAttribute("aria-pressed", activeCount === buttons.length ? "true" : "false");
+    }
+    if (noneButton) {
+      noneButton.setAttribute("aria-pressed", activeCount === 0 ? "true" : "false");
+    }
+  };
+
   const updateVisibility = () => {
     const activeTags = getActiveTags();
     posts.forEach((post) => {
@@ -26,6 +36,7 @@
       const hasMatch = tags.some((tag) => activeTags.includes(tag));
       post.hidden = !hasMatch;
     });
+    syncAllNoneButtons();
   };
 
   const setAll = (pressed) => {
