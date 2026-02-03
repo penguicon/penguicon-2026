@@ -1,0 +1,697 @@
+- title: "Intro to Linux for Absolute Beginners"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Alex Vega
+    - Jordan Sato
+    - Jamie Renwick
+  tags:
+    - tech
+  description: >
+    A gentle walkthrough of what Linux is, why people care, and how to try
+    it without breaking your computer. No prior technical knowledge assumed.
+  published: true
+- title: "Chocolate Ritual: Dark, Milk, and Heretical Fillings"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Jordan Sato
+    - Alex Vega
+  tags:
+    - food
+  description: >
+    A ceremonial tasting and playful invocation of chocolate in multiple
+    forms, directions, and moods. Not for the lactose-intolerant or the
+    spiritually humorless.
+  published: true
+- title: "Writing Science Fiction with Real Science"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Casey Blackwell
+  tags:
+    - literature
+    - science
+  description: >
+    Panelists discuss how much physics, biology, and plausibility your story
+    really needs before it collapses into space opera.
+  published: true
+- title: "Open Source and Fan Culture: Same Tribe or Parallel Worlds?"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Riley Cross
+  tags:
+    - tech
+  description: >
+    A discussion of how fandom communities and software communities organize
+    themselves, resolve conflict, and survive success.
+  published: true
+- title: "Anime Midnight Madness: Three Episodes Too Weird for Daytime"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Morgan Voss
+    - Casey Blackwell
+  tags:
+    - after dark
+    - film
+  description: >
+    A late-night screening block of cult and experimental anime, introduced
+    with brief context and warnings about plot coherence.
+  published: true
+- title: "Junk Pile Engineering Challenge"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Taylor Navarro
+  tags:
+    - diy
+  description: >
+    Teams receive a pile of obsolete electronics and must build something
+    useful, artistic, or at least blinking by the end of the session.
+  published: true
+- title: "Coffee Ritual: Congregation of the Caffeinated"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Quinn Mercer
+    - Jordan Sato
+  tags:
+    - food
+  description: >
+    A morning gathering for those who worship the holy bean. Includes
+    liturgy, debate over creamer doctrine, and quiet staring into mugs.
+  published: true
+- title: "How to Run a Convention Room Party That People Remember"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Avery Easton
+  tags:
+    - life
+    - science
+  description: >
+    Veteran hosts explain logistics, safety, ambiance, and how not to get
+    shut down by hotel security in the first ten minutes.
+  published: true
+- title: "NetHack, Roguelikes, and the Psychology of Permadeath"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Rowan Lang
+    - Riley Cross
+    - Dakota Hart
+  tags:
+    - tech
+    - videogaming
+  description: >
+    Why games that punish you brutally are still beloved, and what they
+    teach about risk, learning, and obsession.
+  published: true
+- title: "Geek Music Sing-Along"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Parker Calder
+  tags:
+    - music
+  description: >
+    Parody songs, filk classics, and spontaneous harmonies. Lyrics provided,
+    dignity optional.
+  published: true
+- title: "Cybersecurity Myths from Movies and TV"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Jamie Renwick
+  tags:
+    - tech
+    - film
+    - science
+  description: >
+    Separating cinematic hacking from what actually happens when systems
+    fail in the real world.
+  published: true
+- title: "Worldbuilding Through Food"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Dakota Hart
+    - Casey Blackwell
+  tags:
+    - literature
+    - diy
+    - food
+  description: >
+    How cuisine, trade, and scarcity shape believable fictional cultures
+    more than maps or magic systems ever will.
+  published: true
+- title: "Live Action Customizable Meta-Chess"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Skyler Pike
+    - Morgan Voss
+  tags:
+    - boardgames
+    - action adventure
+  description: >
+    Participants design their own chess piece movement rules and then play a
+    human-sized match. Strategy meets wearable signage.
+  published: true
+- title: "Podcasting for Weird Niches"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Elliot Finch
+  tags:
+    - tech
+    - eco
+    - science
+  description: >
+    How to record, publish, and sustain a podcast when your target audience
+    is "people who like Linux and Victorian horror."
+  published: true
+- title: "Buffy, Rewatched by Engineers"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Reese Sterling
+  tags:
+    - film
+  description: >
+    A critical viewing of one episode with commentary on plot logic, monster
+    design, and emotional recursion.
+  published: true
+- title: "Filk 101: Why This Exists and Why You Might Love It"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Bailey Alder
+  tags:
+    - literature
+    - music
+  description: >
+    An introduction to the long tradition of nerd folk music and parody
+    songwriting.
+  published: true
+- title: "The Ethics of Artificial Intelligence in Science Fiction"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Sidney Bishop
+    - Taylor Navarro
+    - Skyler Pike
+  tags:
+    - literature
+    - science
+  description: >
+    What classic and modern SF gets right and wrong about thinking machines,
+    and why it still matters.
+  published: true
+- title: "Improvised Weapons in Roleplaying Games"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Hayden Knox
+    - Riley Cross
+  tags:
+    - videogaming
+    - science
+  description: >
+    From teacups to keyboards: how to turn everyday objects into dramatic
+    narrative tools without derailing the story.
+  published: true
+- title: "Linux Installfest (Bring Your Own Laptop)"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Cameron Marlowe
+  tags:
+    - tech
+  description: >
+    Hands-on help installing or fixing Linux systems, with volunteers and
+    spare flash drives.
+  published: true
+- title: "How to Build a Con Badge That Does Something"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Alex Hart
+  tags:
+    - tech
+    - diy
+  description: >
+    A show-and-tell panel on programmable badges, blinking LEDs, and why
+    every convention eventually reinvents wearable hardware.
+  published: true
+- title: "Science Fiction vs. the Future We Actually Got"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Jordan Pike
+    - Quinn Mercer
+  tags:
+    - literature
+    - life
+    - science
+  description: >
+    A discussion of which classic SF predictions came true, which failed,
+    and which turned into social media instead.
+  published: true
+- title: "Anime After Midnight: Questionable Life Choices Edition"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Casey Finch
+  tags:
+    - after dark
+    - film
+  description: >
+    A late-night block of bizarre, hilarious, or emotionally confusing anime
+    selected by audience vote.
+  published: true
+- title: "Lockpicking for Beginners (Legally and Theoretically)"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Riley Sterling
+    - Morgan Voss
+  tags:
+    - life
+  description: >
+    An introduction to physical security, locks as puzzles, and why doors
+    are mostly a suggestion.
+  published: true
+- title: "Writing Short Stories That Don't Turn Into Novels"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Morgan Alder
+  tags:
+    - literature
+  description: >
+    Tips and tricks for finishing fiction before it grows out of control and
+    demands a trilogy.
+  published: true
+- title: "The Ritual of the Command Line"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Taylor Bishop
+    - Avery Easton
+    - Elliot Finch
+  tags:
+    - tech
+  description: >
+    A humorous-but-serious exploration of shell prompts, aliases, and the
+    strange poetry of terminal culture.
+  published: true
+- title: "Board Games for People Who Hate Monopoly"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Quinn Knox
+  tags:
+    - videogaming
+    - boardgames
+  description: >
+    A curated demo session of modern tabletop games with explanations of why
+    design has moved past dice and rage.
+  published: true
+- title: "Mad Science Show-and-Tell"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Avery Marlowe
+  tags:
+    - tech
+    - diy
+    - science
+  description: >
+    Attendees present their strangest projects: robots, art hacks, failed
+    experiments, and things that probably shouldn't be plugged in.
+  published: true
+- title: "Gender, Identity, and Aliens in Science Fiction"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Rowan Vega
+    - Taylor Navarro
+  tags:
+    - literature
+    - life
+    - science
+  description: >
+    How SF has explored (and avoided) questions of identity through nonhuman
+    characters.
+  published: true
+- title: "Improvised Tech Support Theater"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Parker Sato
+    - Rowan Lang
+  tags:
+    - tech
+  description: >
+    Volunteers role-play impossible customer support scenarios submitted by
+    the audience.
+  published: false
+- title: "Open Source Your Life"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Jamie Blackwell
+  tags:
+    - tech
+  description: >
+    A tongue-in-cheek panel on applying open source ideas--forking, version
+    control, and bug reports--to personal projects and communities.
+  published: true
+- title: "Cosplay Repair Clinic"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Dakota Cross
+  tags:
+    - costuming
+    - science
+  description: >
+    Emergency sewing, glue guns, and duct tape for costumes that did not
+    survive the hotel hallway.
+  published: true
+- title: "Podcasting from the Apocalypse"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Skyler Voss
+  tags:
+    - tech
+    - diy
+  description: >
+    How to keep making creative work when motivation, hardware, and sanity
+    are in short supply.
+  published: true
+- title: "The History of Weird Programming Languages"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Elliot Navarro
+    - Parker Calder
+    - Reese Sterling
+  tags:
+    - tech
+  description: >
+    From esoteric joke languages to ones people accidentally use in
+    production.
+  published: true
+- title: "Worldbuilding with Spreadsheets"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Reese Mercer
+    - Quinn Mercer
+  tags:
+    - videogaming
+    - literature
+    - diy
+  description: >
+    How authors and game designers use boring tools to create believable
+    universes.
+  published: true
+- title: "Filk Karaoke: Courage Required"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Bailey Easton
+  tags:
+    - music
+  description: >
+    Sing parody and nerd songs with lyrics on screen and a room full of
+    sympathetic witnesses.
+  published: true
+- title: "The Physics of Giant Robots"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Sidney Lang
+  tags:
+    - tech
+    - science
+  description: >
+    What would actually happen if mecha existed, and why the pilots would
+    have a very bad time.
+  published: true
+- title: "Privacy in a World of Dragons and Drones"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Hayden Calder
+    - Jamie Renwick
+  tags:
+    - tech
+    - literature
+  description: >
+    A speculative panel on surveillance, magic, and resistance across
+    fantasy and SF settings.
+  published: true
+- title: "Speedrunning: Games as Performance Art"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Cameron Renwick
+  tags:
+    - videogaming
+  description: >
+    Why finishing a game in six minutes is a different experience than
+    playing it for forty hours.
+  published: true
+- title: "The Internet Was a Neighborhood Once"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Alex Cross
+    - Avery Easton
+  tags:
+    - life
+  description: >
+    A reflective panel on early online culture, BBSes, forums, and how
+    community norms changed with scale and platforms.
+  published: true
+- title: "Intro to Hardware Hacking with Cheap Parts"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Jordan Voss
+  tags:
+    - tech
+    - diy
+  description: >
+    Learn how to make small interactive gadgets using microcontrollers,
+    LEDs, and parts that cost less than lunch.
+  published: true
+- title: "Writing Hopeful Science Fiction in a Dystopian Age"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Casey Navarro
+    - Dakota Hart
+    - Bailey Alder
+  tags:
+    - literature
+    - science
+  description: >
+    How to imagine futures that are strange and challenging without
+    defaulting to collapse and despair.
+  published: true
+- title: "Consent, Boundaries, and Geek Spaces"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Riley Mercer
+  tags:
+    - diy
+    - life
+  description: >
+    A practical discussion of how conventions and fan communities can build
+    healthier social norms.
+  published: true
+- title: "Build a Card Game in One Hour"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Morgan Easton
+  tags:
+    - videogaming
+    - boardgames
+    - diy
+  description: >
+    Small groups design, prototype, and playtest a brand-new tabletop game
+    before time runs out.
+  published: true
+- title: "Privacy Tools for Ordinary Humans"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Taylor Lang
+    - Rowan Lang
+  tags:
+    - tech
+    - life
+  description: >
+    An overview of password managers, encrypted chat, and why threat models
+    should match your actual life.
+  published: true
+- title: "Anime with Food: Cultural Context Edition"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Quinn Calder
+    - Skyler Pike
+  tags:
+    - film
+    - science
+    - food
+  description: >
+    A screening block paired with commentary on how meals and cooking are
+    used to express character and mood in anime.
+  published: true
+- title: "The Science of Time Travel (Bad News Edition)"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Avery Renwick
+  tags:
+    - diy
+    - science
+  description: >
+    Why paradoxes, energy requirements, and causality make time machines
+    deeply inconvenient.
+  published: true
+- title: "Knitting, Coding, and Other Repetitive Arts"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Rowan Hart
+  tags:
+    - diy
+  description: >
+    A cross-disciplinary discussion of craft, pattern, and flow state.
+  published: true
+- title: "Bad Ideas That Became Great Games"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Parker Pike
+  tags:
+    - videogaming
+  description: >
+    Designers talk about mechanics that sounded terrible and somehow worked.
+  published: true
+- title: "Fanfiction as Literary Experiment"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Jamie Finch
+    - Parker Calder
+  tags:
+    - literature
+  description: >
+    How fanfic explores voice, genre, and social critique outside
+    traditional publishing.
+  published: true
+- title: "Live Podcast Recording: Convention Edition"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Dakota Sterling
+  tags:
+    - tech
+    - film
+    - eco
+  description: >
+    A real-time episode recorded with audience participation and improvised
+    segments.
+  published: true
+- title: "Accessibility in Games and Software"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Skyler Alder
+  tags:
+    - videogaming
+  description: >
+    Designing for users with different bodies, senses, and cognitive styles.
+  published: true
+- title: "The Ethics of Robots in Children's Cartoons"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Elliot Bishop
+  tags:
+    - tech
+    - film
+    - science
+  description: >
+    Why animated shows keep sneaking serious philosophy into toy-friendly
+    packaging.
+  published: true
+- title: "Costume Failure Stories"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Reese Knox
+  tags:
+    - costuming
+    - science
+  description: >
+    Panelists share disasters involving glue, armor, heat, and hotel
+    elevators.
+  published: true
+- title: "Introduction to 3D Printing for Absolute Beginners"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Bailey Marlowe
+  tags:
+    - tech
+  description: >
+    What printers can and cannot do, and why calibration is a personality
+    test.
+  published: true
+- title: "Geek Jeopardy: Linux, Sci-Fi, and Ridiculous Trivia"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Sidney Vega
+  tags:
+    - tech
+    - videogaming
+    - boardgames
+  description: >
+    A game show format with categories no other quiz night would dare use.
+  published: true
+- title: "Making Ritual Without Religion"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Hayden Sato
+  tags:
+    - diy
+  description: >
+    How communities invent meaningful traditions without invoking gods or
+    dogma.
+  published: true
+- title: "Social Media Archaeology"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Cameron Blackwell
+  tags:
+    - life
+  description: >
+    Digging up forgotten platforms, memes, and digital ruins from the last
+    20 years.
+  published: true

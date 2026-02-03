@@ -1,4 +1,5 @@
 const markdownIt = require("markdown-it");
+const yaml = require("js-yaml");
 
 module.exports = function (eleventyConfig) {
   const md = markdownIt({
@@ -8,6 +9,8 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.setLibrary("md", md);
+  eleventyConfig.addDataExtension("yaml", (contents) => yaml.load(contents));
+  eleventyConfig.addDataExtension("yml", (contents) => yaml.load(contents));
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addFilter("readableDate", (dateObj) => {
     return new Intl.DateTimeFormat("en-US", {
