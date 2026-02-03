@@ -552,6 +552,64 @@ a:focus::after {
   color: var(--fg-color);
 }
 
+.page-presenters .presenters-grid {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.page-presenters .presenter-card.panel {
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.1rem;
+  align-items: start;
+}
+
+.page-presenters .presenter-card__image {
+  width: 120px;
+  height: 120px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid rgba(0, 243, 255, 0.18);
+  box-shadow: 0 0 14px rgba(0, 243, 255, 0.12);
+}
+
+.page-presenters .presenter-card__content {
+  min-width: 0;
+}
+
+.page-presenters .presenter-card__name {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.page-presenters .presenter-card__description {
+  margin-top: 0.65rem;
+  font-family: var(--font-human);
+  color: var(--fg-color);
+}
+
+.page-presenters .presenter-card__description > :first-child {
+  margin-top: 0;
+}
+
+.page-presenters .presenter-card__description > :last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .page-presenters .presenter-card.panel {
+    grid-template-columns: 1fr;
+  }
+
+  .page-presenters .presenter-card__image {
+    width: min(180px, 100%);
+    height: auto;
+  }
+}
+
 /* Note: CSS custom properties (var(--foo)) are not supported in media queries across browsers.
    This breakpoint is derived from the current design tokens:
    1100px (max content width) + 260px (filters) + 3rem (2 * 1.5rem gap). */

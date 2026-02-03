@@ -1,0 +1,20 @@
+{
+	"geolocation": {
+		"data": {
+			"city": "Detroit",
+			"country": {
+				"code": "US",
+				"name": "United States"
+			},
+			"subdivision": {
+				"code": "MI",
+				"name": "Michigan"
+			},
+			"timezone": "America/Detroit",
+			"latitude": 42.3329,
+			"longitude": -83.0495,
+			"postalCode": "48226"
+		},
+		"timestamp": 1770149289308
+	}
+}

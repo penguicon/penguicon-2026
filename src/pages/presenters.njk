@@ -1,0 +1,26 @@
+---
+layout: layouts/base.njk
+title: "Presenters"
+description: "Program participants and presenters for Penguicon 2026."
+bodyClass: "page-presenters"
+permalink: "/presenters/index.html"
+---
+
+<h1>Presenters</h1>
+
+<section class="presenters-grid" aria-label="Presenters">
+  {% for presenter in programparticipants | sort(attribute="name") %}
+  {% set imageUrl = presenter.filename | programParticipantImageUrl %}
+  <article class="presenter-card panel">
+    {% if imageUrl %}
+    <img class="presenter-card__image" src="{{ imageUrl }}" alt="{{ presenter.name }}" loading="lazy" />
+    {% endif %}
+    <div class="presenter-card__content">
+      <h2 class="presenter-card__name">{{ presenter.name }}</h2>
+      <div class="presenter-card__description">
+        {{ presenter.description | markdownify | safe }}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</section>

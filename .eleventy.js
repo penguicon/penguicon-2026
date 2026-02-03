@@ -1,5 +1,7 @@
 const markdownIt = require("markdown-it");
 const yaml = require("js-yaml");
+const fs = require("fs");
+const path = require("path");
 
 module.exports = function (eleventyConfig) {
   const md = markdownIt({
@@ -8,10 +10,46 @@ module.exports = function (eleventyConfig) {
     linkify: true,
   });
 
+  const programParticipantImageExtensions = new Map();
+  const programParticipantImagesPath = path.join(
+    __dirname,
+    "src",
+    "assets",
+    "images",
+    "programparticipants",
+  );
+
+  if (fs.existsSync(programParticipantImagesPath)) {
+    fs.readdirSync(programParticipantImagesPath, { withFileTypes: true }).forEach(
+      (entry) => {
+        if (!entry.isFile()) return;
+        const parsed = path.parse(entry.name);
+        if (!parsed.name || !parsed.ext) return;
+        programParticipantImageExtensions.set(parsed.name.toLowerCase(), parsed.ext);
+      },
+    );
+  }
+
   eleventyConfig.setLibrary("md", md);
   eleventyConfig.addDataExtension("yaml", (contents) => yaml.load(contents));
   eleventyConfig.addDataExtension("yml", (contents) => yaml.load(contents));
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addFilter("markdownify", (value) => {
+    if (!value) return "";
+    return md.render(value.toString());
+  });
+
+  eleventyConfig.addFilter("programParticipantImageUrl", (filename) => {
+    if (!filename) return "";
+    const baseName = filename.toString().trim();
+    if (!baseName || baseName.includes("/") || baseName.includes("\\")) return "";
+    const extension = programParticipantImageExtensions.get(baseName.toLowerCase());
+    if (!extension) return "";
+    return encodeURI(
+      `/assets/images/programparticipants/${baseName}${extension}`,
+    );
+  });
+
   eleventyConfig.addFilter("readableDate", (dateObj) => {
     return new Intl.DateTimeFormat("en-US", {
       year: "numeric",

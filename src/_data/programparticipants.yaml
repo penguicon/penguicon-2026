@@ -2,398 +2,398 @@
   guestofhonor: true
   filename: alex-vega
   description: |
-    TBD.
-  website1: ""
+    Alex Vega is a renowned figure in the tech community, known for pioneering advancements in machine learning. With over a decade of experience, Alex has contributed to numerous high-profile projects and has been a keynote speaker at several international conferences.
+  website1: "www.alex-vega.com"
   website2: ""
-- name: Jordan Sato
+- name: Jordan Blumenthal
   guestofhonor: true
-  filename: jordan-sato
+  filename: jordan-blumenthal
   description: |
-    TBD.
-  website1: ""
+    Jordan Blumenthal is a leading expert in cybersecurity, with a focus on developing innovative solutions to protect digital infrastructure. Jordan has authored several influential papers and is a sought-after consultant for major corporations.
+  website1: "www.jordan-blumenthal.com"
   website2: ""
 - name: Jamie Renwick
   guestofhonor: true
   filename: jamie-renwick
   description: |
-    TBD.
-  website1: ""
+    Jamie Renwick is celebrated for groundbreaking work in renewable energy technologies. Jamie's research has led to significant improvements in solar panel efficiency and has earned numerous awards in the field of environmental science.
+  website1: "www.jamie-renwick.com"
   website2: ""
 - name: Casey Blackwell
   guestofhonor: true
   filename: casey-blackwell
   description: |
-    TBD.
-  website1: ""
+    Casey Blackwell is a distinguished author and thought leader in the realm of digital transformation. Casey's books have become essential reading for professionals in the industry.
+  website1: "patreon.com/casey-blackwell"
   website2: ""
-- name: Riley Cross
+- name: Riley Baltimore
   guestofhonor: false
-  filename: riley-cross
+  filename: riley-baltimore
   description: |
-    TBD.
-  website1: ""
+    Riley Baltimore is an science fiction writer known for imaginative storytelling and complex characters. Riley has published several novels and short stories that have captivated readers worldwide.
+  website1: "patreon.com/riley-baltimore"
   website2: ""
 - name: Morgan Voss
   guestofhonor: false
   filename: morgan-voss
   description: |
-    TBD.
-  website1: ""
+    Morgan Voss is an emerging talent in the field of illustration. With a unique style that blends traditional and digital techniques, Morgan's work has been featured in various publications and exhibitions.
+  website1: "patreon.com/morgan-voss"
   website2: ""
 - name: Taylor Navarro
   guestofhonor: false
   filename: taylor-navarro
   description: |
-    TBD.
-  website1: ""
+    Taylor Navarro is a scientist with NASA, specializing in astrophysics. Taylor's research focuses on the study of exoplanets and the potential for life beyond Earth.
+  website1: "www.taylor-navarro.com"
   website2: ""
 - name: Quinn Mercer
   guestofhonor: false
   filename: quinn-mercer
   description: |
-    TBD.
-  website1: ""
+    Quinn Mercer is a software developer known for contributions to open-source projects. Quinn has a passion for creating tools that enhance productivity and collaboration within the developer community.
+  website1: "www.quinn-mercer.com"
   website2: ""
-- name: Avery Easton
+- name: Alice Easton
   guestofhonor: false
-  filename: avery-easton
+  filename: alice-easton
   description: |
-    TBD.
-  website1: ""
+    Alice Easton is a digital artist whose work explores the intersection of technology and human experience. Avery's pieces have been showcased in galleries around the world.
+  website1: "patreon.com/avery-easton"
   website2: ""
-- name: Rowan Lang
+- name: Christopher Wiles
   guestofhonor: false
-  filename: rowan-lang
+  filename: christopher-wiles
   description: |
-    TBD.
-  website1: ""
+    Christopher Wiles is a cultural anthropologist specializing in indigenous technologies. Rowan's work has provided valuable insights into the preservation of traditional knowledge systems.
+  website1: "www.christopher-wiles.com"
   website2: ""
 - name: Dakota Hart
   guestofhonor: false
   filename: dakota-hart
   description: |
-    TBD.
-  website1: ""
+    Dakota Hart is an environmental scientist focused on climate change mitigation strategies. Dakota's work involves developing sustainable practices to reduce carbon footprints in urban areas.
+  website1: "www.dakota-hart.com"
   website2: ""
-- name: Parker Calder
+- name: Bob Calder
   guestofhonor: false
-  filename: parker-calder
+  filename: bob-calder
   description: |
-    TBD.
-  website1: ""
+    Bob Calder is a robotics engineer with expertise in autonomous systems. Parker has been involved in the design and implementation of cutting-edge robotic technologies for various applications.
+  website1: "www.bob-calder.com"
   website2: ""
-- name: Skyler Pike
+- name: Darren Pike
   guestofhonor: false
-  filename: skyler-pike
+  filename: darren-pike
   description: |
-    TBD.
-  website1: ""
+    Darren Pike is a game designer known for creating immersive virtual reality experiences. Skyler's innovative approach to storytelling in gaming has garnered critical acclaim.
+  website1: "patreon.com/darren-pike"
   website2: ""
-- name: Elliot Finch
+- name: Jennifer Finch
   guestofhonor: false
-  filename: elliot-finch
+  filename: jennifer-finch
   description: |
-    TBD.
-  website1: ""
+    Jennifer Finch is a roleplaying enthusiast and community organizer. Elliot has been instrumental in fostering inclusive and engaging roleplaying environments for players of all levels.
+  website1: "www.jennifer-finch.com"
   website2: ""
 - name: Reese Sterling
   guestofhonor: false
   filename: reese-sterling
   description: |
-    TBD.
-  website1: ""
+    Reese Sterling is a musician and composer known for blending traditional instruments with electronic music. Reese's compositions have been featured in films, video games, and live performances.
+  website1: "patreon.com/reese-sterling"
   website2: ""
-- name: Bailey Alder
+- name: Cory Alder
   guestofhonor: false
-  filename: bailey-alder
+  filename: cory-alder
   description: |
-    TBD.
-  website1: ""
+    Cory Alder is a filmmaker and documentarian. Bailey's work often focuses on social issues and has been recognized at various film festivals for its impactful storytelling.
+  website1: "patreon.com/cory-alder"
   website2: ""
-- name: Sidney Bishop
+- name: Tom Bishop
   guestofhonor: false
-  filename: sidney-bishop
+  filename: tom-bishop
   description: |
-    TBD.
-  website1: ""
+    Tom Bishop is a boardgame designer known for creating strategic and engaging games. Sidney's designs have won several awards and are popular among gaming communities.
+  website1: "patreon.com/tom-bishop"
   website2: ""
-- name: Hayden Knox
+- name: Catherine Knox
   guestofhonor: false
-  filename: hayden-knox
+  filename: catherine-knox
   description: |
-    TBD.
-  website1: ""
+    Catherine Knox is a podcaster and writer focusing on technology trends and innovations. Hayden's podcast features interviews with industry leaders and explores the future of tech.
+  website1: "patreon.com/catherine-knox"
   website2: ""
-- name: Cameron Marlowe
+- name: Amber Watts
   guestofhonor: false
-  filename: cameron-marlowe
+  filename: amber-watts
   description: |
-    TBD.
-  website1: ""
+    Amber Watts is a webcomics creator known for witty humor and relatable characters. Amber's webcomics have built a dedicated following online.
+  website1: "patreon.com/amber-watts"
   website2: ""
-- name: Alex Hart
+- name: Alexander Hart
   guestofhonor: false
-  filename: alex-hart
+  filename: alexander-hart
   description: |
-    TBD.
-  website1: ""
+    Alexander Hart is a cybersecurity analyst specializing in threat detection and prevention. Alex has worked with various organizations to enhance their security protocols.
+  website1: "www.alexander-hart.com"
   website2: ""
 - name: Jordan Pike
   guestofhonor: false
   filename: jordan-pike
   description: |
-    TBD.
-  website1: ""
+    Jordan Pike is a virtual reality developer focused on creating educational experiences. Jordan's projects aim to make learning more interactive and accessible through VR technology.
+  website1: "www.jordan-pike.com"
   website2: ""
 - name: Casey Finch
   guestofhonor: false
   filename: casey-finch
   description: |
-    TBD.
-  website1: ""
+    Casey Finch is a roleplaying game designer known for innovative mechanics and immersive worlds. Casey's games have been praised for their depth and creativity.
+  website1: "patreon.com/casey-finch"
   website2: ""
-- name: Riley Sterling
+- name: Threemium
   guestofhonor: false
-  filename: riley-sterling
+  filename: threemium
   description: |
-    TBD.
-  website1: ""
+    Threemium is a comedy musician known for blending humor with musical talent. Threemium's performances often feature satirical takes on pop culture.
+  website1: "patreon.com/threemium"
   website2: ""
-- name: Morgan Alder
+- name: Paul Thompson
   guestofhonor: false
-  filename: morgan-alder
+  filename: paul-thompson
   description: |
-    TBD.
-  website1: ""
+    Paul Thompson is a fantasy author known for richly detailed worlds and compelling narratives. Paul's novels have captivated readers and received critical acclaim.
+  website1: "patreon.com/paul-thompson"
   website2: ""
 - name: Taylor Bishop
   guestofhonor: false
   filename: taylor-bishop
   description: |
-    TBD.
-  website1: ""
+    Taylor Bishop is a graphic novelist known for visually stunning storytelling and complex characters. Taylor's work has been praised for its artistic innovation and emotional depth.
+  website1: "patreon.com/taylor-bishop"
   website2: ""
-- name: Quinn Knox
+- name: Andrew Inman
   guestofhonor: false
-  filename: quinn-knox
+  filename: andrew-inman
   description: |
-    TBD.
-  website1: ""
+    Andrew Inman is a science fiction author known for exploring futuristic concepts and societal themes. Andrew's books have garnered a loyal readership and critical praise.
+  website1: "patreon.com/andrew-inman"
   website2: ""
-- name: Avery Marlowe
+- name: Ben Constantine
   guestofhonor: false
-  filename: avery-marlowe
+  filename: ben-constantine
   description: |
-    TBD.
-  website1: ""
+    Ben Constantine is a futurist and blogger who writes about emerging technologies and their impact on society. Ben's insights have been featured in various tech publications.
+  website1: "patreon.com/ben-constantine"
   website2: ""
-- name: Rowan Vega
+- name: Rowan Dartsmith
   guestofhonor: false
-  filename: rowan-vega
+  filename: rowan-dartsmith
   description: |
-    TBD.
-  website1: ""
+    Rowan Dartsmith is a science fiction and fantasy convention organizer. Rowan has played a key role in bringing together fans and creators to celebrate genre storytelling.
+  website1: "www.rowan-dartsmith.com"
   website2: ""
 - name: Parker Sato
   guestofhonor: false
   filename: parker-sato
   description: |
-    TBD.
-  website1: ""
+    Parker Sato is a blogger and vlogger who covers the latest trends in gaming and pop culture. Parker's engaging content has built a strong online community.
+  website1: "patreon.com/parker-sato"
   website2: ""
-- name: Jamie Blackwell
+- name: Ernest Argent
   guestofhonor: false
-  filename: jamie-blackwell
+  filename: ernest-argent
   description: |
-    TBD.
-  website1: ""
+    Ernest Argent is a Twitch streamer known for interactive roleplaying sessions and community engagement. Jamie has cultivated a loyal following through entertaining and immersive content.
+  website1: "www.ernest-argent.com"
   website2: ""
-- name: Dakota Cross
+- name: Rich Haversmith
   guestofhonor: false
-  filename: dakota-cross
+  filename: rich-haversmith
   description: |
-    TBD.
-  website1: ""
+    Rich Haversmith is an author of nonfiction and science fiction. Dakota's works often explore the intersection of technology and society.
+  website1: "patreon.com/rich-haversmith"
   website2: ""
 - name: Skyler Voss
   guestofhonor: false
   filename: skyler-voss
   description: |
-    TBD.
-  website1: ""
+    Skyler Voss is a web developer specializing in interactive storytelling platforms. Skyler's projects aim to enhance user engagement through innovative web design.
+  website1: "www.skyler-voss.com"
   website2: ""
 - name: Elliot Navarro
   guestofhonor: false
   filename: elliot-navarro
   description: |
-    TBD.
-  website1: ""
+    Elliot Navarro is an author of speculative fiction known for thought-provoking narratives. Elliot's stories often challenge conventional ideas and explore complex themes.
+  website1: "patreon.com/elliot-navarro"
   website2: ""
 - name: Reese Mercer
   guestofhonor: false
   filename: reese-mercer
   description: |
-    TBD.
-  website1: ""
+    Reese Mercer is a three-time Hugo Award-winning science fiction author known for imaginative world-building and compelling characters. Reese's works have been translated into multiple languages and have a global readership.
+  website1: "patreon.com/reese-mercer"
   website2: ""
-- name: Bailey Easton
+- name: Frank Chalmers
   guestofhonor: false
   filename: bailey-easton
   description: |
-    TBD.
-  website1: ""
+    Frank Chalmers is a four-time Nebula Award-winning fantasy author celebrated for richly woven narratives and intricate character development. Bailey's novels have captivated readers worldwide and received critical acclaim.
+  website1: "patreon.com/frank-chalmers"
   website2: ""
 - name: Sidney Lang
   guestofhonor: false
   filename: sidney-lang
   description: |
-    TBD.
-  website1: ""
+    Sidney Lang is an award-winning science fiction and fantasy author known for innovative storytelling and immersive world-building. Sidney's works have garnered numerous accolades and a dedicated fanbase.
+  website1: "patreon.com/sidney-lang"
   website2: ""
 - name: Hayden Calder
   guestofhonor: false
   filename: hayden-calder
   description: |
-    TBD.
-  website1: ""
+    Hayden Calder is a prolific author in the realms of science fiction and fantasy, known for captivating narratives and complex characters. Hayden's books have been praised for their originality and depth.
+  website1: "patreon.com/hayden-calder"
   website2: ""
 - name: Cameron Renwick
   guestofhonor: false
   filename: cameron-renwick
   description: |
-    TBD.
-  website1: ""
+    Cameron Renwick is an emerging voice in speculative fiction, known for thought-provoking themes and imaginative storytelling. Cameron's works have begun to attract attention for their unique perspectives.
+  website1: "patreon.com/cameron-renwick"
   website2: ""
-- name: Alex Cross
+- name: Ken Cross
   guestofhonor: false
-  filename: alex-cross
+  filename: ken-cross
   description: |
-    TBD.
-  website1: ""
+    Ken Cross is a well-known technologist and futurist, recognized for his insights into emerging technologies and their societal impacts. Ken has authored several influential books and frequently speaks at industry events.
+  website1: "www.ken-cross.com"
   website2: ""
 - name: Jordan Voss
   guestofhonor: false
   filename: jordan-voss
   description: |
-    TBD.
-  website1: ""
+    Jordan Voss developed the open-source project "TechConnect," a platform that facilitates collaboration among technology enthusiasts worldwide. Jordan's work has significantly contributed to the open-source community.
+  website1: "www.jordan-voss.com"
   website2: ""
 - name: Casey Navarro
   guestofhonor: false
   filename: casey-navarro
   description: |
-    TBD.
-  website1: ""
+    Casey Navarro is the editor of "Future Horizons," a leading fanzine that explores advancements in science fiction and technology. Casey's editorial work has helped shape discussions within the sci-fi community.
+  website1: "patreon.com/casey-navarro"
   website2: ""
-- name: Riley Mercer
+- name: Mortimer Algonquin
   guestofhonor: false
-  filename: riley-mercer
+  filename: mortimer-algonquin
   description: |
-    TBD.
-  website1: ""
+    Mortimer Algonquin is a celebrated science fiction author known for his imaginative storytelling and complex characters. Mortimer has won multiple awards for his contributions to the genre.
+  website1: "patreon.com/mortimer-algonquin"
   website2: ""
-- name: Morgan Easton
+- name: Karen Way
   guestofhonor: false
-  filename: morgan-easton
+  filename: karen-way
   description: |
-    TBD.
-  website1: ""
+    Karen Way is a renowned fantasy author whose works have captivated readers with their rich world-building and compelling narratives. Karen has received numerous accolades for her contributions to the genre.
+  website1: "patreon.com/karen-way"
   website2: ""
 - name: Taylor Lang
   guestofhonor: false
   filename: taylor-lang
   description: |
     TBD.
-  website1: ""
+  website1: "www.taylor-lang.com"
   website2: ""
 - name: Quinn Calder
   guestofhonor: false
   filename: quinn-calder
   description: |
     TBD.
-  website1: ""
+  website1: "www.quinn-calder.com"
   website2: ""
-- name: Avery Renwick
+- name: Caul Smith
   guestofhonor: false
-  filename: avery-renwick
+  filename: caul-smith
   description: |
     TBD.
-  website1: ""
+  website1: "www.caul-smith.com"
   website2: ""
 - name: Rowan Hart
   guestofhonor: false
   filename: rowan-hart
   description: |
     TBD.
-  website1: ""
+  website1: "www.rowan-hart.com"
   website2: ""
 - name: Parker Pike
   guestofhonor: false
   filename: parker-pike
   description: |
     TBD.
-  website1: ""
+  website1: "www.parker-pike.com"
   website2: ""
 - name: Jamie Finch
   guestofhonor: false
   filename: jamie-finch
   description: |
     TBD.
-  website1: ""
+  website1: "www.jamie-finch.com"
   website2: ""
 - name: Dakota Sterling
   guestofhonor: false
   filename: dakota-sterling
   description: |
     TBD.
-  website1: ""
+  website1: "www.dakota-sterling.com"
   website2: ""
 - name: Skyler Alder
   guestofhonor: false
   filename: skyler-alder
   description: |
     TBD.
-  website1: ""
+  website1: "www.skyler-alder.com"
   website2: ""
 - name: Elliot Bishop
   guestofhonor: false
   filename: elliot-bishop
   description: |
     TBD.
-  website1: ""
+  website1: "www.elliot-bishop.com"
   website2: ""
-- name: Reese Knox
+- name: Don Chase
   guestofhonor: false
-  filename: reese-knox
+  filename: don-chase
   description: |
     TBD.
-  website1: ""
+  website1: "www.don-chase.com"
   website2: ""
-- name: Bailey Marlowe
+- name: Ethan Marlowe
   guestofhonor: false
-  filename: bailey-marlowe
+  filename: ethan-marlowe
   description: |
     TBD.
-  website1: ""
+  website1: "www.ethan-marlowe.com"
   website2: ""
 - name: Sidney Vega
   guestofhonor: false
   filename: sidney-vega
   description: |
     TBD.
-  website1: ""
+  website1: "www.sidney-vega.com"
   website2: ""
-- name: Hayden Sato
+- name: Oliver Norman
   guestofhonor: false
-  filename: hayden-sato
+  filename: oliver-norman
   description: |
     TBD.
-  website1: ""
+  website1: "www.oliver-norman.com"
   website2: ""
-- name: Cameron Blackwell
+- name: Darla Wednesday
   guestofhonor: false
-  filename: cameron-blackwell
+  filename: darla-wednesday
   description: |
     TBD.
-  website1: ""
+  website1: "www.darla-wednesday.com"
   website2: ""
