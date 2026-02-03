@@ -42,6 +42,22 @@ module.exports = function (eleventyConfig) {
     return value.toString().replace(/^\d{4}-\d{2}-\d{2}-/, "");
   });
 
+  eleventyConfig.addFilter("uniqueTags", (posts = []) => {
+    const set = new Set();
+    posts.forEach((post) => {
+      const tags = Array.isArray(post?.data?.tags)
+        ? post.data.tags
+        : post?.data?.tags
+          ? [post.data.tags]
+          : [];
+      tags.forEach((tag) => set.add(tag));
+    });
+    return Array.from(set)
+      .map((tag) => (tag == null ? "" : String(tag)))
+      .filter((tag) => tag.length > 0)
+      .sort((a, b) => a.localeCompare(b));
+  });
+
   eleventyConfig.addCollection("news", (collectionApi) => {
     return collectionApi
       .getFilteredByGlob("./src/news/**/*.md")
