@@ -638,6 +638,7 @@ hr,
 .contact {
   display: grid;
   gap: clamp(2.5rem, 4vw, 3.5rem);
+  width: 100%;
 }
 
 .contact__hero {
@@ -704,10 +705,15 @@ hr,
 .contact__grid {
   display: grid;
   gap: 1.8rem;
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
 }
 
 .contact__panel {
   padding: clamp(1.5rem, 3vw, 2rem);
+  width: 100%;
+  justify-self: stretch;
 }
 
 .contact__form {
@@ -1081,7 +1087,7 @@ hr,
   }
 
   .contact__grid {
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
 }
