@@ -8,7 +8,7 @@ permalink: "/contact/index.html"
 
 {% include "components/contact-section.njk" %}
 
-# Convention Committee
+## Convention Committee
 
 | title | name | email |
 |---|---|---|
