@@ -11,20 +11,11 @@ Want to be a part of the planning, or just interested in seeing how things work 
 
 [Universal Zoom Link](https://www.google.com/url?q=https://zoom.us/j/94700242223?pwd%3DoOMhKVP8r1pqxj9bWlBymkhlhgV4hB.1&sa=D&source=calendar&ust=1765589635283875&usg=AOvVaw0V1Eka3AzlRySn_H3iO8mH)
 
-## August 16, 2025 @ 12pm
-
-## September 20, 2025 @ 12pm
-
-## October 11, 2025 @ 12pm
-
-## November 8, 2025 @ 12pm
-
-## December 13, 2025 @ 12pm
-
-## January 17, 2026 @ 12pm
-
-## February 14, 2026 @ 12pm
-
-## March 14, 2026 @ 12pm
-
-## Embedded Content
+- August 16, 2025 @ 12pm
+- September 20, 2025 @ 12pm
+- October 11, 2025 @ 12pm
+- November 8, 2025 @ 12pm
+- December 13, 2025 @ 12pm
+- January 17, 2026 @ 12pm
+- February 14, 2026 @ 12pm
+- March 14, 2026 @ 12pm
