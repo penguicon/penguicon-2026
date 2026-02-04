@@ -1,12 +1,12 @@
 ---
 layout: layouts/base.njk
 title: "Badges"
-description: "Badge sales information will be available soon."
+description: "Get your attendance badges for admission to Penguicon 2026."
 bodyClass: "page-badges"
 permalink: "/badges/index.html"
 ---
 
-Are you ready to get your badges for Penguicon 2026?
+Are you ready to get your attendance badges for admission to Penguicon 2026?
 
 [Click Here For Badges!](https://penguicon2026.sched.com/?iframe=no)
 
