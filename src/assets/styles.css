@@ -301,7 +301,7 @@ a:focus::after {
 }
 
 .site-header__content {
-  margin-top: clamp(2rem, 6vw, 4rem);
+  margin-top: clamp(2rem, 6vw, 2rem);
   text-align: center;
 }
 
@@ -313,7 +313,7 @@ a:focus::after {
   --lockup-scale: 1;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   gap: 0.6rem;
   width: fit-content;
   max-width: 100%;
@@ -323,10 +323,15 @@ a:focus::after {
   transform-origin: center;
 }
 
+.site-header__tagline--right {
+  align-self: flex-end;
+}
+
 .site-header__title {
   margin: 0;
   font-weight: 700;
   font-size: var(--title-size);
+  line-height: 1;
   letter-spacing: var(--title-tracking);
   text-transform: uppercase;
   text-shadow: var(--text-shadow);

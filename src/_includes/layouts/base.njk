@@ -64,10 +64,15 @@
       <div class="site-header__bg" aria-hidden="true"></div>
       <div class="site-header__content wrapper">
         <div class="site-header__lockup">
+          {% if site.taglineSecondary %}
+          <p class="site-header__tagline site-header__tagline--left glitch" data-text="{{ site.taglineSecondary }}">
+            <span class="site-header__tagline-text">{{ site.taglineSecondary }}</span>
+          </p>
+          {% endif %}
           <h1 class="site-header__title glitch" data-text="{{ site.name }}">
             <a class="site-header__title-link" href="/">{{ site.name }}</a>
           </h1>
-          <p class="site-header__tagline glitch" data-text="{{ site.tagline }}">
+          <p class="site-header__tagline site-header__tagline--right glitch" data-text="{{ site.tagline }}">
             <span class="site-header__tagline-text">{{ site.tagline }}</span>
           </p>
         </div>
