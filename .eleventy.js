@@ -434,13 +434,21 @@ module.exports = function (eleventyConfig) {
       .sort((a, b) => a.localeCompare(b));
   });
 
-  const scheduleSource = path.join(__dirname, "src", "_data", "schedule.yaml");
-  const scheduleRaw = fs.existsSync(scheduleSource)
-    ? fs.readFileSync(scheduleSource, "utf8")
-    : "";
-  const scheduleData = scheduleRaw ? yaml.load(scheduleRaw) : [];
+  /**
+   * @param {{ getAll: () => unknown[] }} collectionApi
+   * @returns {unknown[]}
+   */
+  const getScheduleData = (collectionApi) => {
+    const items = typeof collectionApi?.getAll === "function" ? collectionApi.getAll() : [];
+    for (const item of items) {
+      const schedule = item?.data?.schedule;
+      if (Array.isArray(schedule)) return schedule;
+    }
+    return [];
+  };
 
-  eleventyConfig.addCollection("scheduleTags", () => {
+  eleventyConfig.addCollection("scheduleTags", (collectionApi) => {
+    const scheduleData = getScheduleData(collectionApi);
     const set = new Set();
     (Array.isArray(scheduleData) ? scheduleData : []).forEach((item) => {
       const tags = Array.isArray(item?.tags)
@@ -457,7 +465,8 @@ module.exports = function (eleventyConfig) {
       .sort((a, b) => a.localeCompare(b));
   });
 
-  eleventyConfig.addCollection("scheduleParticipants", () => {
+  eleventyConfig.addCollection("scheduleParticipants", (collectionApi) => {
+    const scheduleData = getScheduleData(collectionApi);
     const set = new Set();
     (Array.isArray(scheduleData) ? scheduleData : []).forEach((item) => {
       const participants = Array.isArray(item?.programparticipants)
