@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>
-      {% if title %}{{ title }} | {% endif %}{{ site.name }}
+      {% if title and title != site.name %}{{ title }} | {% endif %}{{ site.name }}
     </title>
     {% if description %}<meta name="description" content="{{ description }}" />{% endif %}
     <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any" />

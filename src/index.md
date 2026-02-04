@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Penguicon 2026"
-description: "Welcome to the Penguicon 2026 site."
+description: "Science Fiction, Open Source, & All Geeky Interests"
 ---
 
 <hr class="section-divider" />
