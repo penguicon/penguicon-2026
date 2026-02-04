@@ -11,7 +11,7 @@ permalink: "/presenters/index.html"
 <section class="presenters-grid" aria-label="Presenters">
   {% for presenter in programparticipants | sort(attribute="name") %}
   {% set imageUrl = presenter.filename | programParticipantImageUrl %}
-  <article class="presenter-card panel">
+  <article class="presenter-card panel" id="{{ presenter.name | slugify }}">
     {% if imageUrl %}
     <img class="presenter-card__image" src="{{ imageUrl }}" alt="{{ presenter.name }}" loading="lazy" />
     {% endif %}

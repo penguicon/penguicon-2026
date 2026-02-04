@@ -21,7 +21,7 @@ permalink: "/schedule/index.html"
         <span class="schedule-item__room">Room: {{ item.room or "TBD" }}</span>
         <span class="schedule-item__time">Time: {{ item.datetime or "TBD" }}</span>
         <span class="schedule-item__tags-inline">Tags: {{ item.tags | join(", ") }}</span>
-        <span class="schedule-item__presenters-inline">Presenters: {{ item.programparticipants | join(", ") }}</span>
+        <span class="schedule-item__presenters-inline">Presenters: {% for presenterName in item.programparticipants %}<a href="/presenters/#{{ presenterName | slugify }}">{{ presenterName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>
       </p>
     </header>
     <p class="schedule-item__description">{{ item.description }}</p>
