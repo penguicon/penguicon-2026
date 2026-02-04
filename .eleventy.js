@@ -3,6 +3,208 @@ const yaml = require("js-yaml");
 const fs = require("fs");
 const path = require("path");
 
+/**
+ * @param {unknown} value
+ * @returns {string}
+ */
+const slugifyValue = (value) => {
+  if (!value) return "";
+  return value
+    .toString()
+    .toLowerCase()
+    .trim()
+    .replace(/['"]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+};
+
+/**
+ * @param {string} value
+ * @returns {string}
+ */
+const decodeHtmlEntities = (value) => {
+  return value.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (_match, entity) => {
+    if (!entity) return "";
+
+    const namedEntities = {
+      amp: "&",
+      lt: "<",
+      gt: ">",
+      quot: "\"",
+      apos: "'",
+      nbsp: " ",
+    };
+
+    if (entity[0] !== "#") {
+      return namedEntities[entity] ?? "";
+    }
+
+    const isHex = entity[1] === "x" || entity[1] === "X";
+    const numberString = isHex ? entity.slice(2) : entity.slice(1);
+    const codePoint = Number.parseInt(numberString, isHex ? 16 : 10);
+    if (!Number.isFinite(codePoint)) return "";
+    return String.fromCodePoint(codePoint);
+  });
+};
+
+/**
+ * @param {string} value
+ * @returns {string}
+ */
+const stripHtmlTags = (value) => {
+  return value.replace(/<[^>]*>/g, " ");
+};
+
+/**
+ * @param {string} html
+ * @param {number} startIndex
+ * @returns {number}
+ */
+const findTagEnd = (html, startIndex) => {
+  let index = startIndex;
+  let quote = "";
+
+  while (index < html.length) {
+    const character = html[index];
+    if (quote) {
+      if (character === quote) quote = "";
+    } else if (character === "\"" || character === "'") {
+      quote = character;
+    } else if (character === ">") {
+      return index;
+    }
+    index += 1;
+  }
+
+  return -1;
+};
+
+/**
+ * @param {string} id
+ * @param {Set<string>} usedIds
+ * @returns {string}
+ */
+const ensureUniqueId = (id, usedIds) => {
+  if (!id) return "";
+
+  const normalizedId = id.trim();
+  if (!normalizedId) return "";
+  if (!usedIds.has(normalizedId)) return normalizedId;
+
+  let suffix = 2;
+  while (usedIds.has(`${normalizedId}-${suffix}`)) {
+    suffix += 1;
+  }
+  return `${normalizedId}-${suffix}`;
+};
+
+/**
+ * @param {string} value
+ * @returns {string}
+ */
+const escapeRegExp = (value) => {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+};
+
+/**
+ * @param {string} openTag
+ * @param {string} id
+ * @returns {string}
+ */
+const addIdToOpenTag = (openTag, id) => {
+  if (!id) return openTag;
+  if (/\bid=(["'])(.*?)\1/.test(openTag)) return openTag;
+  if (!openTag.endsWith(">")) return openTag;
+  return `${openTag.slice(0, -1)} id="${id}">`;
+};
+
+/**
+ * @param {string} innerHtml
+ * @returns {string}
+ */
+const headingTextFromInnerHtml = (innerHtml) => {
+  const decoded = decodeHtmlEntities(stripHtmlTags(innerHtml));
+  return decoded.replace(/\s+/g, " ").trim();
+};
+
+/**
+ * @param {string} content
+ * @returns {Set<string>}
+ */
+const collectIds = (content) => {
+  const ids = new Set();
+  const idPattern = /\bid=(["'])(.*?)\1/g;
+  let match = idPattern.exec(content);
+
+  while (match) {
+    if (match[2]) ids.add(match[2]);
+    match = idPattern.exec(content);
+  }
+
+  return ids;
+};
+
+/**
+ * @param {string} content
+ * @returns {string}
+ */
+const addHeadingAnchorLinks = (content) => {
+  const usedIds = collectIds(content);
+  let index = 0;
+  let updated = "";
+
+  while (index < content.length) {
+    const nextH2 = content.indexOf("<h2", index);
+    const nextH3 = content.indexOf("<h3", index);
+    const nextHeading = [nextH2, nextH3].filter((pos) => pos !== -1).sort((a, b) => a - b)[0];
+
+    if (nextHeading == null) {
+      updated += content.slice(index);
+      break;
+    }
+
+    updated += content.slice(index, nextHeading);
+
+    const level = content[nextHeading + 2] === "2" ? 2 : 3;
+    const openTagEnd = findTagEnd(content, nextHeading);
+    if (openTagEnd === -1) {
+      updated += content.slice(nextHeading);
+      break;
+    }
+
+    const openTag = content.slice(nextHeading, openTagEnd + 1);
+    const closeTag = `</h${level}>`;
+    const closeTagIndex = content.indexOf(closeTag, openTagEnd + 1);
+    if (closeTagIndex === -1) {
+      updated += content.slice(nextHeading);
+      break;
+    }
+
+    const innerHtml = content.slice(openTagEnd + 1, closeTagIndex);
+    const idMatch = openTag.match(/\bid=(["'])(.*?)\1/);
+    const existingId = idMatch?.[2] ? String(idMatch[2]) : "";
+    const baseSlug = slugifyValue(headingTextFromInnerHtml(innerHtml));
+    const generatedId = baseSlug || `section-${level}`;
+    const headingId = existingId ? existingId : ensureUniqueId(generatedId, usedIds);
+    const updatedOpenTag = headingId ? addIdToOpenTag(openTag, headingId) : openTag;
+
+    if (headingId) usedIds.add(headingId);
+
+    const anchorHrefPattern = headingId
+      ? new RegExp(`\\bhref=(["'])#${escapeRegExp(headingId)}\\1`)
+      : null;
+    const alreadyAnchored = /\bheading-anchor\b/.test(innerHtml) || (anchorHrefPattern ? anchorHrefPattern.test(innerHtml) : false);
+    const updatedInnerHtml = alreadyAnchored || !headingId
+      ? innerHtml
+      : `${innerHtml}<a class="heading-anchor" href="#${headingId}" aria-label="Link to this section">#</a>`;
+
+    updated += `${updatedOpenTag}${updatedInnerHtml}${closeTag}`;
+    index = closeTagIndex + closeTag.length;
+  }
+
+  return updated;
+};
+
 module.exports = function (eleventyConfig) {
   const md = markdownIt({
     html: true,
@@ -34,6 +236,12 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addDataExtension("yaml", (contents) => yaml.load(contents));
   eleventyConfig.addDataExtension("yml", (contents) => yaml.load(contents));
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addTransform("headingAnchors", (content, outputPath) => {
+    if (!outputPath || typeof outputPath !== "string" || !outputPath.endsWith(".html")) {
+      return content;
+    }
+    return addHeadingAnchorLinks(content);
+  });
   eleventyConfig.addFilter("markdownify", (value) => {
     if (!value) return "";
     return md.render(value.toString());
@@ -68,14 +276,7 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("slugify", (value) => {
-    if (!value) return "";
-    return value
-      .toString()
-      .toLowerCase()
-      .trim()
-      .replace(/['"]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
+    return slugifyValue(value);
   });
 
   eleventyConfig.addFilter("stripLeadingDate", (value) => {
