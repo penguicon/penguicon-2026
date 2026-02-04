@@ -385,6 +385,13 @@ module.exports = function (eleventyConfig) {
     return text.split(" ").length;
   });
 
+  eleventyConfig.addFilter("take", (value, limit = 10) => {
+    if (!Array.isArray(value)) return [];
+    const parsedLimit = Number(limit);
+    if (!Number.isFinite(parsedLimit) || parsedLimit <= 0) return [];
+    return value.slice(0, parsedLimit);
+  });
+
   eleventyConfig.addCollection("news", (collectionApi) => {
     return collectionApi
       .getFilteredByGlob("./src/news/**/*.md")

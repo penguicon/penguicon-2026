@@ -469,6 +469,40 @@ h3:focus-within .heading-anchor {
   width: 100%;
 }
 
+.page-shell__news {
+  display: none;
+  width: 100%;
+}
+
+.news-pane__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.news-pane__item a {
+  display: block;
+  padding: 0.35rem 0.45rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 243, 255, 0.14);
+  background: rgba(0, 243, 255, 0.04);
+  text-shadow: none;
+}
+
+.news-pane__item a:hover,
+.news-pane__item a:focus {
+  border-color: rgba(255, 0, 255, 0.3);
+  background: rgba(255, 0, 255, 0.07);
+}
+
+.news-pane__empty {
+  margin: 0;
+  font-family: var(--font-human);
+  font-size: 0.95rem;
+  color: var(--muted-color);
+}
 
 .page-shell__main {
   min-width: 0;
@@ -704,10 +738,15 @@ h3:focus-within .heading-anchor {
    This breakpoint is derived from the current design tokens:
    1100px (max content width) + 260px (filters) + 3rem (2 * 1.5rem gap). */
 @media (min-width: calc(1100px + 260px + 3rem)) {
-  .page-shell--with-filters {
-    grid-template-columns: minmax(0, 1fr) minmax(0, var(--max-width)) minmax(0, 1fr);
+  .page-shell--with-filters,
+  .page-shell--with-news {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--max-width)) minmax(260px, 1fr);
     column-gap: var(--filters-gap);
     align-items: start;
+  }
+
+  .page-shell--with-filters.page-shell--with-news {
+    grid-template-columns: minmax(260px, 1fr) minmax(0, var(--max-width)) minmax(260px, 1fr);
   }
 
   .page-shell__filters {
@@ -719,6 +758,18 @@ h3:focus-within .heading-anchor {
 
   .page-shell__main {
     grid-column: 2;
+  }
+
+  .page-shell__news {
+    display: block;
+    grid-column: 3;
+    align-self: start;
+    justify-self: start;
+    width: min(100%, var(--filters-width));
+  }
+
+  .page-shell--with-news .site-main__content.wrapper {
+    padding-right: calc(var(--gutter) * 0.5);
   }
 }
 

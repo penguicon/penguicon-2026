@@ -49,9 +49,10 @@
         </button>
       </div>
     </header>
-    {% if filtersPane %}
-    <div class="page-shell page-shell--with-filters">
+    <div class="page-shell{% if filtersPane %} page-shell--with-filters{% endif %} page-shell--with-news">
+      {% if filtersPane %}
       {% include filtersPane %}
+      {% endif %}
       <main id="main" class="site-main page-shell__main">
         <div class="site-main__content wrapper">
         {% if page.url == "/" %}
@@ -98,55 +99,8 @@
           {{ content | safe }}
         </div>
       </main>
+      {% include "components/news-pane.njk" %}
     </div>
-    {% else %}
-    <main id="main" class="site-main">
-      <div class="site-main__content wrapper">
-      {% if page.url == "/" %}
-        <section class="home-hero section section--tight">
-          <div class="home-hero__icon">
-            <img class="home-hero__image" src="/assets/images/site-icon.png" alt="Penguicon firebird icon" />
-          </div>
-        </section>
-        <section class="home-countdown section section--tight" aria-labelledby="countdown-title" data-home-countdown="{{ site.eventStart }}">
-          <div class="home-countdown__header">
-            <p class="home-countdown__kicker" id="countdown-title">
-              Countdown to {{ site.name }}!
-            </p>
-            <div class="home-countdown__meta">
-              <span>{{ site.eventDates }}</span>
-              <span>{{ site.eventVenue }}</span>
-              <span>{{ site.eventAddress }}</span>
-            </div>
-          </div>
-          <div class="home-countdown__grid" aria-live="off">
-            <div class="panel home-countdown__item">
-              <span class="home-countdown__number" data-home-countdown-weeks>--</span>
-              <span class="home-countdown__label">Weeks</span>
-            </div>
-            <div class="panel home-countdown__item">
-              <span class="home-countdown__number" data-home-countdown-days>--</span>
-              <span class="home-countdown__label">Days</span>
-            </div>
-            <div class="panel home-countdown__item">
-              <span class="home-countdown__number" data-home-countdown-hours>--</span>
-              <span class="home-countdown__label">Hours</span>
-            </div>
-            <div class="panel home-countdown__item">
-              <span class="home-countdown__number" data-home-countdown-minutes>--</span>
-              <span class="home-countdown__label">Minutes</span>
-            </div>
-            <div class="panel home-countdown__item">
-              <span class="home-countdown__number" data-home-countdown-seconds>--</span>
-              <span class="home-countdown__label">Seconds</span>
-            </div>
-          </div>
-        </section>
-        {% endif %}
-        {{ content | safe }}
-      </div>
-    </main>
-    {% endif %}
     {% if filtersPane %}
     <script src="/assets/filters-pane.js" defer></script>
     {% endif %}
