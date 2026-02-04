@@ -305,8 +305,26 @@ a:focus::after {
   text-align: center;
 }
 
+.site-header__lockup {
+  --lockup-rotate: -10deg;
+  --lockup-skew-x: -15deg;
+  --lockup-translate-x: 0rem;
+  --lockup-translate-y: 1rem;
+  --lockup-scale: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 3rem;
+  white-space: nowrap;
+  transform: rotate(var(--lockup-rotate)) skewX(var(--lockup-skew-x)) scale(var(--lockup-scale)) translate(var(--lockup-translate-x), var(--lockup-translate-y));
+  transform-origin: center;
+}
+
 .site-header__title {
-  margin: 0 auto 0.6rem;
+  margin: 0;
   font-weight: 700;
   font-size: var(--title-size);
   letter-spacing: var(--title-tracking);
@@ -314,17 +332,29 @@ a:focus::after {
   text-shadow: var(--text-shadow);
   font-family: var(--font-display);
   display: inline-block;
+  white-space: nowrap;
   padding: 0 1rem;
   border-radius: 1.1rem;
   background: rgba(11, 14, 26, 0.72);
   border: 1px solid rgba(0, 243, 255, 0.25);
-  transform: rotate(-10deg) skewX(-15deg) translateY(1rem);
-  transform-origin: center;
 }
 
 @media (max-width: 600px) {
+  .site-header__lockup {
+    --lockup-scale: 0.92;
+    --title-size: clamp(1.35rem, 7.5vw, 2.25rem);
+    --title-tracking: 0.1em;
+    --tagline-tracking: 0.06em;
+    --tagline-size: clamp(0.5rem, 2.5vw, 1.15rem);
+    margin-bottom: 2.5rem;
+  }
+
   .site-header__title {
-    transform: rotate(-4deg) skewX(-9deg) translateY(1rem);
+    padding: 0 0.85rem;
+  }
+
+  .site-header__tagline {
+    padding: 0.3rem 0.7rem;
   }
 }
 
@@ -341,7 +371,7 @@ a:focus::after {
 }
 
 .site-header__tagline {
-  margin: 0 auto 2.5rem;
+  margin: 0;
   font-weight: 600;
   letter-spacing: var(--tagline-tracking);
   text-transform: uppercase;
@@ -352,8 +382,6 @@ a:focus::after {
   border-radius: 1rem;
   background: rgba(11, 14, 26, 0.72);
   border: 1px solid rgba(255, 0, 255, 0.24);
-  transform: rotate(-10deg) skewX(-15deg) translateX(10rem) translateY(1rem);
-  transform-origin: center;
 }
 
 .site-header__tagline-text {

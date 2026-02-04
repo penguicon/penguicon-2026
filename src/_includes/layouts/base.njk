@@ -63,12 +63,14 @@
     <header class="site-header">
       <div class="site-header__bg" aria-hidden="true"></div>
       <div class="site-header__content wrapper">
-        <h1 class="site-header__title glitch" data-text="{{ site.name }}">
-          <a class="site-header__title-link" href="/">{{ site.name }}</a>
-        </h1>
-        <p class="site-header__tagline glitch" data-text="{{ site.tagline }}">
-          <span class="site-header__tagline-text">{{ site.tagline }}</span>
-        </p>
+        <div class="site-header__lockup">
+          <h1 class="site-header__title glitch" data-text="{{ site.name }}">
+            <a class="site-header__title-link" href="/">{{ site.name }}</a>
+          </h1>
+          <p class="site-header__tagline glitch" data-text="{{ site.tagline }}">
+            <span class="site-header__tagline-text">{{ site.tagline }}</span>
+          </p>
+        </div>
         <button class="button button--ghost" type="button" data-anim-toggle aria-pressed="false">
           Dejigamaflip
         </button>
