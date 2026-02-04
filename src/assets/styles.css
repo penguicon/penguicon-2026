@@ -1359,6 +1359,18 @@ hr,
   margin: 0;
 }
 
+.news-article__title-date {
+  display: none;
+  margin-left: 0.75rem;
+  font-family: var(--font-human);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--muted-color);
+  white-space: nowrap;
+}
+
 .news-article__meta {
   display: flex;
   flex-wrap: wrap;
@@ -1419,6 +1431,10 @@ hr,
 .page-news [data-expand-target].is-collapsed .news-article__meta,
 .page-news [data-expand-target].is-collapsed .news-article__content {
   display: none;
+}
+
+.page-news [data-expand-target].is-collapsed .news-article__title-date {
+  display: inline-block;
 }
 
 .site-footer {
