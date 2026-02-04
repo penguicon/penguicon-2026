@@ -1432,6 +1432,29 @@ hr,
   font-family: var(--font-human);
 }
 
+.news-goh-figure {
+  margin: 0 0 1rem;
+}
+
+.news-goh-figure__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.news-goh-clear {
+  clear: both;
+}
+
+@media (min-width: 42rem) {
+  .news-goh-figure {
+    float: right;
+    width: min(240px, 42%);
+    margin: 0.15rem 0 1rem 1.25rem;
+  }
+}
+
 .news-read-more {
   font-family: var(--font-display);
   text-transform: uppercase;

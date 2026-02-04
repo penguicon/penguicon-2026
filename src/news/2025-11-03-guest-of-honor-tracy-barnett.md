@@ -7,9 +7,15 @@ tags:
   - guests of honor
 ---
 
+<figure class="news-goh-figure">
+  <img class="news-goh-figure__image" src="/assets/images/gohs/Tracy-Barnett-GoH-300x300.png" alt="Tracy Barnett" loading="lazy" />
+</figure>
+
 A warm Penguicon welcome to our newest Guest of Honor: Tracy Barnett!
 
 In their own words:
+
+<div class="news-goh-clear"></div>
 
 “No matter your frame of reference for any Tracy, I’m the other one. Always there, always memorable, always me.
 

@@ -7,9 +7,15 @@ tags:
   - guests of honor
 ---
 
+<figure class="news-goh-figure">
+  <img class="news-goh-figure__image" src="/assets/images/gohs/David-Weber-GoH-300x300.png" alt="David Weber" loading="lazy" />
+</figure>
+
 Lets have a very warm welcome for Penguicon 2026 newest Guest of Honor, David Weber!
 
 In his own words at davidweber.net:
+
+<div class="news-goh-clear"></div>
 
 “Author’s Note \[and excuse\]: I don’t really do “biography” very well. So what I’m going to do here is to give you most of what I think of as the sort of biographical information people seem to be looking for, and also something a bit more rambling. What I’m really after is to provide a little feel of how and why I do what I do, and not just what I do.
 
