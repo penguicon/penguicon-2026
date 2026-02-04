@@ -36,9 +36,9 @@ description: "Welcome to the Penguicon 2026 site."
   </div>
 </section>
 
-<section class="goh full-bleed section section--roomy" aria-labelledby="goh-title">
+<section class="goh full-bleed section section--roomy">
   <div class="wrapper">
-    <h2 class="goh__title" id="goh-title"><a href="/news/tags/guests-of-honor/">2026 Guests of Honor</a></h2>
+    <h2 class="goh__title"><a href="/news/tags/guests-of-honor/">2026 Guests of Honor</a></h2>
     <div class="goh__grid">
       <figure class="goh__card">
         <a class="goh__card-link" href="/news/guest-of-honor-david-weber/">
