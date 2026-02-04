@@ -599,6 +599,49 @@ h3:focus-within .heading-anchor {
   border-radius: 16px;
 }
 
+.page-flyers .flyer-image-row {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.4rem;
+}
+
+.page-flyers .flyer-image-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
+  transition: transform var(--duration) ease, box-shadow var(--duration) ease;
+}
+
+.page-flyers .flyer-image-card:hover,
+.page-flyers .flyer-image-card:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.46);
+}
+
+.page-flyers .flyer-image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(240px, 100%);
+  max-height: 220px;
+  object-fit: contain;
+}
+
+@media (max-width: 700px) {
+  .page-flyers .flyer-image {
+    max-width: min(200px, 100%);
+    max-height: 200px;
+  }
+}
+
 .page-presenters .presenters-grid {
   display: grid;
   gap: 1.2rem;

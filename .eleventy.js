@@ -232,10 +232,54 @@ module.exports = function (eleventyConfig) {
     );
   }
 
+  /**
+   * @param {string} filename
+   * @returns {string}
+   */
+  const flyerAltText = (filename) => {
+    const parsed = path.parse(filename);
+    const normalized = parsed.name
+      .replace(/[-_]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    return normalized ? normalized : "Penguicon flyer";
+  };
+
+  /** @type {{ filename: string, url: string, alt: string }[]} */
+  const flyerImages = [];
+  const flyerImagesPath = path.join(
+    __dirname,
+    "src",
+    "assets",
+    "images",
+    "flyers",
+  );
+
+  if (fs.existsSync(flyerImagesPath)) {
+    fs.readdirSync(flyerImagesPath, { withFileTypes: true }).forEach((entry) => {
+      if (!entry.isFile()) return;
+      const extension = path.extname(entry.name).toLowerCase();
+      const isImage = extension === ".png"
+        || extension === ".jpg"
+        || extension === ".jpeg"
+        || extension === ".webp";
+      if (!isImage) return;
+
+      flyerImages.push({
+        filename: entry.name,
+        url: encodeURI(`/assets/images/flyers/${entry.name}`),
+        alt: flyerAltText(entry.name),
+      });
+    });
+
+    flyerImages.sort((a, b) => a.filename.localeCompare(b.filename, "en", { numeric: true, sensitivity: "base" }));
+  }
+
   eleventyConfig.setLibrary("md", md);
   eleventyConfig.addDataExtension("yaml", (contents) => yaml.load(contents));
   eleventyConfig.addDataExtension("yml", (contents) => yaml.load(contents));
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addCollection("flyerImages", () => flyerImages);
   eleventyConfig.addTransform("headingAnchors", (content, outputPath) => {
     if (!outputPath || typeof outputPath !== "string" || !outputPath.endsWith(".html")) {
       return content;
