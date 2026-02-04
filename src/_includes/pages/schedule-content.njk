@@ -6,14 +6,16 @@
 
 <section class="schedule-list" data-expand-target>
   {% for item in schedule %}
-  <article class="schedule-item" data-filter-item data-tags="{{ item.tags | join(",") }}" data-participants="{{ item.programparticipants | join(",") }}">
+  {% set tagList = item.tags | asArray %}
+  {% set participantList = item.programparticipants | asArray %}
+  <article class="schedule-item" data-filter-item data-tags="{{ tagList | join(",") }}" data-participants="{{ participantList | join(",") }}">
     <header class="schedule-item__header">
       <h2>{{ item.title }}</h2>
       <p class="schedule-item__meta">
         <span class="schedule-item__room">Room: {{ item.room or "TBD" }}</span>
         <span class="schedule-item__time">Time: {{ item.datetime or "TBD" }}</span>
-        <span class="schedule-item__tags-inline">Tags: {% for tag in item.tags %}<a href="/schedule/tags/{{ tag | slugify }}/">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>
-        <span class="schedule-item__presenters-inline">Presenters: {% for presenterName in item.programparticipants %}<a href="/presenters/#{{ presenterName | slugify }}">{{ presenterName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>
+        {% if tagList.length %}<span class="schedule-item__tags-inline">Tags: {% for tag in tagList %}<a href="/schedule/tags/{{ tag | slugify }}/">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+        {% if participantList.length %}<span class="schedule-item__presenters-inline">Presenters: {% for presenterName in participantList %}<a href="/presenters/#{{ presenterName | slugify }}">{{ presenterName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
       </p>
     </header>
     <p class="schedule-item__description">{{ item.description }}</p>
