@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+title: "Vendors"
+description: "Vendors attending Penguicon 2026."
+bodyClass: "page-vendors"
+permalink: "/vendors/index.html"
+---
+
+<h1>Vendors</h1>
+
+{% if vendors and (vendors | length) %}
+{% set sortedVendors = vendors | sort(attribute="business_name") | sort(attribute="category") %}
+{% for vendor in sortedVendors %}
+  {% set vendorCategory = vendor.category | default("") %}
+  <article class="vendor-card panel" id="{{ vendor.business_name | slugify }}">
+    <header class="vendor-card__header">
+      <h2 class="vendor-card__name">{{ vendor.business_name }}</h2>
+      {% if vendorCategory or vendor.contact_person %}
+      <p class="vendor-card__meta">{% if vendorCategory %}{{ vendorCategory }}{% endif %}{% if vendorCategory and vendor.contact_person %} • {% endif %}{% if vendor.contact_person %}{{ vendor.contact_person }}{% endif %}</p>
+      {% endif %}
+    </header>
+      {% if vendor.description %}
+    <div class="vendor-card__description">
+      {{ vendor.description | markdownify | safe }}
+    </div>
+      {% endif %}
+  </article>
+{% endfor %}
+
+{% else %}
+<p>Vendor list coming soon.</p>
+{% endif %}

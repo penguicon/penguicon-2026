@@ -132,12 +132,11 @@ a:focus::after {
 
 .site-header__bg::before {
   background:
-    url("images/glitch.svg") no-repeat center 74% / cover,
+    url("images/glitch.svg") no-repeat center 20% / cover,
     linear-gradient(135deg, rgba(12, 10, 18, 0.98) 0%, rgba(11, 11, 25, 0.95) 100%),
     repeating-linear-gradient(-12deg, rgba(0, 243, 255, 0.35) 0 2px, transparent 2px 10px),
     repeating-linear-gradient(-12deg, rgba(255, 0, 255, 0.35) 0 3px, transparent 3px 14px),
     repeating-linear-gradient(-12deg, rgba(0, 243, 255, 0.2) 0 1px, transparent 1px 6px);
-  opacity: 0.75;
   clip-path: var(--header-clip);
 }
 
@@ -871,6 +870,48 @@ h3:focus-within .heading-anchor {
     width: min(180px, 100%);
     height: auto;
   }
+}
+
+.page-vendors .vendors-grid {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.page-vendors .vendor-card.panel {
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.page-vendors .vendor-card__header {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.page-vendors .vendor-card__name {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.page-vendors .vendor-card__meta {
+  margin: 0;
+  font-family: var(--font-human);
+  color: var(--muted-color);
+}
+
+.page-vendors .vendor-card__description {
+  font-family: var(--font-human);
+  color: var(--fg-color);
+}
+
+.page-vendors .vendor-card__description > :first-child {
+  margin-top: 0;
+}
+
+.page-vendors .vendor-card__description > :last-child {
+  margin-bottom: 0;
 }
 
 /* Note: CSS custom properties (var(--foo)) are not supported in media queries across browsers.
