@@ -10,7 +10,7 @@ layout: layouts/base.njk
       {% if author %}<span>By {{ author }}</span>{% endif %}
       {% set tagList = tags | asArray %}
       {% if tagList.length %}
-        <span class="news-article__tags-inline">
+        <span class="news-article__tags-inline">Tags:
           {% for tag in tagList %}
             <span class="news-tag">{{ tag }}</span>
           {% endfor %}
