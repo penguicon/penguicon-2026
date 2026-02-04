@@ -41,24 +41,34 @@ description: "Welcome to the Penguicon 2026 site."
     <h2 class="goh__title" id="goh-title"><a href="/news/tags/guests-of-honor/">2026 Guests of Honor</a></h2>
     <div class="goh__grid">
       <figure class="goh__card">
-        <img class="goh__image" src="/assets/images/gohs/David-Weber-GoH-300x300.png" alt="David Weber" loading="lazy" />
-        <figcaption class="goh__name">David Weber</figcaption>
+        <a class="goh__card-link" href="/news/guest-of-honor-david-weber/">
+          <img class="goh__image" src="/assets/images/gohs/David-Weber-GoH-300x300.png" alt="David Weber" loading="lazy" />
+          <figcaption class="goh__name">David Weber</figcaption>
+        </a>
       </figure>
       <figure class="goh__card">
-        <img class="goh__image" src="/assets/images/gohs/Jennifer-Blackstream-GoH-300x300.png" alt="Jennifer Blackstream" loading="lazy" />
-        <figcaption class="goh__name">Jennifer Blackstream</figcaption>
+        <a class="goh__card-link" href="/news/guest-of-honor-jennifer-blackstream/">
+          <img class="goh__image" src="/assets/images/gohs/Jennifer-Blackstream-GoH-300x300.png" alt="Jennifer Blackstream" loading="lazy" />
+          <figcaption class="goh__name">Jennifer Blackstream</figcaption>
+        </a>
       </figure>
       <figure class="goh__card">
-        <img class="goh__image" src="/assets/images/gohs/Tracy-Barnett-GoH-300x300.png" alt="Tracy Barnett" loading="lazy" />
-        <figcaption class="goh__name">Tracy Barnett</figcaption>
+        <a class="goh__card-link" href="/news/guest-of-honor-tracy-barnett/">
+          <img class="goh__image" src="/assets/images/gohs/Tracy-Barnett-GoH-300x300.png" alt="Tracy Barnett" loading="lazy" />
+          <figcaption class="goh__name">Tracy Barnett</figcaption>
+        </a>
       </figure>
       <figure class="goh__card">
-        <img class="goh__image" src="/assets/images/gohs/Ryan-Rose-GoH-300x300.png" alt="Ryan Rose" loading="lazy" />
-        <figcaption class="goh__name">Ryan Rose</figcaption>
+        <a class="goh__card-link" href="/news/guest-of-honor-ryan-rose/">
+          <img class="goh__image" src="/assets/images/gohs/Ryan-Rose-GoH-300x300.png" alt="Ryan Rose" loading="lazy" />
+          <figcaption class="goh__name">Ryan Rose</figcaption>
+        </a>
       </figure>
       <figure class="goh__card">
-        <img class="goh__image" src="/assets/images/gohs/Tanuki-Dan-Icon-1-e1765154762196.png" alt="Tanuki Dan" loading="lazy" />
-        <figcaption class="goh__name">Tanuki Dan</figcaption>
+        <a class="goh__card-link" href="/news/guest-of-honor-tanuki-dan/">
+          <img class="goh__image" src="/assets/images/gohs/Tanuki-Dan-Icon-1-e1765154762196.png" alt="Tanuki Dan" loading="lazy" />
+          <figcaption class="goh__name">Tanuki Dan</figcaption>
+        </a>
       </figure>
     </div>
   </div>

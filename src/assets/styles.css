@@ -965,6 +965,26 @@ hr,
   box-shadow: 0 0 18px rgba(183, 58, 255, 0.35);
 }
 
+.goh__card-link {
+  display: block;
+  color: inherit;
+  text-shadow: none;
+}
+
+.goh__card-link::after {
+  display: none;
+}
+
+.goh__card-link:hover,
+.goh__card-link:focus {
+  color: inherit;
+}
+
+.goh__card:focus-within {
+  border-color: rgba(0, 243, 255, 0.75);
+  box-shadow: 0 0 18px rgba(0, 243, 255, 0.35);
+}
+
 .goh__image {
   display: block;
   width: 100%;
