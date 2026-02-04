@@ -30,8 +30,8 @@
   --h2-size: clamp(1.5rem, 3.5vw, 2.1rem);
   --h3-size: clamp(1.15rem, 2.5vw, 1.5rem);
   --countdown-margin-top: 2rem;
-  --filters-width: 260px;
-  --filters-gap: 1.5rem;
+  --filters-width: 500px;
+  --filters-gap: 0.1rem;
 }
 
 *,
@@ -513,7 +513,6 @@ h3:focus-within .heading-anchor {
   background: rgba(0, 243, 255, 0.08);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
-  text-transform: uppercase;
   font-family: var(--font-display);
   color: var(--primary-color);
   cursor: pointer;
