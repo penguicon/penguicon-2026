@@ -314,6 +314,18 @@ a:focus::after {
   text-shadow: var(--text-shadow);
   font-family: var(--font-display);
   display: inline-block;
+  padding: 0 1rem;
+  border-radius: 1.1rem;
+  background: rgba(11, 14, 26, 0.72);
+  border: 1px solid rgba(0, 243, 255, 0.25);
+  transform: rotate(-10deg) skewX(-15deg) translateY(1rem);
+  transform-origin: center;
+}
+
+@media (max-width: 600px) {
+  .site-header__title {
+    transform: rotate(-4deg) skewX(-9deg) translateY(1rem);
+  }
 }
 
 .site-header__title-link {
@@ -334,12 +346,22 @@ a:focus::after {
   letter-spacing: var(--tagline-tracking);
   text-transform: uppercase;
   font-size: var(--tagline-size);
+  text-shadow: var(--text-shadow);
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border-radius: 1rem;
+  background: rgba(11, 14, 26, 0.72);
+  border: 1px solid rgba(255, 0, 255, 0.24);
+  transform: rotate(-10deg) skewX(-15deg) translateX(10rem) translateY(1rem);
+  transform-origin: center;
+}
+
+.site-header__tagline-text {
   background: linear-gradient(90deg, var(--accent-color), var(--primary-color), var(--primary-alt-color));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  text-shadow: var(--text-shadow);
 }
 
 .glitch {
