@@ -1,0 +1,24 @@
+<aside class="page-shell__tracks" aria-label="Tracks">
+  <div class="filters-panel">
+    <h2 class="filters-panel__title">Tracks</h2>
+    {% set tracks = [
+      "Tech",
+      "Literature",
+      "Boardgames",
+      "Costuming",
+      "DIY",
+      "Music",
+      "Film",
+      "Food",
+      "Action Adventure",
+      "After Dark",
+      "Eco",
+      "Life"
+    ] %}
+    <ul class="tracks-pane__list">
+      {% for track in tracks %}
+      <li class="tracks-pane__item"><a href="/schedule/tags/{{ track | slugify }}/">{{ track }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</aside>
