@@ -1,0 +1,22 @@
+---
+layout: layouts/base.njk
+title: "Badges"
+description: "Badge sales information will be available soon."
+bodyClass: "page-badges"
+permalink: "/badges/index.html"
+---
+
+Are you ready to get your badges for Penguicon 2026?
+
+[Click Here For Badges!](https://penguicon2026.sched.com/?iframe=no)
+
+FYI – If you are purchasing multiple badges, please note that you will have to log into Sched (using the link emailed to you with your receipt) and transfer them to the individuals you are purchasing them for, and they will need to fill out their registration information from there. This ensures badges are printed with correct names! Badge transfer guide here.
+
+To keep everything running smoothly:
+
+Age will be verified at check-in
+If an adult accidentally purchases a teen or kid badge, they’ll need to pay the difference to receive the appropriate badge
+We won’t be issuing refunds in those cases
+As always, adult-only programming and spaces will remain 18+, with ID checks at the door.
+
+[Click Here For Badges!](https://penguicon2026.sched.com/?iframe=no)

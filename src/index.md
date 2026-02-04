@@ -23,7 +23,7 @@ description: "Welcome to the Penguicon 2026 site."
       <p class="start-here__text">
         Make sure to grab your badge in advance so we can print it for you! The earlier you buy, the more money you save.
       </p>
-      <a class="button start-here__link" href="/tickets/">Get Your Badge!</a>
+      <a class="button start-here__link" href="/badges/">Get Your Badge!</a>
     </article>
     <article class="panel start-here__panel">
       <span class="start-here__number">3</span>

@@ -590,6 +590,15 @@ h3:focus-within .heading-anchor {
   color: var(--fg-color);
 }
 
+.page-badges #sched-iframed {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: clamp(900px, 150vh, 2400px);
+  border: 1px solid rgba(0, 243, 255, 0.16);
+  border-radius: 16px;
+}
+
 .page-presenters .presenters-grid {
   display: grid;
   gap: 1.2rem;
