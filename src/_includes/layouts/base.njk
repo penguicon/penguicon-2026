@@ -25,15 +25,34 @@
         <nav>
           <ul class="site-header__nav-list">
             <li><a class="site-header__nav-link" href="/">Home</a></li>
-            <li><a class="site-header__nav-link" href="/news/">News</a></li>
-            <li><a class="site-header__nav-link" href="/schedule/">Schedule</a></li>
-            <li><a class="site-header__nav-link" href="/presenters/">Presenters</a></li>
             <li><a class="site-header__nav-link" href="/badges/">Badges</a></li>
-            <li><a class="site-header__nav-link" href="/flyers/">Flyers</a></li>
             <li><a class="site-header__nav-link" href="/hotel/">Hotel</a></li>
-            <li><a class="site-header__nav-link" href="/get-involved/">Get Involved</a></li>
+            <li class="site-header__nav-item site-header__nav-item--submenu" data-nav-submenu>
+              <button class="site-header__nav-link site-header__nav-button" type="button" data-nav-submenu-toggle aria-expanded="false" aria-controls="nav-submenu-programming">
+                Programming
+              </button>
+              <ul class="site-header__submenu" id="nav-submenu-programming" data-nav-submenu-panel hidden>
+                <li><a class="site-header__nav-link" href="/schedule/">Schedule</a></li>
+                <li><a class="site-header__nav-link" href="/news/tags/guests-of-honor/">Guests of Honor</a></li>
+                <li><a class="site-header__nav-link" href="/presenters/">Presenters</a></li>
+                <li><a class="site-header__nav-link" href="/news/tags/vendors/">Vendors</a></li>
+              </ul>
+            </li>
+            <li class="site-header__nav-item site-header__nav-item--submenu" data-nav-submenu>
+              <button class="site-header__nav-link site-header__nav-button" type="button" data-nav-submenu-toggle aria-expanded="false" aria-controls="nav-submenu-get-involved">
+                Get Involved
+              </button>
+              <ul class="site-header__submenu" id="nav-submenu-get-involved" data-nav-submenu-panel hidden>
+                <li><a class="site-header__nav-link" href="/news/tags/volunteer/">Volunteer</a></li>
+                <li><a class="site-header__nav-link" href="/news/meetings/">Meetings</a></li>
+                <li><a class="site-header__nav-link" href="/news/tags/fundraising/">Donate</a></li>
+                <li><a class="site-header__nav-link" href="/sponsor/">Sponsor</a></li>
+                <li><a class="site-header__nav-link" href="/flyers/">Flyers</a></li>
+                <li><a class="site-header__nav-link" href="/merch/">Merch</a></li>
+              </ul>
+            </li>
+            <li><a class="site-header__nav-link" href="/news/">News</a></li>
             <li><a class="site-header__nav-link" href="/contact/">Contact</a></li>
-            <li><a class="site-header__nav-link" href="/sponsor/">Sponsor</a></li>
           </ul>
         </nav>
       </div>
@@ -107,6 +126,7 @@
     {% if filtersPane %}
     <script src="/assets/filters-pane.js" defer></script>
     {% endif %}
+    <script src="/assets/nav-submenu.js" defer></script>
     <footer class="site-footer">
       <div class="site-footer__content wrapper">
         <p class="site-header__tagline glitch"><span>Penguicon and Pride: Rise from the Ashes</span></p>
