@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Oswald:wght@300;400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Source+Sans+3:wght@400;500;600&display=swap");
 
 :root {
   color-scheme: dark;
@@ -9,9 +9,9 @@
   --bg-color: #0b0e1a;
   --panel-color: #141625;
   --muted-color: #8a8fb3;
-  --font-body: "Oswald", "Helvetica Neue", sans-serif;
-  --font-display: "Orbitron", "Oswald", sans-serif;
-  --font-human: "Source Sans 3", "Oswald", sans-serif;
+  --font-body: "Source Sans 3", "Helvetica Neue", sans-serif;
+  --font-display: "Orbitron", "Source Sans 3", sans-serif;
+  --font-human: "Source Sans 3", "Helvetica Neue", sans-serif;
   --duration: 0.5s;
   --line-width: 4px;
   --glow-shadow: 0 0 10px rgba(0, 243, 255, 0.7);
@@ -557,7 +557,7 @@ h3:focus-within .heading-anchor {
   background: rgba(0, 243, 255, 0.08);
   font-size: 0.7rem;
   letter-spacing: 0.12em;
-  font-family: var(--font-display);
+  font-family: var(--font-human);
   color: var(--primary-color);
   cursor: pointer;
   transition: border-color var(--duration) ease, color var(--duration) ease, background var(--duration) ease;
