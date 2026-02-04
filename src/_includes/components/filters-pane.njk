@@ -18,8 +18,8 @@
     {% endif %}
     {% if filtersTags and filtersTags.length %}
     <div class="filters-section">
-      <p class="filters-section__label">{{ filtersTagsLabel | default("Tags") }}</p>
-      <div class="filters-toggles" data-filters-tags>
+      <button class="filters-section__label filters-section__toggle" type="button" data-filters-section-toggle aria-expanded="true" aria-controls="filters-tags">{{ filtersTagsLabel | default("Tags") }}</button>
+      <div class="filters-toggles" data-filters-tags id="filters-tags">
         <button class="toggle-button" type="button" data-tag-toggle="all" aria-pressed="true">All</button>
         <button class="toggle-button" type="button" data-tag-toggle="none" aria-pressed="false">None</button>
         {% for tag in filtersTags %}
@@ -28,10 +28,22 @@
       </div>
     </div>
     {% endif %}
+    {% if filtersTags and filtersTags.length %}
+    <div class="filters-section">
+      <button class="filters-section__label filters-section__toggle" type="button" data-filters-section-toggle aria-expanded="false" aria-controls="filters-exclude-tags">{{ filtersExcludeTagsLabel | default("Exclude tags") }}</button>
+      <div class="filters-toggles" data-filters-exclude-tags id="filters-exclude-tags" hidden>
+        <button class="toggle-button" type="button" data-exclude-tag-toggle="all" aria-pressed="false">All</button>
+        <button class="toggle-button" type="button" data-exclude-tag-toggle="none" aria-pressed="true">None</button>
+        {% for tag in filtersTags %}
+        <button class="toggle-button" type="button" data-exclude-tag="{{ tag }}" data-exclude-tag-slug="{{ tag | slugify }}" aria-pressed="false">{{ tag }}</button>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
     {% if filtersParticipants and filtersParticipants.length %}
     <div class="filters-section">
-      <p class="filters-section__label">{{ filtersParticipantsLabel | default("Participants") }}</p>
-      <div class="filters-toggles" data-filters-participants>
+      <button class="filters-section__label filters-section__toggle" type="button" data-filters-section-toggle aria-expanded="true" aria-controls="filters-participants">{{ filtersParticipantsLabel | default("Participants") }}</button>
+      <div class="filters-toggles" data-filters-participants id="filters-participants">
         <button class="toggle-button" type="button" data-participant-toggle="all" aria-pressed="true">All</button>
         <button class="toggle-button" type="button" data-participant-toggle="none" aria-pressed="false">None</button>
         {% for participant in filtersParticipants %}
@@ -42,8 +54,8 @@
     {% endif %}
     {% if filtersAuthors and filtersAuthors.length %}
     <div class="filters-section">
-      <p class="filters-section__label">{{ filtersAuthorsLabel | default("Authors") }}</p>
-      <div class="filters-toggles" data-filters-authors>
+      <button class="filters-section__label filters-section__toggle" type="button" data-filters-section-toggle aria-expanded="true" aria-controls="filters-authors">{{ filtersAuthorsLabel | default("Authors") }}</button>
+      <div class="filters-toggles" data-filters-authors id="filters-authors">
         <button class="toggle-button" type="button" data-author-toggle="all" aria-pressed="true">All</button>
         <button class="toggle-button" type="button" data-author-toggle="none" aria-pressed="false">None</button>
         {% for author in filtersAuthors %}

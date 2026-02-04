@@ -70,9 +70,35 @@
   }
 
   const tagContainer = document.querySelector("[data-filters-tags]");
+  const excludeTagContainer = document.querySelector("[data-filters-exclude-tags]");
   const participantContainer = document.querySelector("[data-filters-participants]");
   const authorContainer = document.querySelector("[data-filters-authors]");
-  if (!tagContainer && !participantContainer && !authorContainer) return;
+  if (!tagContainer && !excludeTagContainer && !participantContainer && !authorContainer) return;
+
+  const sectionToggles = Array.from(document.querySelectorAll("[data-filters-section-toggle]"));
+  const wireSectionToggle = (toggle) => {
+    if (!(toggle instanceof HTMLButtonElement)) return;
+
+    const controls = toggle.getAttribute("aria-controls");
+    if (!controls) return;
+    const panel = document.getElementById(controls);
+    if (!(panel instanceof HTMLElement)) return;
+
+    const setSectionExpanded = (expanded) => {
+      toggle.setAttribute("aria-expanded", expanded ? "true" : "false");
+      panel.hidden = !expanded;
+    };
+
+    const expanded = toggle.getAttribute("aria-expanded") === "true";
+    setSectionExpanded(expanded);
+
+    toggle.addEventListener("click", () => {
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      setSectionExpanded(!expanded);
+    });
+  };
+
+  sectionToggles.forEach((toggle) => wireSectionToggle(toggle));
 
   const parseList = (value) =>
     String(value || "")
@@ -168,6 +194,16 @@
     valueSlugDatasetKey: "tagSlug",
   });
 
+  const excludeTagGroup = createToggleGroup({
+    container: excludeTagContainer,
+    itemDatasetKey: "tags",
+    valueSelector: "[data-exclude-tag]",
+    allSelector: '[data-exclude-tag-toggle="all"]',
+    noneSelector: '[data-exclude-tag-toggle="none"]',
+    valueDatasetKey: "excludeTag",
+    valueSlugDatasetKey: "excludeTagSlug",
+  });
+
   const participantGroup = createToggleGroup({
     container: participantContainer,
     itemDatasetKey: "participants",
@@ -216,16 +252,32 @@
   };
 
   const updateVisibility = () => {
+    const excludedTags = excludeTagGroup ? excludeTagGroup.getActiveValues() : [];
     items.forEach((item) => {
-      const visible = groups.some((group) => {
+      const visible = groups.every((group) => {
         const activeValues = group.getActiveValues();
-        if (activeValues.length === 0) return false;
+        if (activeValues.length === 0) return true;
         return group.itemMatches(item, activeValues);
       });
-      item.hidden = !visible;
+      if (!visible) {
+        item.hidden = true;
+        return;
+      }
+
+      if (excludedTags.length > 0) {
+        const tags = parseList(item.dataset.tags);
+        const excluded = tags.some((tag) => excludedTags.includes(tag));
+        if (excluded) {
+          item.hidden = true;
+          return;
+        }
+      }
+
+      item.hidden = false;
     });
 
     if (tagGroup) tagGroup.syncAllNoneButtons();
+    if (excludeTagGroup) excludeTagGroup.syncAllNoneButtons();
     if (participantGroup) participantGroup.syncAllNoneButtons();
     if (authorGroup) authorGroup.syncAllNoneButtons();
     syncGlobalButtons();
@@ -255,6 +307,7 @@
   }
 
   if (tagGroup) tagGroup.wireEvents(updateVisibility);
+  if (excludeTagGroup) excludeTagGroup.wireEvents(updateVisibility);
   if (participantGroup) participantGroup.wireEvents(updateVisibility);
   if (authorGroup) authorGroup.wireEvents(updateVisibility);
   if (globalAllButton) {
