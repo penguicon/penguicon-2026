@@ -74,9 +74,11 @@
         </button>
       </div>
     </header>
-    <div class="page-shell{% if filtersPane %} page-shell--with-filters{% endif %} page-shell--with-news">
+    <div class="page-shell{% if filtersPane %} page-shell--with-filters{% else %} page-shell--with-tracks{% endif %} page-shell--with-news">
       {% if filtersPane %}
       {% include filtersPane %}
+      {% else %}
+      {% include "components/tracks-pane.njk" %}
       {% endif %}
       <main id="main" class="site-main page-shell__main">
         <div class="site-main__content wrapper">
