@@ -94,7 +94,7 @@ a:focus::after {
   position: absolute;
   top: 12px;
   left: -999px;
-  z-index: 5;
+  z-index: 20;
   background: var(--panel-color);
   color: var(--fg-color);
   padding: 0.4rem 0.8rem;
@@ -151,8 +151,18 @@ a:focus::after {
   z-index: 1;
 }
 
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 0.5rem 0;
+  background: rgba(11, 14, 26, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+}
+
 .site-header__nav {
-  padding-top: 0.5rem;
+  padding-top: 0;
 }
 
 .site-header__nav-list {

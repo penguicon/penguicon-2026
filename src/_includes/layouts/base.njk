@@ -17,8 +17,7 @@
   </head>
   <body class="{{ bodyClass | default('') }}">
     <a class="site-skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="site-header__bg" aria-hidden="true"></div>
+    <div class="site-nav">
       <div class="site-header__nav wrapper">
         <nav aria-label="Primary">
           <ul class="site-header__nav-list">
@@ -28,13 +27,15 @@
             <li><a class="site-header__nav-link" href="/presenters/">Presenters</a></li>
             <li><a class="site-header__nav-link" href="/tickets/">Tickets</a></li>
             <li><a class="site-header__nav-link" href="/hotel/">Hotel</a></li>
-            <li><a class="site-header__nav-link" href="/info/">Info</a></li>
             <li><a class="site-header__nav-link" href="/get-involved/">Get Involved</a></li>
             <li><a class="site-header__nav-link" href="/contact/">Contact</a></li>
             <li><a class="site-header__nav-link" href="/sponsor/">Sponsor</a></li>
           </ul>
         </nav>
       </div>
+    </div>
+    <header class="site-header">
+      <div class="site-header__bg" aria-hidden="true"></div>
       <div class="site-header__content wrapper">
         <h1 class="site-header__title glitch" data-text="{{ site.name }}">
           <a class="site-header__title-link" href="/">{{ site.name }}</a>
