@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+title: "Schedule"
+description: "Draft schedule for Penguicon 2026."
+bodyClass: "page-schedule"
+pagination:
+  data: collections.scheduleParticipants
+  size: 1
+  alias: presetParticipant
+permalink: "/schedule/participants/{{ presetParticipant | slugify }}/index.html"
+---
+
+{% include "pages/schedule-content.njk" %}

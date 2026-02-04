@@ -398,6 +398,82 @@ module.exports = function (eleventyConfig) {
       .sort((a, b) => b.date - a.date);
   });
 
+  eleventyConfig.addCollection("newsTags", (collectionApi) => {
+    const set = new Set();
+    collectionApi.getFilteredByGlob("./src/news/**/*.md").forEach((post) => {
+      const tags = Array.isArray(post?.data?.tags)
+        ? post.data.tags
+        : post?.data?.tags
+          ? [post.data.tags]
+          : [];
+      tags.forEach((tag) => {
+        if (tag != null) set.add(String(tag));
+      });
+    });
+    return Array.from(set)
+      .filter((tag) => tag.length > 0)
+      .sort((a, b) => a.localeCompare(b));
+  });
+
+  eleventyConfig.addCollection("newsAuthors", (collectionApi) => {
+    const set = new Set();
+    collectionApi.getFilteredByGlob("./src/news/**/*.md").forEach((post) => {
+      const authors = Array.isArray(post?.data?.authors)
+        ? post.data.authors
+        : post?.data?.authors
+          ? [post.data.authors]
+          : post?.data?.author
+            ? [post.data.author]
+            : [];
+      authors.forEach((author) => {
+        if (author != null) set.add(String(author));
+      });
+    });
+    return Array.from(set)
+      .filter((author) => author.length > 0)
+      .sort((a, b) => a.localeCompare(b));
+  });
+
+  const scheduleSource = path.join(__dirname, "src", "_data", "schedule.yaml");
+  const scheduleRaw = fs.existsSync(scheduleSource)
+    ? fs.readFileSync(scheduleSource, "utf8")
+    : "";
+  const scheduleData = scheduleRaw ? yaml.load(scheduleRaw) : [];
+
+  eleventyConfig.addCollection("scheduleTags", () => {
+    const set = new Set();
+    (Array.isArray(scheduleData) ? scheduleData : []).forEach((item) => {
+      const tags = Array.isArray(item?.tags)
+        ? item.tags
+        : item?.tags
+          ? [item.tags]
+          : [];
+      tags.forEach((tag) => {
+        if (tag != null) set.add(String(tag));
+      });
+    });
+    return Array.from(set)
+      .filter((tag) => tag.length > 0)
+      .sort((a, b) => a.localeCompare(b));
+  });
+
+  eleventyConfig.addCollection("scheduleParticipants", () => {
+    const set = new Set();
+    (Array.isArray(scheduleData) ? scheduleData : []).forEach((item) => {
+      const participants = Array.isArray(item?.programparticipants)
+        ? item.programparticipants
+        : item?.programparticipants
+          ? [item.programparticipants]
+          : [];
+      participants.forEach((name) => {
+        if (name != null) set.add(String(name));
+      });
+    });
+    return Array.from(set)
+      .filter((name) => name.length > 0)
+      .sort((a, b) => a.localeCompare(b));
+  });
+
   return {
     dir: {
       input: "src",

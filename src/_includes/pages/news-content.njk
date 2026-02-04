@@ -1,11 +1,3 @@
----
-layout: layouts/base.njk
-title: "News"
-description: "Updates and announcements from the Penguicon team."
-bodyClass: "page-news"
-permalink: "/news/index.html"
----
-
 <section class="news-hero section">
   <h2 class="news-hero__title">Updates and announcements</h2>
 </section>
@@ -28,7 +20,7 @@ permalink: "/news/index.html"
               {% if tagList.length %}
                 <span class="news-article__tags-inline">Tags:
                   {% for tag in tagList %}
-                    <span class="news-tag">{{ tag }}</span>
+                    <a class="news-tag" href="/news/tags/{{ tag | slugify }}/">{{ tag }}</a>
                   {% endfor %}
                 </span>
               {% endif %}

@@ -1,11 +1,3 @@
----
-layout: layouts/base.njk
-title: "Schedule"
-description: "Draft schedule for Penguicon 2026."
-bodyClass: "page-schedule"
-permalink: "/schedule/index.html"
----
-
 <h1>Schedule</h1>
 <p>
   The following is a list of fictional events for Penguicon 2026. The only way they'll become real is if
@@ -20,7 +12,7 @@ permalink: "/schedule/index.html"
       <p class="schedule-item__meta">
         <span class="schedule-item__room">Room: {{ item.room or "TBD" }}</span>
         <span class="schedule-item__time">Time: {{ item.datetime or "TBD" }}</span>
-        <span class="schedule-item__tags-inline">Tags: {{ item.tags | join(", ") }}</span>
+        <span class="schedule-item__tags-inline">Tags: {% for tag in item.tags %}<a href="/schedule/tags/{{ tag | slugify }}/">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>
         <span class="schedule-item__presenters-inline">Presenters: {% for presenterName in item.programparticipants %}<a href="/presenters/#{{ presenterName | slugify }}">{{ presenterName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>
       </p>
     </header>

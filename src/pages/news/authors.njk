@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+title: "News"
+description: "Updates and announcements from the Penguicon team."
+bodyClass: "page-news"
+pagination:
+  data: collections.newsAuthors
+  size: 1
+  alias: presetAuthor
+permalink: "/news/authors/{{ presetAuthor | slugify }}/index.html"
+---
+
+{% include "pages/news-content.njk" %}

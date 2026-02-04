@@ -23,7 +23,7 @@
         <button class="toggle-button" type="button" data-tag-toggle="all" aria-pressed="true">All</button>
         <button class="toggle-button" type="button" data-tag-toggle="none" aria-pressed="false">None</button>
         {% for tag in filtersTags %}
-        <button class="toggle-button" type="button" data-tag="{{ tag }}" aria-pressed="true">{{ tag }}</button>
+        <button class="toggle-button" type="button" data-tag="{{ tag }}" data-tag-slug="{{ tag | slugify }}" aria-pressed="true">{{ tag }}</button>
         {% endfor %}
       </div>
     </div>
@@ -35,7 +35,7 @@
         <button class="toggle-button" type="button" data-participant-toggle="all" aria-pressed="true">All</button>
         <button class="toggle-button" type="button" data-participant-toggle="none" aria-pressed="false">None</button>
         {% for participant in filtersParticipants %}
-        <button class="toggle-button" type="button" data-participant="{{ participant }}" aria-pressed="true">{{ participant }}</button>
+        <button class="toggle-button" type="button" data-participant="{{ participant }}" data-participant-slug="{{ participant | slugify }}" aria-pressed="true">{{ participant }}</button>
         {% endfor %}
       </div>
     </div>
@@ -47,7 +47,7 @@
         <button class="toggle-button" type="button" data-author-toggle="all" aria-pressed="true">All</button>
         <button class="toggle-button" type="button" data-author-toggle="none" aria-pressed="false">None</button>
         {% for author in filtersAuthors %}
-        <button class="toggle-button" type="button" data-author="{{ author }}" aria-pressed="true">{{ author }}</button>
+        <button class="toggle-button" type="button" data-author="{{ author }}" data-author-slug="{{ author | slugify }}" aria-pressed="true">{{ author }}</button>
         {% endfor %}
       </div>
     </div>
