@@ -58,15 +58,15 @@ bodyClass: "page-edit-schedule"
       <input id="schedule-room" name="room" type="text" />
     </div>
 
-    <div class="edit-field">
-      <label for="schedule-programparticipants">Program participants</label>
-      <textarea id="schedule-programparticipants" name="programparticipants" placeholder="One per line (or comma-separated)"></textarea>
-    </div>
+	    <div class="edit-field">
+	      <label for="schedule-programparticipants">Program participants</label>
+	      <textarea id="schedule-programparticipants" name="programparticipants" placeholder="One per line (or comma-separated)" data-edit-list-picker="programparticipants"></textarea>
+	    </div>
 
-    <div class="edit-field">
-      <label for="schedule-tags">Tags</label>
-      <textarea id="schedule-tags" name="tags" placeholder="One per line (or comma-separated)"></textarea>
-    </div>
+	    <div class="edit-field">
+	      <label for="schedule-tags">Tags</label>
+	      <textarea id="schedule-tags" name="tags" placeholder="One per line (or comma-separated)" data-edit-list-picker="tags"></textarea>
+	    </div>
 
     <div class="edit-field">
       <label for="schedule-description">Description</label>
@@ -98,10 +98,22 @@ bodyClass: "page-edit-schedule"
 	      <button class="edit-button" type="submit">Submit change</button>
 	    </div>
 
-    <div class="edit-status" data-edit-status aria-live="polite"></div>
+	    <div class="edit-status" data-edit-status aria-live="polite"></div>
 
-    <script type="application/json" data-edit-records>
-      {{ schedule | safeJson | safe }}
-    </script>
-  </form>
-</section>
+	    <script type="application/json" data-edit-options="programparticipants">
+	      [
+	      {% for participant in programparticipants %}
+	        {{ participant.name | safeJson | safe }}{% if not loop.last %},{% endif %}
+	      {% endfor %}
+	      ]
+	    </script>
+
+	    <script type="application/json" data-edit-options="tags">
+	      {{ schedule | uniqueScheduleTags | safeJson | safe }}
+	    </script>
+
+	    <script type="application/json" data-edit-records>
+	      {{ schedule | safeJson | safe }}
+	    </script>
+	  </form>
+	</section>

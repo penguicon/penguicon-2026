@@ -207,6 +207,316 @@
   };
 
   /**
+   * @param {string} value
+   * @returns {string[]}
+   */
+  const splitListText = (value) => {
+    if (!value) return [];
+    return value
+      .split(/\r?\n|,/g)
+      .map((item) => item.trim())
+      .filter((item) => item.length > 0);
+  };
+
+  /**
+   * @typedef {{
+   *   field: string;
+   *   textarea: HTMLTextAreaElement;
+   *   setValues: (values: string[]) => void;
+   * }} ListPicker
+   */
+
+  /**
+   * @param {HTMLTextAreaElement} textarea
+   * @param {string} field
+   * @param {string[]} options
+   * @returns {ListPicker}
+   */
+  const createListPicker = (textarea, field, options) => {
+    const normalizeKey = (value) => value.trim().toLowerCase();
+
+    /** @type {Map<string, string>} */
+    const canonicalByKey = new Map();
+    options
+      .map((item) => (item == null ? "" : String(item)).trim())
+      .filter((item) => item.length > 0)
+      .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }))
+      .forEach((item) => {
+        const key = normalizeKey(item);
+        if (!key || canonicalByKey.has(key)) return;
+        canonicalByKey.set(key, item);
+      });
+
+    /** @type {Map<string, string>} */
+    let selectedByKey = new Map();
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "edit-list-picker";
+    wrapper.dataset.field = field;
+
+    const chips = document.createElement("div");
+    chips.className = "edit-list-picker__chips";
+    wrapper.append(chips);
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    input.className = "edit-list-picker__input";
+    input.id = textarea.id ? `${textarea.id}-picker` : `edit-list-picker-${field}-${Math.random().toString(16).slice(2)}`;
+    input.placeholder = field === "tags"
+      ? "Add a tag and press Enter"
+      : field === "programparticipants"
+        ? "Add a participant and press Enter"
+        : "Add an item and press Enter";
+    wrapper.append(input);
+
+    const suggestions = document.createElement("div");
+    suggestions.className = "edit-list-picker__suggestions";
+    suggestions.hidden = true;
+    wrapper.append(suggestions);
+
+    const fieldWrapper = textarea.closest(".edit-field");
+    const label = fieldWrapper ? fieldWrapper.querySelector("label") : null;
+    if (label instanceof HTMLLabelElement) {
+      label.htmlFor = input.id;
+    } else {
+      input.setAttribute("aria-label", field === "tags" ? "Add a tag" : field === "programparticipants" ? "Add a participant" : "Add an item");
+    }
+
+    textarea.hidden = true;
+    textarea.setAttribute("aria-hidden", "true");
+    textarea.parentNode?.insertBefore(wrapper, textarea);
+
+    /**
+     * @returns {string[]}
+     */
+    const selectedValues = () => Array.from(selectedByKey.values());
+
+    const syncTextarea = () => {
+      textarea.value = selectedValues().join("\n");
+    };
+
+    const renderChips = () => {
+      while (chips.firstChild) chips.removeChild(chips.firstChild);
+
+      selectedValues().forEach((value) => {
+        const chip = document.createElement("span");
+        chip.className = "edit-chip";
+        chip.textContent = value;
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "edit-chip__remove";
+        button.textContent = "×";
+        button.setAttribute("aria-label", `Remove ${value}`);
+        button.addEventListener("click", () => {
+          const key = normalizeKey(value);
+          if (selectedByKey.has(key)) {
+            selectedByKey.delete(key);
+            renderChips();
+            syncTextarea();
+            input.focus();
+          }
+        });
+
+        chip.append(button);
+        chips.append(chip);
+      });
+    };
+
+    /**
+     * @param {string[]} values
+     * @returns {void}
+     */
+    const setValues = (values) => {
+      /** @type {Map<string, string>} */
+      const next = new Map();
+      values.forEach((raw) => {
+        const trimmed = raw == null ? "" : String(raw).trim();
+        if (!trimmed) return;
+        const key = normalizeKey(trimmed);
+        if (!key || next.has(key)) return;
+        const canonical = canonicalByKey.get(key) || trimmed;
+        next.set(key, canonical);
+      });
+
+      selectedByKey = next;
+      renderChips();
+      syncTextarea();
+    };
+
+    const closeSuggestions = () => {
+      suggestions.hidden = true;
+      while (suggestions.firstChild) suggestions.removeChild(suggestions.firstChild);
+      suggestions.dataset.activeIndex = "";
+    };
+
+    /**
+     * @param {string} query
+     * @returns {void}
+     */
+    const renderSuggestions = (query) => {
+      const trimmed = query.trim().toLowerCase();
+      closeSuggestions();
+      if (!trimmed) return;
+
+      const available = Array.from(canonicalByKey.values()).filter((value) => {
+        const key = normalizeKey(value);
+        return !selectedByKey.has(key) && value.toLowerCase().includes(trimmed);
+      });
+
+      const limited = available.slice(0, 8);
+      if (limited.length === 0) return;
+
+      suggestions.hidden = false;
+      suggestions.dataset.activeIndex = "-1";
+
+      limited.forEach((value, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "edit-list-picker__suggestion";
+        button.textContent = value;
+        button.dataset.value = value;
+        button.dataset.index = String(index);
+        button.addEventListener("click", () => {
+          setValues([...selectedValues(), value]);
+          input.value = "";
+          closeSuggestions();
+          input.focus();
+        });
+        suggestions.append(button);
+      });
+    };
+
+    /**
+     * @param {number} nextIndex
+     * @returns {void}
+     */
+    const setActiveSuggestion = (nextIndex) => {
+      const buttons = Array.from(suggestions.querySelectorAll("button")).filter((el) => el instanceof HTMLButtonElement);
+      if (buttons.length === 0) return;
+
+      const clamped = Math.max(0, Math.min(nextIndex, buttons.length - 1));
+      suggestions.dataset.activeIndex = String(clamped);
+      buttons.forEach((button, index) => {
+        if (!(button instanceof HTMLButtonElement)) return;
+        button.classList.toggle("is-active", index === clamped);
+      });
+    };
+
+    /**
+     * @param {string} raw
+     * @returns {void}
+     */
+    const addFromRawText = (raw) => {
+      const next = selectedValues().slice();
+      splitListText(raw).forEach((value) => {
+        const key = normalizeKey(value);
+        const canonical = canonicalByKey.get(key) || value;
+        if (!key || selectedByKey.has(key)) return;
+        next.push(canonical);
+      });
+      setValues(next);
+    };
+
+    input.addEventListener("input", () => {
+      renderSuggestions(input.value);
+    });
+
+    suggestions.addEventListener("mousedown", (event) => {
+      event.preventDefault();
+    });
+
+    input.addEventListener("blur", () => {
+      closeSuggestions();
+    });
+
+    input.addEventListener("paste", (event) => {
+      const text = event.clipboardData?.getData("text") || "";
+      if (!text) return;
+      if (!/[\n,]/.test(text)) return;
+      event.preventDefault();
+      addFromRawText(text);
+      input.value = "";
+      closeSuggestions();
+    });
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Tab") {
+        closeSuggestions();
+        return;
+      }
+
+      if (event.key === "Escape") {
+        closeSuggestions();
+        return;
+      }
+
+      if (event.key === "ArrowDown") {
+        if (suggestions.hidden) {
+          renderSuggestions(input.value);
+        }
+        if (!suggestions.hidden) {
+          const currentIndex = Number.parseInt(suggestions.dataset.activeIndex || "-1", 10);
+          setActiveSuggestion(currentIndex + 1);
+          event.preventDefault();
+        }
+        return;
+      }
+
+      if (event.key === "ArrowUp" && !suggestions.hidden) {
+        const currentIndex = Number.parseInt(suggestions.dataset.activeIndex || "-1", 10);
+        setActiveSuggestion(currentIndex - 1);
+        event.preventDefault();
+        return;
+      }
+
+      if (event.key === "Backspace" && !input.value) {
+        const current = selectedValues();
+        if (current.length > 0) {
+          const last = current[current.length - 1];
+          const key = normalizeKey(last);
+          if (selectedByKey.has(key)) {
+            selectedByKey.delete(key);
+            renderChips();
+            syncTextarea();
+            event.preventDefault();
+          }
+        }
+        return;
+      }
+
+      if (event.key !== "Enter") return;
+      event.preventDefault();
+
+      if (!suggestions.hidden) {
+        const currentIndex = Number.parseInt(suggestions.dataset.activeIndex || "-1", 10);
+        const active = suggestions.querySelector(`button[data-index="${currentIndex}"]`);
+        if (active instanceof HTMLButtonElement && active.dataset.value) {
+          addFromRawText(active.dataset.value);
+          input.value = "";
+          closeSuggestions();
+          return;
+        }
+      }
+
+      if (!input.value.trim()) return;
+      addFromRawText(input.value);
+      input.value = "";
+      closeSuggestions();
+    });
+
+    setValues(splitListText(textarea.value));
+
+    return {
+      field,
+      textarea,
+      setValues,
+    };
+  };
+
+  /**
    * @param {HTMLFormElement} form
    * @param {string} field
    * @param {TargetConfig} config
@@ -373,6 +683,36 @@
       }
     }
 
+    /** @type {Map<string, string[]>} */
+    const optionsByField = new Map();
+    Array.from(form.querySelectorAll("script[data-edit-options]")).forEach((element) => {
+      if (!(element instanceof HTMLScriptElement)) return;
+      const field = element.getAttribute("data-edit-options");
+      if (!field) return;
+      const parsed = parseJsonElement(element);
+      if (!Array.isArray(parsed)) return;
+      const list = parsed
+        .map((item) => (item == null ? "" : String(item)).trim())
+        .filter((item) => item.length > 0);
+      optionsByField.set(field, list);
+    });
+
+    /** @type {ListPicker[]} */
+    const listPickers = [];
+    Array.from(form.querySelectorAll("textarea[data-edit-list-picker]")).forEach((element) => {
+      if (!(element instanceof HTMLTextAreaElement)) return;
+      const field = element.getAttribute("data-edit-list-picker") || element.name;
+      if (!field) return;
+      const options = optionsByField.get(field) || [];
+      listPickers.push(createListPicker(element, field, options));
+    });
+
+    const syncListPickers = () => {
+      listPickers.forEach((picker) => {
+        picker.setValues(splitListText(picker.textarea.value));
+      });
+    };
+
     let selectedMatchValue = "";
     let selectedExpectedKey = "";
 
@@ -415,6 +755,7 @@
         clearRecordFields(form, config);
         selectedMatchValue = "";
         selectedExpectedKey = "";
+        syncListPickers();
         updateHashFromSelection();
       }
     };
@@ -425,6 +766,7 @@
         clearRecordFields(form, config);
         selectedMatchValue = "";
         selectedExpectedKey = "";
+        syncListPickers();
         return;
       }
 
@@ -433,6 +775,7 @@
         clearRecordFields(form, config);
         selectedMatchValue = "";
         selectedExpectedKey = "";
+        syncListPickers();
         return;
       }
 
@@ -443,6 +786,7 @@
 
       selectedMatchValue = config.matchField in record ? String(/** @type {Record<string, unknown>} */ (record)[config.matchField] ?? "") : "";
       selectedExpectedKey = computeRecordKey(record, config);
+      syncListPickers();
     };
 
     const endpoint = form.getAttribute("data-edit-endpoint") || "/.netlify/functions/edit-yaml";
@@ -487,6 +831,7 @@
           clearRecordFields(form, config);
           selectedMatchValue = "";
           selectedExpectedKey = "";
+          syncListPickers();
           updateHashFromSelection();
         }
       });

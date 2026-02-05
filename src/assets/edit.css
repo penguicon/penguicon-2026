@@ -202,6 +202,87 @@ textarea {
   resize: vertical;
 }
 
+.edit-list-picker {
+  margin-top: 0.35rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--edit-border);
+  border-radius: 0.5rem;
+  background: var(--edit-panel);
+}
+
+.edit-list-picker:focus-within {
+  outline: 3px solid var(--edit-focus);
+  outline-offset: 2px;
+}
+
+.edit-list-picker__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.edit-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--edit-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--edit-bg) 55%, var(--edit-panel));
+  font-size: 0.92rem;
+}
+
+.edit-chip__remove {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0 0.15rem;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+input.edit-list-picker__input {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+input.edit-list-picker__input:focus-visible {
+  outline: none;
+}
+
+.edit-list-picker__suggestions {
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--edit-border);
+  display: grid;
+  gap: 0.35rem;
+}
+
+.edit-list-picker__suggestion {
+  appearance: none;
+  border: 1px solid var(--edit-border);
+  background: var(--edit-panel);
+  color: inherit;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.55rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.edit-list-picker__suggestion.is-active {
+  border-color: var(--edit-focus);
+  background: color-mix(in srgb, var(--edit-focus) 12%, var(--edit-panel));
+}
+
 .edit-field--checkbox {
   display: flex;
   align-items: center;
