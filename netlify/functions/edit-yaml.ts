@@ -486,6 +486,39 @@ const validateRequiredFields = (record: Record<string, unknown>, requiredFields:
   return null;
 };
 
+const truncateForLog = (value: string, limit: number): string => {
+  if (value.length <= limit) return value;
+  return `${value.slice(0, limit)}…`;
+};
+
+const formatGitLabError = (body: unknown, status: number): string => {
+  if (typeof body === "string") {
+    const trimmed = body.trim();
+    if (trimmed) return `${truncateForLog(trimmed, 600)} (status ${status}).`;
+  }
+
+  if (isRecord(body)) {
+    const message = body.message;
+    if (typeof message === "string" && message.trim()) return `${truncateForLog(message.trim(), 600)} (status ${status}).`;
+    if (message != null) {
+      return `${truncateForLog(JSON.stringify(message), 600)} (status ${status}).`;
+    }
+
+    const errorDescription = body.error_description;
+    if (typeof errorDescription === "string" && errorDescription.trim()) {
+      return `${truncateForLog(errorDescription.trim(), 600)} (status ${status}).`;
+    }
+
+    const error = body.error;
+    if (typeof error === "string" && error.trim()) return `${truncateForLog(error.trim(), 600)} (status ${status}).`;
+    if (error != null) return `${truncateForLog(JSON.stringify(error), 600)} (status ${status}).`;
+
+    return `${truncateForLog(JSON.stringify(body), 600)} (status ${status}).`;
+  }
+
+  return `GitLab request failed (status ${status}).`;
+};
+
 const gitlabFetchJson = async (
   url: string,
   init: RequestInit,
@@ -502,11 +535,8 @@ const gitlabFetchJson = async (
   })();
 
   if (!response.ok) {
-    const error = typeof body === "string"
-      ? body
-      : isRecord(body) && typeof body.message === "string"
-        ? body.message
-        : "GitLab request failed.";
+    const error = formatGitLabError(body, response.status);
+    console.error("GitLab request failed.", { url, status: response.status, body });
     return { ok: false, status: response.status, error, details: body };
   }
 
