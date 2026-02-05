@@ -476,14 +476,14 @@
         if (body && typeof body === "object" && ("mergeRequestUrl" in body || "commitUrl" in body)) {
           const mergeRequestUrl = "mergeRequestUrl" in body ? String(body.mergeRequestUrl) : "";
           const commitUrl = "commitUrl" in body ? String(body.commitUrl) : "";
-          setStatus(status, "success", mergeRequestUrl ? "Merge request created." : "Commit created.", {
+          setStatus(status, "success", mergeRequestUrl ? "Merge request created. Please await the anti-spam approval from the admin. There is nothing else you need to do." : "Commit created. Please await the anti-spam approval from the admin. There is nothing else you need to do.", {
             mergeRequestUrl: mergeRequestUrl || undefined,
             commitUrl: commitUrl || undefined,
           });
           return;
         }
 
-        setStatus(status, "success", "Update submitted.", null);
+        setStatus(status, "success", "Update submitted. Please await the anti-spam approval from the admin. There is nothing else you need to do.", null);
       } catch (error) {
         const message = error instanceof Error ? error.message : "Unexpected error.";
         setStatus(status, "error", message, null);
