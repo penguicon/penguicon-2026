@@ -14,12 +14,10 @@ bodyClass: "page-edit-participants"
 </section>
 
 <section class="edit-card" aria-label="Participant form">
-  <form class="edit-form" name="edit-participants" method="post" data-netlify="true" netlify-honeypot="bot-field" data-edit-form data-edit-target="participants">
-    <input type="hidden" name="form-name" value="edit-participants" />
-    <div class="edit-field" hidden>
-      <label for="bot-field-participants">Don’t fill this out if you’re human</label>
-      <input id="bot-field-participants" name="bot-field" type="text" />
-    </div>
+  <noscript>
+    <p class="edit-meta">This editor requires JavaScript.</p>
+  </noscript>
+  <form class="edit-form" name="edit-participants" method="post" data-edit-form data-edit-target="participants">
 
     <div class="edit-field">
       <label for="participants-mode">Action</label>

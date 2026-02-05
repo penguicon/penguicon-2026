@@ -1,4 +1,4 @@
-import { randomBytes } from "crypto";
+import { randomBytes, timingSafeEqual } from "crypto";
 import * as jsYaml from "js-yaml";
 
 type EditTarget = "participants" | "schedule" | "vendors";
@@ -42,14 +42,7 @@ type GitLabTargetConfig = {
   noun: string;
 };
 
-const corsHeaders: Record<string, string> = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "Content-Type",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-};
-
-const responseHeaders: Record<string, string> = {
-  ...corsHeaders,
+const baseHeaders: Record<string, string> = {
   "Content-Type": "application/json; charset=utf-8",
   "Cache-Control": "no-store",
 };
@@ -84,10 +77,13 @@ const targetConfigs: Record<EditTarget, GitLabTargetConfig> = {
   },
 };
 
-const jsonResponse = (statusCode: number, body: Record<string, unknown>): HandlerResponse => {
+const jsonResponse = (statusCode: number, body: Record<string, unknown>, headers: Record<string, string>): HandlerResponse => {
   return {
     statusCode,
-    headers: responseHeaders,
+    headers: {
+      ...baseHeaders,
+      ...headers,
+    },
     body: JSON.stringify(body),
   };
 };
@@ -104,9 +100,67 @@ const isEditMode = (value: unknown): value is EditMode => {
   return value === "create" || value === "update";
 };
 
+const isJsonContentType = (value: string | undefined): boolean => {
+  if (!value) return false;
+  return value.split(";")[0].trim().toLowerCase() === "application/json";
+};
+
 const normalizeString = (value: unknown): string => {
   if (value == null) return "";
   return String(value);
+};
+
+const splitEnvList = (value: string | undefined): string[] => {
+  if (!value) return [];
+  return value
+    .split(/[\s,]+/g)
+    .map((part) => part.trim())
+    .filter((part) => part.length > 0);
+};
+
+const normalizeOrigin = (value: string): string => {
+  return value.trim().replace(/\/+$/g, "");
+};
+
+const allowedOrigins = (() => {
+  const origins = new Set<string>();
+
+  const addOrigin = (origin: string | undefined): void => {
+    if (!origin) return;
+    const normalized = normalizeOrigin(origin);
+    if (!normalized) return;
+    origins.add(normalized);
+  };
+
+  splitEnvList(process.env.EDIT_ALLOWED_ORIGINS).forEach((origin) => addOrigin(origin));
+  addOrigin(process.env.URL);
+  addOrigin(process.env.DEPLOY_URL);
+  addOrigin(process.env.DEPLOY_PRIME_URL);
+
+  const isDev = normalizeString(process.env.NETLIFY_DEV).trim().toLowerCase() === "true"
+    || normalizeString(process.env.CONTEXT).trim().toLowerCase() === "dev";
+  if (isDev) {
+    addOrigin("http://localhost:8888");
+    addOrigin("http://127.0.0.1:8888");
+    addOrigin("http://localhost:8080");
+    addOrigin("http://127.0.0.1:8080");
+  }
+
+  return origins;
+})();
+
+const buildCorsHeaders = (origin: string | undefined): Record<string, string> => {
+  if (!origin) return {};
+
+  const normalized = normalizeOrigin(origin);
+  if (!normalized || !allowedOrigins.has(normalized)) return {};
+
+  return {
+    "Access-Control-Allow-Origin": normalized,
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
 };
 
 const normalizeBoolean = (value: unknown): boolean => {
@@ -450,7 +504,7 @@ const normalizeRequest = (raw: unknown): { ok: true; value: EditRequest } | { ok
       record,
       match: normalizedMatch,
       expectedKey: normalizedExpectedKey,
-      editToken: normalizeString(editToken),
+      editToken: normalizeString(editToken).trim(),
       summary: normalizeString(summary),
     },
   };
@@ -581,33 +635,50 @@ const applyEdit = (
   return next;
 };
 
+const tokensMatch = (provided: string, expected: string): boolean => {
+  const providedBytes = Buffer.from(provided, "utf8");
+  const expectedBytes = Buffer.from(expected, "utf8");
+  if (providedBytes.length !== expectedBytes.length) return false;
+  return timingSafeEqual(providedBytes, expectedBytes);
+};
+
 export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => {
+  const corsHeaders = buildCorsHeaders(event.headers.origin || event.headers.Origin);
+  const json = (statusCode: number, body: Record<string, unknown>): HandlerResponse => jsonResponse(statusCode, body, corsHeaders);
+
   if (event.httpMethod === "OPTIONS") {
     return {
       statusCode: 204,
-      headers: corsHeaders,
+      headers: {
+        ...corsHeaders,
+        "Cache-Control": "no-store",
+      },
       body: "",
     };
   }
 
   if (event.httpMethod !== "POST") {
-    return jsonResponse(405, { error: "Method not allowed." });
+    return json(405, { error: "Method not allowed." });
+  }
+
+  if (!isJsonContentType(event.headers["content-type"] || event.headers["Content-Type"])) {
+    return json(415, { error: "Content-Type must be application/json." });
   }
 
   const parsedBody = parseJsonBody(event.body);
-  if (!parsedBody.ok) return jsonResponse(400, { error: parsedBody.error });
+  if (!parsedBody.ok) return json(400, { error: parsedBody.error });
 
   const normalized = normalizeRequest(parsedBody.value);
-  if (!normalized.ok) return jsonResponse(400, { error: normalized.error });
+  if (!normalized.ok) return json(400, { error: normalized.error });
 
   const editSiteToken = process.env.EDIT_SITE_TOKEN;
-  if (!editSiteToken) return jsonResponse(500, { error: "Server not configured (missing EDIT_SITE_TOKEN)." });
-  if (normalized.value.editToken !== editSiteToken) return jsonResponse(401, { error: "Invalid edit token." });
+  if (!editSiteToken) return json(500, { error: "Server not configured (missing EDIT_SITE_TOKEN)." });
+  if (!tokensMatch(normalized.value.editToken, editSiteToken)) return json(401, { error: "Invalid edit token." });
 
   const gitlabToken = process.env.GITLAB_TOKEN;
   const gitlabProject = process.env.GITLAB_PROJECT || process.env.GITLAB_PROJECT_ID;
-  if (!gitlabToken) return jsonResponse(500, { error: "Server not configured (missing GITLAB_TOKEN)." });
-  if (!gitlabProject) return jsonResponse(500, { error: "Server not configured (missing GITLAB_PROJECT or GITLAB_PROJECT_ID)." });
+  if (!gitlabToken) return json(500, { error: "Server not configured (missing GITLAB_TOKEN)." });
+  if (!gitlabProject) return json(500, { error: "Server not configured (missing GITLAB_PROJECT or GITLAB_PROJECT_ID)." });
 
   const apiBase = process.env.GITLAB_API_BASE || "https://gitlab.com/api/v4";
   const targetBranch = process.env.GITLAB_TARGET_BRANCH || "main";
@@ -615,7 +686,7 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
 
   const record = normalizeRecordForTarget(normalized.value.target, normalized.value.record);
   const requiredError = validateRequiredFields(record, targetConfig.requiredFields);
-  if (requiredError) return jsonResponse(400, { error: requiredError });
+  if (requiredError) return json(400, { error: requiredError });
 
   const editFlow = normalizeString(process.env.GITLAB_EDIT_FLOW).trim().toLowerCase();
   const directCommit = editFlow === "commit" || editFlow === "direct";
@@ -637,11 +708,11 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
   });
 
   if (!fileResult.ok) {
-    return jsonResponse(502, { error: `GitLab file fetch failed: ${fileResult.error}` });
+    return json(502, { error: `GitLab file fetch failed: ${fileResult.error}` });
   }
 
   if (!isRecord(fileResult.value) || typeof fileResult.value.content !== "string") {
-    return jsonResponse(502, { error: "Unexpected GitLab file response." });
+    return json(502, { error: "Unexpected GitLab file response." });
   }
 
   const existingYaml = Buffer.from(fileResult.value.content, "base64").toString("utf8");
@@ -652,12 +723,12 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
       return null;
     }
   })();
-  if (!existingData) return jsonResponse(502, { error: "Unable to parse YAML file content." });
-  if (!Array.isArray(existingData)) return jsonResponse(502, { error: "YAML file must contain a list at the top level." });
+  if (!existingData) return json(502, { error: "Unable to parse YAML file content." });
+  if (!Array.isArray(existingData)) return json(502, { error: "YAML file must contain a list at the top level." });
 
   const match = normalized.value.match;
   if (match && !targetConfig.allowedFields.includes(match.field)) {
-    return jsonResponse(400, { error: "Invalid match field." });
+    return json(400, { error: "Invalid match field." });
   }
 
   let resolvedIndex: number | null = null;
@@ -686,7 +757,7 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
         if (keyedMatches.length === 1) {
           resolvedIndex = keyedMatches[0];
         } else {
-          return jsonResponse(409, { error: "Multiple matching records found. Refresh the page and try again." });
+          return json(409, { error: "Multiple matching records found. Refresh the page and try again." });
         }
       } else if (matches.length === 0 && expectedKey) {
         const keyMatches = existingData
@@ -695,24 +766,24 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
         if (keyMatches.length === 1) {
           resolvedIndex = keyMatches[0];
         } else {
-          return jsonResponse(409, { error: "Record not found. Refresh the page and try again." });
+          return json(409, { error: "Record not found. Refresh the page and try again." });
         }
       } else if (matches.length === 0) {
-        return jsonResponse(409, { error: "Record not found. Refresh the page and try again." });
+        return json(409, { error: "Record not found. Refresh the page and try again." });
       } else {
-        return jsonResponse(409, { error: "Multiple matching records found. Refresh the page and try again." });
+        return json(409, { error: "Multiple matching records found. Refresh the page and try again." });
       }
     } else if (requestedIndex != null && requestedIndex >= 0 && requestedIndex < existingData.length) {
       resolvedIndex = requestedIndex;
     } else {
-      return jsonResponse(400, { error: "Index is out of range." });
+      return json(400, { error: "Index is out of range." });
     }
 
     if (expectedKey) {
       const currentKey = computeRecordKey(normalized.value.target, existingData[resolvedIndex]);
-      if (!currentKey) return jsonResponse(409, { error: "Unable to validate record. Refresh the page and try again." });
+      if (!currentKey) return json(409, { error: "Unable to validate record. Refresh the page and try again." });
       if (currentKey !== expectedKey) {
-        return jsonResponse(409, { error: "This record has changed since you loaded the page. Refresh and try again." });
+        return json(409, { error: "This record has changed since you loaded the page. Refresh and try again." });
       }
     }
   }
@@ -723,11 +794,11 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
     updatedData = applyEdit(normalized.value.mode, updateIndex, existingData, record);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unable to apply edit.";
-    return jsonResponse(400, { error: message });
+    return json(400, { error: message });
   }
 
   if (deepEqual(existingData, updatedData)) {
-    return jsonResponse(400, { error: "No changes detected." });
+    return json(400, { error: "No changes detected." });
   }
 
   const updatedYaml = (() => {
@@ -804,14 +875,14 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
   });
 
   if (!commitResult.ok) {
-    return jsonResponse(502, { error: `GitLab commit failed: ${commitResult.error}` });
+    return json(502, { error: `GitLab commit failed: ${commitResult.error}` });
   }
 
   if (directCommit) {
     const commitWebUrl = isRecord(commitResult.value) && typeof commitResult.value.web_url === "string"
       ? commitResult.value.web_url
       : "";
-    return jsonResponse(200, {
+    return json(200, {
       commitUrl: commitWebUrl,
       branch: targetBranch,
       title,
@@ -835,14 +906,14 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
   });
 
   if (!mrResult.ok) {
-    return jsonResponse(502, { error: `GitLab merge request failed: ${mrResult.error}` });
+    return json(502, { error: `GitLab merge request failed: ${mrResult.error}` });
   }
 
   if (!isRecord(mrResult.value) || typeof mrResult.value.web_url !== "string") {
-    return jsonResponse(502, { error: "Unexpected GitLab merge request response." });
+    return json(502, { error: "Unexpected GitLab merge request response." });
   }
 
-  return jsonResponse(200, {
+  return json(200, {
     mergeRequestUrl: mrResult.value.web_url,
     branch: branchName,
     title,

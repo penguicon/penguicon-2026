@@ -14,12 +14,10 @@ bodyClass: "page-edit-vendors"
 </section>
 
 <section class="edit-card" aria-label="Vendor form">
-  <form class="edit-form" name="edit-vendors" method="post" data-netlify="true" netlify-honeypot="bot-field" data-edit-form data-edit-target="vendors">
-    <input type="hidden" name="form-name" value="edit-vendors" />
-    <div class="edit-field" hidden>
-      <label for="bot-field-vendors">Don’t fill this out if you’re human</label>
-      <input id="bot-field-vendors" name="bot-field" type="text" />
-    </div>
+  <noscript>
+    <p class="edit-meta">This editor requires JavaScript.</p>
+  </noscript>
+  <form class="edit-form" name="edit-vendors" method="post" data-edit-form data-edit-target="vendors">
 
     <div class="edit-field">
       <label for="vendors-mode">Action</label>
