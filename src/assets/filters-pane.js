@@ -2,17 +2,6 @@
   const expandToggle = document.querySelector("[data-expand-toggle]");
   const expandTargets = Array.from(document.querySelectorAll("[data-expand-target]"));
 
-  const slugifyValue = (value) => {
-    if (!value) return "";
-    return value
-      .toString()
-      .toLowerCase()
-      .trim()
-      .replace(/['"]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-  };
-
   const parseRoutePresets = () => {
     const preset = { tags: [], participants: [], authors: [] };
     if (typeof window === "undefined") return preset;
@@ -27,7 +16,7 @@
       if (!raw) return [];
       return raw
         .split("+")
-        .map((part) => slugifyValue(decodeURIComponent(part)))
+        .map((part) => decodeURIComponent(part).trim().toLowerCase())
         .filter(Boolean);
     };
 
@@ -294,7 +283,8 @@
       if (!group || !values.length) return;
       group.valueButtons.forEach((button) => {
         const rawSlug = group.valueSlugDatasetKey ? button.dataset[group.valueSlugDatasetKey] : "";
-        const normalizedSlug = rawSlug ? slugifyValue(rawSlug) : slugifyValue(button.textContent || "");
+        if (!rawSlug) return;
+        const normalizedSlug = rawSlug.trim().toLowerCase();
         if (values.includes(normalizedSlug)) {
           button.setAttribute("aria-pressed", "true");
         }
