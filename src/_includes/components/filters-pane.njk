@@ -1,7 +1,18 @@
 <aside class="page-shell__filters">
   <div class="filters-panel">
     {% if filtersTitle %}
-    <h2 class="filters-panel__title">{{ filtersTitle }}</h2>
+    <div class="filters-panel__header">
+      <h2 class="filters-panel__title">{{ filtersTitle }}</h2>
+      <button class="filters-help__button" type="button" data-filters-help-toggle aria-expanded="false" aria-controls="filters-help" aria-label="How the filters work">?</button>
+      <div class="filters-help__panel" id="filters-help" hidden>
+        <p class="filters-help__text">
+          Items must match every group with at least one toggle on (AND across groups). Within a group, items can match any selected value (OR within the group). If you turn off every toggle in a group, that group is ignored.
+        </p>
+        <p class="filters-help__text">
+          Exclude tags always win: any item with a selected excluded tag is hidden.
+        </p>
+      </div>
+    </div>
     {% endif %}
     {% if filtersExpandedToggle %}
     <button class="button button--ghost filters-toggle" type="button" data-expand-toggle aria-pressed="true">

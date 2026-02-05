@@ -64,6 +64,90 @@
   const authorContainer = document.querySelector("[data-filters-authors]");
   if (!tagContainer && !excludeTagContainer && !participantContainer && !authorContainer) return;
 
+  const filtersHelpToggle = document.querySelector("[data-filters-help-toggle]");
+  if (filtersHelpToggle instanceof HTMLButtonElement) {
+    const helpPanelId = filtersHelpToggle.getAttribute("aria-controls");
+    const helpPanel = helpPanelId ? document.getElementById(helpPanelId) : null;
+    if (helpPanel instanceof HTMLElement) {
+      const canHover = typeof window !== "undefined" && "matchMedia" in window
+        ? window.matchMedia("(hover: hover) and (pointer: fine)")
+        : null;
+      let pinnedOpen = false;
+
+      const clampHelpPanel = () => {
+        if (helpPanel.hidden) return;
+        if (typeof window === "undefined") return;
+        const styles = window.getComputedStyle(helpPanel);
+        if (styles.position !== "absolute") return;
+
+        helpPanel.style.transform = "";
+        const rect = helpPanel.getBoundingClientRect();
+        const padding = 8;
+
+        if (rect.left < padding) {
+          helpPanel.style.transform = `translateX(${padding - rect.left}px)`;
+          return;
+        }
+
+        const maxRight = window.innerWidth - padding;
+        if (rect.right > maxRight) {
+          helpPanel.style.transform = `translateX(${maxRight - rect.right}px)`;
+        }
+      };
+
+      const setHelpOpen = (open) => {
+        pinnedOpen = open;
+        filtersHelpToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        helpPanel.hidden = !open;
+        if (open) clampHelpPanel();
+      };
+
+      const showHelp = () => {
+        if (pinnedOpen) return;
+        helpPanel.hidden = false;
+        clampHelpPanel();
+      };
+
+      const hideHelp = () => {
+        if (pinnedOpen) return;
+        helpPanel.hidden = true;
+        helpPanel.style.transform = "";
+      };
+
+      setHelpOpen(false);
+
+      filtersHelpToggle.addEventListener("click", () => {
+        setHelpOpen(!pinnedOpen);
+      });
+
+      if (canHover && canHover.matches) {
+        filtersHelpToggle.addEventListener("mouseenter", showHelp);
+        filtersHelpToggle.addEventListener("mouseleave", hideHelp);
+        filtersHelpToggle.addEventListener("focus", showHelp);
+        filtersHelpToggle.addEventListener("blur", hideHelp);
+      }
+
+      document.addEventListener("keydown", (event) => {
+        if (!(event instanceof KeyboardEvent)) return;
+        if (event.key !== "Escape") return;
+        if (!pinnedOpen) return;
+        setHelpOpen(false);
+        filtersHelpToggle.focus();
+      });
+
+      document.addEventListener("click", (event) => {
+        if (!pinnedOpen) return;
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        if (filtersHelpToggle.contains(target)) return;
+        if (helpPanel.contains(target)) return;
+        setHelpOpen(false);
+      });
+
+      window.addEventListener("resize", clampHelpPanel);
+    }
+  }
+
   const sectionToggles = Array.from(document.querySelectorAll("[data-filters-section-toggle]"));
   const wireSectionToggle = (toggle) => {
     if (!(toggle instanceof HTMLButtonElement)) return;
