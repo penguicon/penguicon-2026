@@ -110,6 +110,76 @@
   };
 
   /**
+   * @param {unknown} record
+   * @param {string} field
+   * @returns {string}
+   */
+  const recordFieldAsString = (record, field) => {
+    if (!record || typeof record !== "object") return "";
+    if (!(field in record)) return "";
+    const value = /** @type {Record<string, unknown>} */ (record)[field];
+    return value == null ? "" : String(value);
+  };
+
+  /**
+   * @param {unknown} record
+   * @param {TargetConfig} config
+   * @param {number} index
+   * @returns {{ index: number; label: string; matchValue: string; expectedKey: string; hashKey: string; sortKey: string; searchText: string }}
+   */
+  const buildIndexOptionData = (record, config, index) => {
+    const rawLabelValue = record && typeof record === "object" && config.labelField in record
+      ? /** @type {Record<string, unknown>} */ (record)[config.labelField]
+      : `Item ${index + 1}`;
+    const baseLabel = rawLabelValue == null ? `Item ${index + 1}` : String(rawLabelValue);
+    const matchValue = recordFieldAsString(record, config.matchField).trim();
+    const expectedKey = computeRecordKey(record, config);
+
+    let label = baseLabel.trim() || `Item ${index + 1}`;
+
+    if (config.target === "participants") {
+      const name = recordFieldAsString(record, "name").trim() || label;
+      const filename = recordFieldAsString(record, "filename").trim() || matchValue;
+      const guestofhonor = record && typeof record === "object" && "guestofhonor" in record
+        ? Boolean(/** @type {Record<string, unknown>} */ (record)["guestofhonor"])
+        : false;
+
+      label = `${name}${guestofhonor ? " (GoH)" : ""}${filename ? ` — ${filename}` : ""}`;
+    } else if (config.target === "schedule") {
+      const datetime = recordFieldAsString(record, "datetime").trim();
+      const room = recordFieldAsString(record, "room").trim();
+      const published = record && typeof record === "object" && "published" in record
+        ? Boolean(/** @type {Record<string, unknown>} */ (record)["published"])
+        : false;
+
+      /** @type {string[]} */
+      const metaParts = [];
+      metaParts.push(datetime ? datetime : "unscheduled");
+      if (room) metaParts.push(room);
+      metaParts.push(published ? "published" : "draft");
+
+      label = `${label} — ${metaParts.join(" • ")}`;
+    } else if (config.target === "vendors") {
+      const category = recordFieldAsString(record, "category").trim();
+      label = `${label}${category ? ` — ${category}` : ""}`;
+    }
+
+    const hashKey = slugifyValue(matchValue || baseLabel || `item-${index + 1}`);
+    const sortKey = baseLabel.trim().toLowerCase();
+    const searchText = `${label} ${matchValue}`.trim().toLowerCase();
+
+    return {
+      index,
+      label,
+      matchValue,
+      expectedKey,
+      hashKey,
+      sortKey,
+      searchText,
+    };
+  };
+
+  /**
    * @param {string | null} value
    * @returns {number | null}
    */
@@ -215,20 +285,28 @@
       indexSelect.remove(1);
     }
 
-    records.forEach((record, index) => {
-      const labelValue =
-        record && typeof record === "object" && config.labelField in record
-          ? /** @type {Record<string, unknown>} */ (record)[config.labelField]
-          : `Item ${index + 1}`;
-      const matchValue =
-        record && typeof record === "object" && config.matchField in record
-          ? /** @type {Record<string, unknown>} */ (record)[config.matchField]
-          : "";
+    const optionData = records.map((record, index) => buildIndexOptionData(record, config, index));
+
+    optionData.sort((a, b) => {
+      if (a.sortKey && b.sortKey) {
+        const diff = a.sortKey.localeCompare(b.sortKey, undefined, { sensitivity: "base" });
+        if (diff) return diff;
+      } else if (a.sortKey) {
+        return -1;
+      } else if (b.sortKey) {
+        return 1;
+      }
+      return a.index - b.index;
+    });
+
+    optionData.forEach((item) => {
       const option = document.createElement("option");
-      option.value = String(index);
-      option.textContent = labelValue == null ? `Item ${index + 1}` : String(labelValue);
-      option.dataset.matchValue = matchValue == null ? "" : String(matchValue);
-      option.dataset.expectedKey = computeRecordKey(record, config);
+      option.value = String(item.index);
+      option.textContent = item.label;
+      option.dataset.matchValue = item.matchValue;
+      option.dataset.expectedKey = item.expectedKey;
+      option.dataset.hashKey = item.hashKey;
+      option.dataset.searchText = item.searchText;
       indexSelect.append(option);
     });
   };
@@ -298,6 +376,31 @@
     let selectedMatchValue = "";
     let selectedExpectedKey = "";
 
+    const updateHashFromSelection = () => {
+      const selectedOption = indexSelect.selectedOptions.length ? indexSelect.selectedOptions[0] : null;
+      const hashKey = selectedOption instanceof HTMLOptionElement ? selectedOption.dataset.hashKey || "" : "";
+      const nextUrl = hashKey
+        ? `${window.location.pathname}${window.location.search}#${hashKey}`
+        : `${window.location.pathname}${window.location.search}`;
+      if (window.history && typeof window.history.replaceState === "function") {
+        window.history.replaceState(null, "", nextUrl);
+        return;
+      }
+      window.location.hash = hashKey ? `#${hashKey}` : "";
+    };
+
+    const applyHashSelection = () => {
+      const rawHash = window.location.hash;
+      const hashKey = rawHash && rawHash.length > 1 ? rawHash.slice(1) : "";
+      if (!hashKey) return;
+
+      const option = Array.from(indexSelect.options).slice(1).find((option) => option.dataset.hashKey === hashKey);
+      if (!option) return;
+
+      indexSelect.value = option.value;
+      modeSelect.value = "update";
+    };
+
     const applyMode = (mode) => {
       const isUpdate = mode === "update";
       indexSelect.disabled = !isUpdate;
@@ -312,6 +415,7 @@
         clearRecordFields(form, config);
         selectedMatchValue = "";
         selectedExpectedKey = "";
+        updateHashFromSelection();
       }
     };
 
@@ -343,6 +447,7 @@
 
     const endpoint = form.getAttribute("data-edit-endpoint") || "/.netlify/functions/edit-yaml";
 
+    applyHashSelection();
     applyMode(modeSelect.value === "create" ? "create" : "update");
     applySelectedIndex();
     setStatus(status, "idle", "Ready.", null);
@@ -356,22 +461,24 @@
       if (indexSelect.value) modeSelect.value = "update";
       applyMode("update");
       applySelectedIndex();
+      updateHashFromSelection();
     });
 
     if (searchInput instanceof HTMLInputElement) {
       searchInput.addEventListener("input", () => {
         const query = searchInput.value.trim().toLowerCase();
         let visibleCount = 0;
+        const totalCount = Math.max(0, indexSelect.options.length - 1);
 
         Array.from(indexSelect.options).slice(1).forEach((option) => {
-          const text = (option.textContent || "").toLowerCase();
+          const text = (option.dataset.searchText || option.textContent || "").toLowerCase();
           const isVisible = !query || text.includes(query);
           option.hidden = !isVisible;
           if (isVisible) visibleCount += 1;
         });
 
         if (searchMeta instanceof HTMLElement) {
-          searchMeta.textContent = query ? `Matches: ${visibleCount}` : "";
+          searchMeta.textContent = query ? `Matches: ${visibleCount} of ${totalCount}` : "";
         }
 
         const selectedOption = indexSelect.selectedOptions.length ? indexSelect.selectedOptions[0] : null;
@@ -380,6 +487,7 @@
           clearRecordFields(form, config);
           selectedMatchValue = "";
           selectedExpectedKey = "";
+          updateHashFromSelection();
         }
       });
     }
@@ -474,16 +582,47 @@
         }
 
         if (body && typeof body === "object" && ("mergeRequestUrl" in body || "commitUrl" in body)) {
-          const mergeRequestUrl = "mergeRequestUrl" in body ? String(body.mergeRequestUrl) : "";
-          const commitUrl = "commitUrl" in body ? String(body.commitUrl) : "";
-          setStatus(status, "success", mergeRequestUrl ? "Merge request created. Please await the anti-spam approval from the admin. There is nothing else you need to do." : "Commit created. Please await the anti-spam approval from the admin. There is nothing else you need to do.", {
+          const bodyRecord = /** @type {Record<string, unknown>} */ (body);
+          const hasMergeRequestUrl = "mergeRequestUrl" in bodyRecord;
+          const hasCommitUrl = "commitUrl" in bodyRecord;
+          const mergeRequestUrl = hasMergeRequestUrl && typeof bodyRecord.mergeRequestUrl === "string" ? bodyRecord.mergeRequestUrl : "";
+          const commitUrl = hasCommitUrl && typeof bodyRecord.commitUrl === "string" ? bodyRecord.commitUrl : "";
+          const isDirectCommit = hasCommitUrl && !hasMergeRequestUrl;
+
+          if (isDirectCommit) {
+            if (mode === "create") {
+              records.push(record);
+              modeSelect.value = "update";
+              applyMode("update");
+            } else if (index != null && index >= 0 && index < records.length) {
+              const existing = records[index];
+              records[index] = existing && typeof existing === "object" && !Array.isArray(existing)
+                ? { ...existing, ...record }
+                : record;
+            }
+
+            populateIndexOptions(form, records, config);
+            if (searchInput instanceof HTMLInputElement) {
+              searchInput.value = "";
+              searchInput.dispatchEvent(new Event("input"));
+            }
+
+            const nextIndex = mode === "create" ? records.length - 1 : index;
+            if (nextIndex != null) {
+              indexSelect.value = String(nextIndex);
+              applySelectedIndex();
+              updateHashFromSelection();
+            }
+          }
+
+          setStatus(status, "success", hasMergeRequestUrl ? "Merge request created. The site will update after it is merged." : "Commit created. It can take a minute for the site to rebuild.", {
             mergeRequestUrl: mergeRequestUrl || undefined,
             commitUrl: commitUrl || undefined,
           });
           return;
         }
 
-        setStatus(status, "success", "Update submitted. Please await the anti-spam approval from the admin. There is nothing else you need to do.", null);
+        setStatus(status, "success", "Update submitted. It can take a minute for the site to rebuild.", null);
       } catch (error) {
         const message = error instanceof Error ? error.message : "Unexpected error.";
         setStatus(status, "error", message, null);
