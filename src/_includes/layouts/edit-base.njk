@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      {% if title and title != site.name %}{{ title }} | {% endif %}{{ site.name }}
+    </title>
+    <meta name="robots" content="noindex, nofollow" />
+    {% if description %}<meta name="description" content="{{ description }}" />{% endif %}
+    <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/assets/edit.css" />
+    <script src="/assets/edit-forms.js" defer></script>
+  </head>
+  <body class="edit-site {{ bodyClass | default('') }}">
+    <a class="edit-skip-link" href="#main">Skip to content</a>
+    <header class="edit-header">
+      <div class="edit-header__inner">
+        <div class="edit-header__brand">
+          <a class="edit-header__home" href="/">{{ site.name }}</a>
+          <span class="edit-header__kicker">Editor</span>
+        </div>
+        <nav class="edit-header__nav" aria-label="Editor">
+          {% set navItems = [
+            { href: "/edit-participants/", label: "Participants" },
+            { href: "/edit-schedule/", label: "Schedule" },
+            { href: "/edit-vendors/", label: "Vendors" }
+          ] %}
+          {% for item in navItems %}
+            {% set isCurrent = page.url and page.url.startsWith(item.href) %}
+            <a class="edit-header__nav-link{% if isCurrent %} is-current{% endif %}" href="{{ item.href }}"{% if isCurrent %} aria-current="page"{% endif %}>{{ item.label }}</a>
+          {% endfor %}
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="edit-main">
+      <div class="edit-main__inner">
+        {{ content | safe }}
+      </div>
+    </main>
+    <footer class="edit-footer">
+      <div class="edit-footer__inner">
+        <span>Changes are submitted to GitLab.</span>
+        <span><a class="edit-footer__link" href="/">Return to site</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

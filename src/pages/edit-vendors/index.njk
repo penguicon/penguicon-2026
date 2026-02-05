@@ -1,0 +1,92 @@
+---
+layout: layouts/edit-base.njk
+title: "Edit Vendors"
+description: "Create or update vendors."
+permalink: "/edit-vendors/index.html"
+bodyClass: "page-edit-vendors"
+---
+
+<h1>Edit Vendors</h1>
+
+<section class="edit-card" aria-label="Instructions">
+  <p class="edit-meta">Submits a GitLab change that updates <code>src/_data/vendors.yaml</code>.</p>
+  <p class="edit-meta">Existing vendors: <strong>{{ vendors | length }}</strong></p>
+</section>
+
+<section class="edit-card" aria-label="Vendor form">
+  <form class="edit-form" name="edit-vendors" method="post" data-netlify="true" netlify-honeypot="bot-field" data-edit-form data-edit-target="vendors">
+    <input type="hidden" name="form-name" value="edit-vendors" />
+    <div class="edit-field" hidden>
+      <label for="bot-field-vendors">Don’t fill this out if you’re human</label>
+      <input id="bot-field-vendors" name="bot-field" type="text" />
+    </div>
+
+    <div class="edit-field">
+      <label for="vendors-mode">Action</label>
+      <select id="vendors-mode" name="mode">
+        <option value="create">Create new</option>
+        <option value="update" selected>Update existing</option>
+      </select>
+      <p class="edit-help">Switch to “Create new” to start with a blank form.</p>
+	    </div>
+
+	    <div class="edit-field">
+	      <label for="vendors-search">Search</label>
+	      <input id="vendors-search" name="search" type="search" data-edit-search />
+	      <p class="edit-help" data-edit-search-meta></p>
+	    </div>
+
+	    <div class="edit-field">
+	      <label for="vendors-index">Existing vendor</label>
+	      <select id="vendors-index" name="index">
+	        <option value="">Select a vendor…</option>
+	      </select>
+	    </div>
+
+    <div class="edit-field">
+      <label for="vendors-business_name">Business name</label>
+      <input id="vendors-business_name" name="business_name" type="text" required />
+    </div>
+
+    <div class="edit-field">
+      <label for="vendors-contact_person">Contact person</label>
+      <input id="vendors-contact_person" name="contact_person" type="text" />
+    </div>
+
+    <div class="edit-field">
+      <label for="vendors-category">Category</label>
+      <input id="vendors-category" name="category" type="text" />
+    </div>
+
+    <div class="edit-field">
+      <label for="vendors-description">Description</label>
+      <textarea id="vendors-description" name="description"></textarea>
+    </div>
+
+    <div class="edit-field">
+      <label for="vendors-summary">Change summary</label>
+      <input id="vendors-summary" name="summary" type="text" placeholder="Optional (used in merge request title)" />
+    </div>
+
+	    <div class="edit-field">
+	      <label for="vendors-editToken">Edit token</label>
+	      <input id="vendors-editToken" name="editToken" type="password" required />
+	      <p class="edit-help">Provided by site admin.</p>
+	    </div>
+
+	    <div class="edit-field edit-field--checkbox">
+	      <input id="vendors-rememberToken" name="rememberToken" type="checkbox" />
+	      <label for="vendors-rememberToken">Remember token on this device</label>
+	    </div>
+
+	    <div class="edit-actions">
+	      <button class="edit-button" type="submit">Submit change</button>
+	    </div>
+
+    <div class="edit-status" data-edit-status aria-live="polite"></div>
+
+    <script type="application/json" data-edit-records>
+      {{ vendors | safeJson | safe }}
+    </script>
+  </form>
+</section>

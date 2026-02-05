@@ -1,0 +1,103 @@
+---
+layout: layouts/edit-base.njk
+title: "Edit Participants"
+description: "Create or update program participants."
+permalink: "/edit-participants/index.html"
+bodyClass: "page-edit-participants"
+---
+
+<h1>Edit Participants</h1>
+
+<section class="edit-card" aria-label="Instructions">
+  <p class="edit-meta">Submits a GitLab change that updates <code>src/_data/programparticipants.yaml</code>.</p>
+  <p class="edit-meta">Existing participants: <strong>{{ programparticipants | length }}</strong></p>
+</section>
+
+<section class="edit-card" aria-label="Participant form">
+  <form class="edit-form" name="edit-participants" method="post" data-netlify="true" netlify-honeypot="bot-field" data-edit-form data-edit-target="participants">
+    <input type="hidden" name="form-name" value="edit-participants" />
+    <div class="edit-field" hidden>
+      <label for="bot-field-participants">Don’t fill this out if you’re human</label>
+      <input id="bot-field-participants" name="bot-field" type="text" />
+    </div>
+
+    <div class="edit-field">
+      <label for="participants-mode">Action</label>
+      <select id="participants-mode" name="mode">
+        <option value="create">Create new</option>
+        <option value="update" selected>Update existing</option>
+      </select>
+      <p class="edit-help">Switch to “Create new” to start with a blank form.</p>
+	    </div>
+
+	    <div class="edit-field">
+	      <label for="participants-search">Search</label>
+	      <input id="participants-search" name="search" type="search" data-edit-search />
+	      <p class="edit-help" data-edit-search-meta></p>
+	    </div>
+
+	    <div class="edit-field">
+	      <label for="participants-index">Existing participant</label>
+	      <select id="participants-index" name="index">
+	        <option value="">Select a participant…</option>
+	      </select>
+	    </div>
+
+	    <div class="edit-field">
+	      <label for="participants-name">Name</label>
+	      <input id="participants-name" name="name" type="text" required />
+	    </div>
+
+    <div class="edit-field">
+      <label for="participants-filename">Filename (slug)</label>
+      <input id="participants-filename" name="filename" type="text" required />
+      <p class="edit-help">Example: <code>alex-vega</code></p>
+    </div>
+
+    <div class="edit-field edit-field--checkbox">
+      <input id="participants-guestofhonor" name="guestofhonor" type="checkbox" />
+      <label for="participants-guestofhonor">Guest of Honor</label>
+    </div>
+
+	    <div class="edit-field">
+	      <label for="participants-website1">Website 1</label>
+	      <input id="participants-website1" name="website1" type="text" placeholder="www.example.com or @handle" />
+	    </div>
+
+	    <div class="edit-field">
+	      <label for="participants-website2">Website 2</label>
+	      <input id="participants-website2" name="website2" type="text" placeholder="www.example.com or @handle" />
+	    </div>
+
+    <div class="edit-field">
+      <label for="participants-description">Description</label>
+      <textarea id="participants-description" name="description"></textarea>
+    </div>
+
+    <div class="edit-field">
+      <label for="participants-summary">Change summary</label>
+      <input id="participants-summary" name="summary" type="text" placeholder="Optional (used in merge request title)" />
+    </div>
+
+	    <div class="edit-field">
+	      <label for="participants-editToken">Edit token</label>
+	      <input id="participants-editToken" name="editToken" type="password" required />
+	      <p class="edit-help">Provided by site admin.</p>
+	    </div>
+
+	    <div class="edit-field edit-field--checkbox">
+	      <input id="participants-rememberToken" name="rememberToken" type="checkbox" />
+	      <label for="participants-rememberToken">Remember token on this device</label>
+	    </div>
+
+	    <div class="edit-actions">
+	      <button class="edit-button" type="submit">Submit change</button>
+	    </div>
+
+    <div class="edit-status" data-edit-status aria-live="polite"></div>
+
+    <script type="application/json" data-edit-records>
+      {{ programparticipants | safeJson | safe }}
+    </script>
+  </form>
+</section>
