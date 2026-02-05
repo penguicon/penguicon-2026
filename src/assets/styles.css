@@ -1123,7 +1123,7 @@ hr,
 
 .start-here__panel {
   position: relative;
-  padding: 1.7rem 1.5rem 2rem;
+  padding: 3.75rem 1.5rem 2rem;
   display: grid;
   gap: 0.75rem;
 }
@@ -1140,17 +1140,23 @@ hr,
 }
 
 .start-here__number {
-  width: 2.35rem;
-  height: 2.35rem;
+  position: absolute;
+  top: 0.75rem;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4.5rem;
+  height: 4.5rem;
   border-radius: 999px;
   display: grid;
   place-items: center;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 3rem;
+  line-height: 1;
+  padding-bottom: 0.25rem;
   letter-spacing: 0.1em;
   color: var(--fg-color);
-  background: rgba(0, 243, 255, 0.12);
-  border: 1px solid rgba(0, 243, 255, 0.55);
+  background: #0a2935;
+  border: 1px solid var(--primary-color);
   text-shadow: var(--text-shadow);
 }
 
