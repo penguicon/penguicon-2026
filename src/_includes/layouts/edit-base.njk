@@ -13,7 +13,9 @@
     <script src="/assets/edit-forms.js" defer></script>
   </head>
   <body class="edit-site {{ bodyClass | default('') }}">
+    {% if not editorHeaderOnly %}
     <a class="edit-skip-link" href="#main">Skip to content</a>
+    {% endif %}
     <header class="edit-header">
       <div class="edit-header__inner">
         <div class="edit-header__brand">
@@ -34,6 +36,7 @@
         </nav>
       </div>
     </header>
+    {% if not editorHeaderOnly %}
     <main id="main" class="edit-main">
       <div class="edit-main__inner">
         {{ content | safe }}
@@ -45,5 +48,6 @@
         <span><a class="edit-footer__link" href="/">Return to site</a></span>
       </div>
     </footer>
+    {% endif %}
   </body>
 </html>

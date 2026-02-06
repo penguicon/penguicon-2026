@@ -29,3 +29,8 @@
   from = "/programming/"
   to = "/schedule"
   status = 301
+
+[[redirects]]
+  from = "/edit"
+  to = "/edit/"
+  status = 301
