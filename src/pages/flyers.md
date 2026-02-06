@@ -18,7 +18,7 @@ Instructions:
 
 <div class="flyer-image-row" role="list">
   {%- for flyer in collections.flyerImages -%}
-    <a class="flyer-image-card" href="{{ flyer.url }}" target="_blank" rel="noopener" role="listitem">
+    <a class="flyer-image-card" href="{{ flyer.url }}" target="_blank" rel="noopener noreferrer" role="listitem">
       <img class="flyer-image" src="{{ flyer.url }}" alt="{{ flyer.alt }}" loading="lazy" decoding="async">
     </a>
   {%- endfor -%}
