@@ -1,6 +1,7 @@
 node_modules/
 _site/
 .cache/
+.DS_Store
 
 # Local Netlify folder
 .netlify
