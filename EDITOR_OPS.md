@@ -49,3 +49,11 @@ If `NETLIFY_DEV=true` (or `CONTEXT=dev`), the edit functions also allow:
 
 - If the request `Origin` is not allowlisted, the function returns without CORS headers, so browser requests from that origin will fail.
 - The editor can “remember” `EDIT_SITE_TOKEN` in `localStorage` when the checkbox is enabled.
+
+## TypeScript type checking
+
+`netlify/functions/` includes a scoped `tsconfig.json` with `strict: true` for the edit functions.
+
+If you want CLI type checking, install `typescript` + `@types/node` and run:
+
+`npx tsc -p netlify/functions/tsconfig.json --noEmit`
