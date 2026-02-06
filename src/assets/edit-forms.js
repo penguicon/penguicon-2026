@@ -1091,8 +1091,48 @@
     const editTokenInput = tokenEl instanceof HTMLInputElement ? tokenEl : null;
     const rememberTokenInput = rememberToken instanceof HTMLInputElement ? rememberToken : null;
 
+    const storageKey = "penguiconEditToken";
+
+    /**
+     * @param {string} key
+     * @returns {string | null}
+     */
+    const safeStorageGet = (key) => {
+      try {
+        return window.localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    };
+
+    /**
+     * @param {string} key
+     * @param {string} value
+     * @returns {boolean}
+     */
+    const safeStorageSet = (key, value) => {
+      try {
+        window.localStorage.setItem(key, value);
+        return true;
+      } catch {
+        return false;
+      }
+    };
+
+    /**
+     * @param {string} key
+     * @returns {void}
+     */
+    const safeStorageRemove = (key) => {
+      try {
+        window.localStorage.removeItem(key);
+      } catch {
+        return;
+      }
+    };
+
     if (editTokenInput && rememberTokenInput) {
-      const storedToken = window.localStorage.getItem("penguiconEditToken");
+      const storedToken = safeStorageGet(storageKey);
       if (storedToken && !editTokenInput.value) {
         editTokenInput.value = storedToken;
         rememberTokenInput.checked = true;
@@ -1221,9 +1261,9 @@
       const editToken = editTokenInput ? editTokenInput.value : "";
       if (rememberTokenInput) {
         if (rememberTokenInput.checked && editToken) {
-          window.localStorage.setItem("penguiconEditToken", editToken);
+          safeStorageSet(storageKey, editToken);
         } else {
-          window.localStorage.removeItem("penguiconEditToken");
+          safeStorageRemove(storageKey);
         }
       }
 

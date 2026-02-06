@@ -14,12 +14,10 @@ bodyClass: "page-edit-pages"
 </section>
 
 <section class="edit-card" aria-label="Page form">
-  <form class="edit-form" name="edit-pages" method="post" data-netlify="true" netlify-honeypot="bot-field" data-edit-page-form>
-    <input type="hidden" name="form-name" value="edit-pages" />
-    <div class="edit-field" hidden>
-      <label for="bot-field-pages">Don’t fill this out if you’re human</label>
-      <input id="bot-field-pages" name="bot-field" type="text" />
-    </div>
+  <noscript>
+    <p class="edit-meta">This editor requires JavaScript.</p>
+  </noscript>
+  <form class="edit-form" name="edit-pages" method="post" data-edit-page-form>
 
     <div class="edit-field">
       <label for="pages-search">Search</label>
@@ -38,7 +36,7 @@ bodyClass: "page-edit-pages"
     <div class="edit-field">
       <div class="edit-field__header">
         <label for="pages-body">Page body (Markdown)</label>
-        <a class="edit-field__link" href="/edit-pages/markdown-help/" target="_blank" rel="noreferrer">Markdown help</a>
+        <a class="edit-field__link" href="/edit-pages/markdown-help/" target="_blank" rel="noopener noreferrer">Markdown help</a>
       </div>
       <textarea id="pages-body" name="body" class="edit-markdown"></textarea>
       <p class="edit-help">Leave {% raw %}{% include ... %}{% endraw %} or other template lines as-is unless you know what you’re changing.</p>
