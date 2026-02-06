@@ -1,5 +1,7 @@
 import { randomBytes } from "crypto";
 
+import editablePagesConfig from "../../src/_data/editablePagesConfig.json";
+
 type EditMarkdownRequest = {
   path: string;
   body: string;
@@ -20,6 +22,11 @@ type HandlerResponse = {
   body: string;
 };
 
+type EditablePageConfigEntry = {
+  repoPath: string;
+  fallbackLabel: string;
+};
+
 const corsHeaders: Record<string, string> = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "Content-Type",
@@ -32,17 +39,21 @@ const responseHeaders: Record<string, string> = {
   "Cache-Control": "no-store",
 };
 
-const allowedPaths = new Set<string>([
-  "src/index.md",
-  "src/pages/badges.md",
-  "src/pages/contact.md",
-  "src/pages/flyers.md",
-  "src/pages/hotel.md",
-  "src/pages/merch.md",
-  "src/pages/sponsor.md",
-  "src/pages/submit-ideas.md",
-  "src/pages/volunteer.md",
-]);
+const normalizeEditablePagesConfig = (raw: unknown): EditablePageConfigEntry[] => {
+  if (!Array.isArray(raw)) return [];
+  return raw
+    .map((item) => {
+      if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+      const record = item as Record<string, unknown>;
+      const repoPath = typeof record.repoPath === "string" ? record.repoPath.trim() : "";
+      const fallbackLabel = typeof record.fallbackLabel === "string" ? record.fallbackLabel.trim() : "";
+      if (!repoPath) return null;
+      return { repoPath, fallbackLabel };
+    })
+    .filter((item): item is EditablePageConfigEntry => Boolean(item));
+};
+
+const allowedPaths = new Set<string>(normalizeEditablePagesConfig(editablePagesConfig).map((page) => page.repoPath));
 
 const jsonResponse = (statusCode: number, body: Record<string, unknown>): HandlerResponse => {
   return {
@@ -361,4 +372,3 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
     path: normalized.value.path,
   });
 };
-

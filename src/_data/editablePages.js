@@ -2,6 +2,9 @@ const fs = require("fs");
 const path = require("path");
 const yaml = require("js-yaml");
 
+const editablePagesConfigPath = path.join(__dirname, "editablePagesConfig.json");
+const repoRoot = path.join(__dirname, "..", "..");
+
 /**
  * @param {string} markdown
  * @returns {{ frontMatter: string; data: Record<string, unknown>; body: string }}
@@ -48,68 +51,67 @@ const normalizeLabel = (value) => {
  * }} EditablePage
  */
 
-/** @type {{ repoPath: string; localPath: string; fallbackLabel: string }[]} */
-const pageFiles = [
-  {
-    repoPath: "src/index.md",
-    localPath: path.join(__dirname, "..", "index.md"),
-    fallbackLabel: "Home",
-  },
-  {
-    repoPath: "src/pages/badges.md",
-    localPath: path.join(__dirname, "..", "pages", "badges.md"),
-    fallbackLabel: "Badges",
-  },
-  {
-    repoPath: "src/pages/contact.md",
-    localPath: path.join(__dirname, "..", "pages", "contact.md"),
-    fallbackLabel: "Contact",
-  },
-  {
-    repoPath: "src/pages/flyers.md",
-    localPath: path.join(__dirname, "..", "pages", "flyers.md"),
-    fallbackLabel: "Flyers",
-  },
-  {
-    repoPath: "src/pages/hotel.md",
-    localPath: path.join(__dirname, "..", "pages", "hotel.md"),
-    fallbackLabel: "Hotel",
-  },
-  {
-    repoPath: "src/pages/merch.md",
-    localPath: path.join(__dirname, "..", "pages", "merch.md"),
-    fallbackLabel: "Merch",
-  },
-  {
-    repoPath: "src/pages/sponsor.md",
-    localPath: path.join(__dirname, "..", "pages", "sponsor.md"),
-    fallbackLabel: "Sponsor",
-  },
-  {
-    repoPath: "src/pages/submit-ideas.md",
-    localPath: path.join(__dirname, "..", "pages", "submit-ideas.md"),
-    fallbackLabel: "Submit Ideas",
-  },
-  {
-    repoPath: "src/pages/volunteer.md",
-    localPath: path.join(__dirname, "..", "pages", "volunteer.md"),
-    fallbackLabel: "Volunteer",
-  },
-];
+/**
+ * @typedef {{
+ *   repoPath: string;
+ *   fallbackLabel: string;
+ * }} EditablePageConfig
+ */
+
+/**
+ * @returns {EditablePageConfig[]}
+ */
+const loadPageConfig = () => {
+  try {
+    const rawConfig = fs.readFileSync(editablePagesConfigPath, "utf8");
+    const parsed = JSON.parse(rawConfig);
+    if (!Array.isArray(parsed)) return [];
+
+    return parsed
+      .map((item) => {
+        if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+        const record = /** @type {Record<string, unknown>} */ (item);
+        const repoPath = typeof record.repoPath === "string" ? record.repoPath.trim() : "";
+        const fallbackLabel = typeof record.fallbackLabel === "string" ? record.fallbackLabel.trim() : "";
+        if (!repoPath) return null;
+        return { repoPath, fallbackLabel };
+      })
+      .filter((item) => Boolean(item));
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error.";
+    console.warn(`[editablePages] Unable to read config: ${editablePagesConfigPath} (${message})`);
+    return [];
+  }
+};
 
 /**
  * @returns {EditablePage[]}
  */
 module.exports = () => {
-  return pageFiles.map((page) => {
-    const markdown = fs.readFileSync(page.localPath, "utf8");
-    const { data, body } = splitFrontMatter(markdown);
-    const label = normalizeLabel(data.title) || page.fallbackLabel;
-    return {
-      path: page.repoPath,
-      label,
-      body,
-    };
-  });
-};
+  const pageFiles = loadPageConfig().map((page) => ({
+    repoPath: page.repoPath,
+    localPath: path.join(repoRoot, page.repoPath),
+    fallbackLabel: page.fallbackLabel || page.repoPath,
+  }));
 
+  return pageFiles
+    .map((page) => {
+      try {
+        const markdown = fs.readFileSync(page.localPath, "utf8");
+        const { data, body } = splitFrontMatter(markdown);
+        const label = normalizeLabel(data.title) || page.fallbackLabel;
+        return {
+          path: page.repoPath,
+          label,
+          body,
+        };
+      } catch (error) {
+        if (error && typeof error === "object" && "code" in error && error.code === "ENOENT") {
+          console.warn(`[editablePages] Config references missing page: ${page.repoPath}`);
+          return null;
+        }
+        throw error;
+      }
+    })
+    .filter((page) => Boolean(page));
+};

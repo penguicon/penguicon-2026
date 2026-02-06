@@ -1,0 +1,34 @@
+[
+  {
+    "repoPath": "src/index.md",
+    "fallbackLabel": "Home"
+  },
+  {
+    "repoPath": "src/pages/badges.md",
+    "fallbackLabel": "Badges"
+  },
+  {
+    "repoPath": "src/pages/contact.md",
+    "fallbackLabel": "Contact"
+  },
+  {
+    "repoPath": "src/pages/flyers.md",
+    "fallbackLabel": "Flyers"
+  },
+  {
+    "repoPath": "src/pages/hotel.md",
+    "fallbackLabel": "Hotel"
+  },
+  {
+    "repoPath": "src/pages/sponsor.md",
+    "fallbackLabel": "Sponsor"
+  },
+  {
+    "repoPath": "src/pages/submit-ideas.md",
+    "fallbackLabel": "Submit Ideas"
+  },
+  {
+    "repoPath": "src/pages/volunteer.md",
+    "fallbackLabel": "Volunteer"
+  }
+]
