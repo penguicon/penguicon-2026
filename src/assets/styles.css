@@ -19,6 +19,7 @@
   --nav-gap: 0.6rem;
   --nav-size: 0.7rem;
   --nav-tracking: 0.12em;
+  --site-nav-offset: 6rem;
   --title-size: clamp(2.2rem, 6vw, 4rem);
   --title-tracking: 0.12em;
   --tagline-size: clamp(0.9rem, 2vw, 1.15rem);
@@ -49,6 +50,10 @@ body {
     radial-gradient(circle at 80% 20%, rgba(195, 0, 195, 0.35) 0%, rgba(10, 11, 22, 0) 65%),
     linear-gradient(135deg, rgba(12, 10, 12, 0.97) 0%, #0a0b16 100%);
   overflow-x: hidden;
+}
+
+body:not(.edit-site) [id] {
+  scroll-margin-top: var(--site-nav-offset);
 }
 
 h1,
@@ -1899,6 +1904,7 @@ hr,
     --nav-gap: 1.6rem;
     --nav-size: 0.8rem;
     --nav-tracking: 0.2em;
+    --site-nav-offset: 4rem;
     --countdown-margin-top: 2.5rem;
   }
 
