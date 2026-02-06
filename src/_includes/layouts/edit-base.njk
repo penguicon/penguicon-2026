@@ -24,7 +24,8 @@
           {% set navItems = [
             { href: "/edit-participants/", label: "Participants" },
             { href: "/edit-schedule/", label: "Schedule" },
-            { href: "/edit-vendors/", label: "Vendors" }
+            { href: "/edit-vendors/", label: "Vendors" },
+            { href: "/edit-pages/", label: "Pages" }
           ] %}
           {% for item in navItems %}
             {% set isCurrent = page.url and page.url.startsWith(item.href) %}

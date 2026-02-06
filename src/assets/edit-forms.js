@@ -1017,6 +1017,277 @@
     });
   };
 
+  /**
+   * @typedef {{
+   *   path: string;
+   *   label: string;
+   *   body: string;
+   * }} EditablePage
+   */
+
+  /**
+   * @param {string} text
+   * @returns {string}
+   */
+  const normalizeHashText = (text) => {
+    return text.replace(/\r\n/g, "\n");
+  };
+
+  /**
+   * @param {string} text
+   * @returns {string}
+   */
+  const computeTextKey = (text) => {
+    return fnv1a64Hex(normalizeHashText(text));
+  };
+
+  /**
+   * @param {unknown} raw
+   * @returns {EditablePage[]}
+   */
+  const normalizeEditablePages = (raw) => {
+    if (!Array.isArray(raw)) return [];
+
+    return raw
+      .map((item) => {
+        if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+        const record = /** @type {Record<string, unknown>} */ (item);
+        const pagePath = "path" in record ? String(record.path || "") : "";
+        const label = "label" in record ? String(record.label || "") : "";
+        const body = "body" in record ? String(record.body || "") : "";
+        if (!pagePath.trim() || !label.trim()) return null;
+        return {
+          path: pagePath,
+          label,
+          body,
+        };
+      })
+      .filter((item) => Boolean(item));
+  };
+
+  /**
+   * @param {HTMLFormElement} form
+   * @param {EditablePage[]} pages
+   * @returns {void}
+   */
+  const wirePageForm = (form, pages) => {
+    const indexSelect = form.elements.namedItem("index");
+    const bodyEl = form.elements.namedItem("body");
+    const searchInput = form.querySelector("[data-edit-search]");
+    const searchMeta = form.querySelector("[data-edit-search-meta]");
+    const pathMeta = form.querySelector("[data-edit-page-path]");
+    const status = form.querySelector("[data-edit-status]");
+    const submitButton = form.querySelector("button[type='submit']");
+    const rememberToken = form.elements.namedItem("rememberToken");
+    const tokenEl = form.elements.namedItem("editToken");
+
+    if (!(indexSelect instanceof HTMLSelectElement)) return;
+    if (!(bodyEl instanceof HTMLTextAreaElement)) return;
+    if (searchMeta && !(searchMeta instanceof HTMLElement)) return;
+    if (pathMeta && !(pathMeta instanceof HTMLElement)) return;
+    if (!(status instanceof HTMLElement)) return;
+    if (!(submitButton instanceof HTMLButtonElement)) return;
+
+    const editTokenInput = tokenEl instanceof HTMLInputElement ? tokenEl : null;
+    const rememberTokenInput = rememberToken instanceof HTMLInputElement ? rememberToken : null;
+
+    if (editTokenInput && rememberTokenInput) {
+      const storedToken = window.localStorage.getItem("penguiconEditToken");
+      if (storedToken && !editTokenInput.value) {
+        editTokenInput.value = storedToken;
+        rememberTokenInput.checked = true;
+      }
+    }
+
+    while (indexSelect.options.length > 1) {
+      indexSelect.remove(1);
+    }
+
+    const optionData = pages
+      .map((page, index) => ({
+        index,
+        label: page.label || page.path,
+        path: page.path,
+        hashKey: slugifyValue(page.path),
+        searchText: `${page.label} ${page.path}`.toLowerCase(),
+      }))
+      .sort((a, b) => a.label.localeCompare(b.label, undefined, { sensitivity: "base" }));
+
+    optionData.forEach((item) => {
+      const option = document.createElement("option");
+      option.value = String(item.index);
+      option.textContent = item.label;
+      option.dataset.hashKey = item.hashKey;
+      option.dataset.searchText = item.searchText;
+      indexSelect.append(option);
+    });
+
+    let selectedPageIndex = -1;
+    let selectedPath = "";
+    let selectedExpectedKey = "";
+
+    const updateHashFromSelection = () => {
+      const selectedOption = indexSelect.selectedOptions.length ? indexSelect.selectedOptions[0] : null;
+      const hashKey = selectedOption instanceof HTMLOptionElement ? selectedOption.dataset.hashKey || "" : "";
+      const nextUrl = hashKey
+        ? `${window.location.pathname}${window.location.search}#${hashKey}`
+        : `${window.location.pathname}${window.location.search}`;
+      if (window.history && typeof window.history.replaceState === "function") {
+        window.history.replaceState(null, "", nextUrl);
+        return;
+      }
+      window.location.hash = hashKey ? `#${hashKey}` : "";
+    };
+
+    const applyHashSelection = () => {
+      const rawHash = window.location.hash;
+      const hashKey = rawHash && rawHash.length > 1 ? rawHash.slice(1) : "";
+      if (!hashKey) return;
+
+      const option = Array.from(indexSelect.options).slice(1).find((option) => option.dataset.hashKey === hashKey);
+      if (!option) return;
+
+      indexSelect.value = option.value;
+    };
+
+    const clearSelection = () => {
+      selectedPageIndex = -1;
+      selectedPath = "";
+      selectedExpectedKey = "";
+      if (pathMeta instanceof HTMLElement) pathMeta.textContent = "";
+      bodyEl.value = "";
+      updateHashFromSelection();
+    };
+
+    const applySelectedPage = () => {
+      const selectedIndex = parseOptionalIndex(indexSelect.value);
+      if (selectedIndex == null || selectedIndex < 0 || selectedIndex >= pages.length) {
+        clearSelection();
+        return;
+      }
+
+      const page = pages[selectedIndex];
+      selectedPageIndex = selectedIndex;
+      selectedPath = page.path;
+      selectedExpectedKey = computeTextKey(page.body);
+      if (pathMeta instanceof HTMLElement) pathMeta.textContent = page.path;
+      bodyEl.value = page.body;
+    };
+
+    const endpoint = form.getAttribute("data-edit-endpoint") || "/.netlify/functions/edit-markdown";
+
+    applyHashSelection();
+    applySelectedPage();
+    setStatus(status, "idle", "Ready.", null);
+
+    indexSelect.addEventListener("change", () => {
+      applySelectedPage();
+      updateHashFromSelection();
+    });
+
+    if (searchInput instanceof HTMLInputElement) {
+      searchInput.addEventListener("input", () => {
+        const query = searchInput.value.trim().toLowerCase();
+        let visibleCount = 0;
+        const totalCount = Math.max(0, indexSelect.options.length - 1);
+
+        Array.from(indexSelect.options).slice(1).forEach((option) => {
+          const text = (option.dataset.searchText || option.textContent || "").toLowerCase();
+          const isVisible = !query || text.includes(query);
+          option.hidden = !isVisible;
+          if (isVisible) visibleCount += 1;
+        });
+
+        if (searchMeta instanceof HTMLElement) {
+          searchMeta.textContent = query ? `Matches: ${visibleCount} of ${totalCount}` : "";
+        }
+
+        const selectedOption = indexSelect.selectedOptions.length ? indexSelect.selectedOptions[0] : null;
+        if (selectedOption && selectedOption.hidden) {
+          indexSelect.value = "";
+          clearSelection();
+        }
+      });
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (selectedPageIndex < 0 || !selectedPath) {
+        setStatus(status, "error", "Select a page to update.", null);
+        return;
+      }
+
+      const editToken = editTokenInput ? editTokenInput.value : "";
+      if (rememberTokenInput) {
+        if (rememberTokenInput.checked && editToken) {
+          window.localStorage.setItem("penguiconEditToken", editToken);
+        } else {
+          window.localStorage.removeItem("penguiconEditToken");
+        }
+      }
+
+      const summaryEl = form.elements.namedItem("summary");
+      const summary = summaryEl instanceof HTMLInputElement ? summaryEl.value : "";
+
+      submitButton.disabled = true;
+      setStatus(status, "working", "Submitting…", null);
+
+      try {
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            path: selectedPath,
+            body: bodyEl.value,
+            expectedKey: selectedExpectedKey,
+            editToken,
+            summary,
+          }),
+        });
+
+        const contentType = response.headers.get("content-type") || "";
+        const body = contentType.includes("application/json") ? await response.json() : await response.text();
+
+        if (!response.ok) {
+          const message =
+            body && typeof body === "object" && "error" in body ? String(body.error) : typeof body === "string" ? body : "Request failed.";
+          setStatus(status, "error", message, null);
+          return;
+        }
+
+        if (body && typeof body === "object" && ("mergeRequestUrl" in body || "commitUrl" in body)) {
+          const bodyRecord = /** @type {Record<string, unknown>} */ (body);
+          const hasMergeRequestUrl = "mergeRequestUrl" in bodyRecord;
+          const hasCommitUrl = "commitUrl" in bodyRecord;
+          const mergeRequestUrl = hasMergeRequestUrl && typeof bodyRecord.mergeRequestUrl === "string" ? bodyRecord.mergeRequestUrl : "";
+          const commitUrl = hasCommitUrl && typeof bodyRecord.commitUrl === "string" ? bodyRecord.commitUrl : "";
+          const isDirectCommit = hasCommitUrl && !hasMergeRequestUrl;
+
+          if (isDirectCommit && selectedPageIndex >= 0 && selectedPageIndex < pages.length) {
+            pages[selectedPageIndex].body = bodyEl.value;
+            selectedExpectedKey = computeTextKey(pages[selectedPageIndex].body);
+          }
+
+          setStatus(status, "success", hasMergeRequestUrl ? "Merge request created. The site will update after it is merged." : "Commit created. It can take a minute for the site to rebuild.", {
+            mergeRequestUrl: mergeRequestUrl || undefined,
+            commitUrl: commitUrl || undefined,
+          });
+          return;
+        }
+
+        setStatus(status, "success", "Update submitted. It can take a minute for the site to rebuild.", null);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "Unexpected error.";
+        setStatus(status, "error", message, null);
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     const forms = Array.from(document.querySelectorAll("form[data-edit-form]")).filter((form) => form instanceof HTMLFormElement);
 
@@ -1030,6 +1301,14 @@
       const recordList = Array.isArray(records) ? records : [];
 
       wireForm(/** @type {HTMLFormElement} */ (form), recordList, config);
+    });
+
+    const pageForms = Array.from(document.querySelectorAll("form[data-edit-page-form]")).filter((form) => form instanceof HTMLFormElement);
+
+    pageForms.forEach((form) => {
+      const pagesElement = form.querySelector("script[data-edit-pages]");
+      const pages = normalizeEditablePages(parseJsonElement(pagesElement));
+      wirePageForm(/** @type {HTMLFormElement} */ (form), pages);
     });
   });
 })();

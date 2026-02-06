@@ -202,6 +202,12 @@ textarea {
   resize: vertical;
 }
 
+.edit-markdown {
+  min-height: 18rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.95rem;
+}
+
 .edit-list-picker {
   margin-top: 0.35rem;
   padding: 0.55rem 0.6rem;
