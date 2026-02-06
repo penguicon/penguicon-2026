@@ -173,11 +173,32 @@
 
   sectionToggles.forEach((toggle) => wireSectionToggle(toggle));
 
-  const parseList = (value) =>
-    String(value || "")
+  const parseList = (value) => {
+    const raw = String(value || "").trim();
+    if (!raw) return [];
+
+    if (raw.startsWith("[")) {
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          return parsed
+            .map((item) => (item == null ? "" : String(item)).trim())
+            .filter(Boolean);
+        }
+        if (typeof parsed === "string") {
+          const trimmed = parsed.trim();
+          return trimmed ? [trimmed] : [];
+        }
+      } catch {
+        // Fall back to comma-separated parsing.
+      }
+    }
+
+    return raw
       .split(",")
       .map((part) => part.trim())
       .filter(Boolean);
+  };
 
   const items = Array.from(document.querySelectorAll("[data-filter-item]"));
 

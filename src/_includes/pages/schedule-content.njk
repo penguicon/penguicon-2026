@@ -8,7 +8,7 @@
   {% for item in schedule %}
   {% set tagList = item.tags | asArray %}
   {% set participantList = item.programparticipants | asArray %}
-  <article class="schedule-item" data-filter-item data-tags="{{ tagList | join(",") }}" data-participants="{{ participantList | join(",") }}">
+  <article class="schedule-item" data-filter-item data-tags="{{ tagList | safeJson }}" data-participants="{{ participantList | safeJson }}">
     <header class="schedule-item__header">
       <h2>{{ item.title }}</h2>
       <p class="schedule-item__meta">
