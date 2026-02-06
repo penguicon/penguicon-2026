@@ -106,9 +106,9 @@ bodyClass: "page-edit-schedule"
 	      ]
 	    </script>
 
-	    <script type="application/json" data-edit-options="tags">
-	      {{ schedule | uniqueScheduleTags | safeJson | safe }}
-	    </script>
+		    <script type="application/json" data-edit-options="tags">
+		      {{ collections.scheduleTags | safeJson | safe }}
+		    </script>
 
 	    <script type="application/json" data-edit-records>
 	      {{ schedule | safeJson | safe }}
