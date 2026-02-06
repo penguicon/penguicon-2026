@@ -1,0 +1,256 @@
+---
+layout: layouts/edit-base.njk
+title: "Markdown help"
+description: "Markdown examples for site pages."
+permalink: "/edit-pages/markdown-help/index.html"
+bodyClass: "page-edit-pages-markdown-help"
+---
+
+<h1>Markdown help</h1>
+
+<section class="edit-card" aria-label="Overview">
+  <p class="edit-meta"><a href="/edit-pages/">Return to page editor</a></p>
+</section>
+
+{% set headingsExample %}
+# Heading 1
+## Heading 2
+### Heading 3
+{% endset %}
+
+{% set emphasisExample %}
+*italic*
+**bold**
+~~strikethrough~~
+{% endset %}
+
+{% set linkExample %}
+Inline link to the same site:
+
+[Penguicon hotel](/hotel)
+
+External inline link:
+
+[Penguicon merch](https://tantrummerch.com/penguicon/)
+
+Auto-links:
+
+https://example.com
+www.example.com
+{% endset %}
+
+{% set breaksExample %}
+This is line one.
+This is line two (because breaks are enabled).
+
+This is a new paragraph (blank line).
+{% endset %}
+
+{% set listExample %}
+- Unordered item
+- Another item
+  - Nested item
+
+1. Ordered item
+2. Another item
+{% endset %}
+
+{% set quoteExample %}
+This line is not a blockquote.
+
+> This is a blockquote.
+>
+> It can span multiple lines.
+
+Blockquotes are indented.
+{% endset %}
+
+{% set codeExample %}
+Inline code: `npm run build`
+
+```js
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+```
+{% endset %}
+
+{% set tableExample %}
+| Column A | Column B |
+|---|---|
+| One | Two |
+| Three | Four |
+{% endset %}
+
+{% set ruleExample %}
+---
+{% endset %}
+
+{% set imageExample %}
+![Example alt text](/assets/images/favicons/favicon.ico)
+{% endset %}
+
+{% set htmlExample %}
+This is **Markdown**, and this is inline HTML:
+
+<span class="edit-meta">Muted text via HTML.</span>
+{% endset %}
+
+<section class="edit-card" aria-label="Examples">
+  <h2>Examples</h2>
+  <p class="edit-meta">Each example shows the source Markdown and the rendered result.</p>
+
+  <details class="edit-details" open>
+    <summary>Headings</summary>
+    <div class="edit-help-example">
+      <div>
+        <h3 class="edit-help-example__label">Markdown</h3>
+        <pre><code>{{ headingsExample | escape }}</code></pre>
+      </div>
+      <div>
+        <h3 class="edit-help-example__label">Rendered</h3>
+        <div class="edit-help-rendered">{{ headingsExample | markdownify | safe }}</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="edit-details" open>
+    <summary>Emphasis</summary>
+    <div class="edit-help-example">
+      <div>
+        <h3 class="edit-help-example__label">Markdown</h3>
+        <pre><code>{{ emphasisExample | escape }}</code></pre>
+      </div>
+      <div>
+        <h3 class="edit-help-example__label">Rendered</h3>
+        <div class="edit-help-rendered">{{ emphasisExample | markdownify | safe }}</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="edit-details" open>
+    <summary>Links and auto-links</summary>
+    <div class="edit-help-example">
+      <div>
+        <h3 class="edit-help-example__label">Markdown</h3>
+        <pre><code>{{ linkExample | escape }}</code></pre>
+      </div>
+      <div>
+        <h3 class="edit-help-example__label">Rendered</h3>
+        <div class="edit-help-rendered">{{ linkExample | markdownify | safe }}</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="edit-details" open>
+    <summary>Line breaks</summary>
+    <div class="edit-help-example">
+      <div>
+        <h3 class="edit-help-example__label">Markdown</h3>
+        <pre><code>{{ breaksExample | escape }}</code></pre>
+      </div>
+      <div>
+        <h3 class="edit-help-example__label">Rendered</h3>
+        <div class="edit-help-rendered">{{ breaksExample | markdownify | safe }}</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="edit-details">
+    <summary>Lists</summary>
+    <div class="edit-help-example">
+      <div>
+        <h3 class="edit-help-example__label">Markdown</h3>
+        <pre><code>{{ listExample | escape }}</code></pre>
+      </div>
+      <div>
+        <h3 class="edit-help-example__label">Rendered</h3>
+        <div class="edit-help-rendered">{{ listExample | markdownify | safe }}</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="edit-details">
+    <summary>Blockquotes</summary>
+    <div class="edit-help-example">
+      <div>
+        <h3 class="edit-help-example__label">Markdown</h3>
+        <pre><code>{{ quoteExample | escape }}</code></pre>
+      </div>
+      <div>
+        <h3 class="edit-help-example__label">Rendered</h3>
+        <div class="edit-help-rendered">{{ quoteExample | markdownify | safe }}</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="edit-details">
+    <summary>Code</summary>
+    <div class="edit-help-example">
+      <div>
+        <h3 class="edit-help-example__label">Markdown</h3>
+        <pre><code>{{ codeExample | escape }}</code></pre>
+      </div>
+      <div>
+        <h3 class="edit-help-example__label">Rendered</h3>
+        <div class="edit-help-rendered">{{ codeExample | markdownify | safe }}</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="edit-details">
+    <summary>Tables</summary>
+    <div class="edit-help-example">
+      <div>
+        <h3 class="edit-help-example__label">Markdown</h3>
+        <pre><code>{{ tableExample | escape }}</code></pre>
+      </div>
+      <div>
+        <h3 class="edit-help-example__label">Rendered</h3>
+        <div class="edit-help-rendered">{{ tableExample | markdownify | safe }}</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="edit-details">
+    <summary>Horizontal rule</summary>
+    <div class="edit-help-example">
+      <div>
+        <h3 class="edit-help-example__label">Markdown</h3>
+        <pre><code>{{ ruleExample | escape }}</code></pre>
+      </div>
+      <div>
+        <h3 class="edit-help-example__label">Rendered</h3>
+        <div class="edit-help-rendered">{{ ruleExample | markdownify | safe }}</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="edit-details">
+    <summary>Images</summary>
+    <div class="edit-help-example">
+      <div>
+        <h3 class="edit-help-example__label">Markdown</h3>
+        <pre><code>{{ imageExample | escape }}</code></pre>
+      </div>
+      <div>
+        <h3 class="edit-help-example__label">Rendered</h3>
+        <div class="edit-help-rendered">{{ imageExample | markdownify | safe }}</div>
+      </div>
+    </div>
+  </details>
+
+  <details class="edit-details">
+    <summary>Inline HTML</summary>
+    <div class="edit-help-example">
+      <div>
+        <h3 class="edit-help-example__label">Markdown</h3>
+        <pre><code>{{ htmlExample | escape }}</code></pre>
+      </div>
+      <div>
+        <h3 class="edit-help-example__label">Rendered</h3>
+        <div class="edit-help-rendered">{{ htmlExample | markdownify | safe }}</div>
+      </div>
+    </div>
+  </details>
+</section>

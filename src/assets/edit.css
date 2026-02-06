@@ -176,6 +176,22 @@ textarea:focus-visible {
   font-weight: 600;
 }
 
+.edit-field__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.edit-field__header label {
+  margin: 0;
+}
+
+.edit-field__link {
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
 .edit-field .edit-help {
   margin: 0.15rem 0 0;
   color: var(--edit-muted);
@@ -200,6 +216,78 @@ select {
 textarea {
   min-height: 8rem;
   resize: vertical;
+}
+
+.edit-details {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--edit-border);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--edit-bg) 55%, var(--edit-panel));
+}
+
+.edit-details summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.edit-details[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+.edit-help-example {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 860px) {
+  .edit-help-example {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.edit-help-example__label {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--edit-muted);
+}
+
+pre {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem;
+  border: 1px solid var(--edit-border);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--edit-bg) 70%, var(--edit-panel));
+  overflow-x: auto;
+}
+
+pre code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.92rem;
+}
+
+.edit-help-rendered {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+  border: 1px dashed var(--edit-border);
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--edit-bg) 60%, var(--edit-panel));
+}
+
+.edit-help-rendered table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.edit-help-rendered th,
+.edit-help-rendered td {
+  border: 1px solid var(--edit-border);
+  padding: 0.35rem 0.45rem;
+  text-align: left;
+}
+
+.edit-help-rendered th {
+  background: color-mix(in srgb, var(--edit-link) 8%, var(--edit-panel));
 }
 
 .edit-markdown {

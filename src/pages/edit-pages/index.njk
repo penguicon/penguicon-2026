@@ -9,9 +9,8 @@ bodyClass: "page-edit-pages"
 <h1>Edit Pages</h1>
 
 <section class="edit-card" aria-label="Instructions">
-  <p class="edit-meta">Submits a GitLab change that updates one Markdown file under <code>src/</code>.</p>
-  <p class="edit-meta">Editable pages: <strong>{{ editablePages | length }}</strong></p>
-  <p class="edit-help">Only the page body is editable. Front matter is preserved.</p>
+  <p class="edit-meta">Submits a change that updates the body copy on one page of the site.</p>
+  <p class="edit-meta"><strong>{{ editablePages | length }}</strong> editable pages.</p>
 </section>
 
 <section class="edit-card" aria-label="Page form">
@@ -37,7 +36,10 @@ bodyClass: "page-edit-pages"
     </div>
 
     <div class="edit-field">
-      <label for="pages-body">Page body (Markdown)</label>
+      <div class="edit-field__header">
+        <label for="pages-body">Page body (Markdown)</label>
+        <a class="edit-field__link" href="/edit-pages/markdown-help/" target="_blank" rel="noreferrer">Markdown help</a>
+      </div>
       <textarea id="pages-body" name="body" class="edit-markdown"></textarea>
       <p class="edit-help">Leave {% raw %}{% include ... %}{% endraw %} or other template lines as-is unless you know what you’re changing.</p>
     </div>
@@ -69,4 +71,3 @@ bodyClass: "page-edit-pages"
     </script>
   </form>
 </section>
-
