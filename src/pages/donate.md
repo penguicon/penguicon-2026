@@ -6,12 +6,10 @@ bodyClass: "page-donate"
 permalink: "/donate/index.html"
 ---
 
-# Donate to Penguicon
+## Donate to Penguicon
 
-## Looking to donate art or a raffle item?
+Looking to donate art or a raffle item? Please [fill out this form](https://forms.gle/HLbWeXDMgmvcDGsYA)!
 
-Please [fill out this form](https://forms.gle/HLbWeXDMgmvcDGsYA)!
-
-## For monetary donations:
+For monetary donations:
 
 <givebutter-widget id="pdQ0Yj"></givebutter-widget>
