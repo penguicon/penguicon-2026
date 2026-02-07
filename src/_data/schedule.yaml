@@ -1423,7 +1423,8 @@
   AV: "maybe"
   programparticipants:
     - Storm Humbert
-  tags: []
+  tags:
+    - Writing
   description: >
     This workshop with Storm Humber will focus on breaking down what it
     means to have a prose style (spoiler, everyone does) and how we go about
