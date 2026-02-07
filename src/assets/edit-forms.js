@@ -33,7 +33,7 @@
     schedule: {
       target: "schedule",
       mode: "update",
-      fields: ["title", "datetime", "room", "programparticipants", "tags", "description", "published"],
+      fields: ["title", "datetime", "room", "AV", "programparticipants", "tags", "description", "published"],
       labelField: "title",
       matchField: "title",
       booleanFields: ["published"],

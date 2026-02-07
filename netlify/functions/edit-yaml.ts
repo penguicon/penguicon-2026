@@ -61,7 +61,7 @@ const targetConfigs: Record<EditTarget, GitLabTargetConfig> = {
     filePath: "src/_data/schedule.yaml",
     labelField: "title",
     requiredFields: ["title"],
-    allowedFields: ["title", "datetime", "room", "programparticipants", "tags", "description", "published"],
+    allowedFields: ["title", "datetime", "room", "AV", "programparticipants", "tags", "description", "published"],
     booleanFields: ["published"],
     arrayFields: ["programparticipants", "tags"],
     noun: "schedule item",
@@ -178,6 +178,14 @@ const normalizeStringArray = (value: unknown): string[] => {
   }
   const single = normalizeString(value).trim();
   return single ? [single] : [];
+};
+
+const normalizeScheduleAv = (value: unknown): "yes" | "no" | "maybe" => {
+  const normalized = normalizeString(value).trim().toLowerCase();
+  if (normalized === "yes") return "yes";
+  if (normalized === "no") return "no";
+  if (normalized === "maybe") return "maybe";
+  return "maybe";
 };
 
 const fnv1a64Hex = (input: string): string => {
@@ -371,6 +379,7 @@ const renderYamlItem = (target: EditTarget, record: unknown): string | null => {
     const title = normalizeString(record.title).trim();
     const datetime = normalizeString(record.datetime).trim();
     const room = normalizeString(record.room).trim();
+    const av = normalizeScheduleAv(record.AV);
     const programparticipants = normalizeStringArray(record.programparticipants);
     const tags = normalizeStringArray(record.tags);
     const description = normalizeString(record.description);
@@ -380,6 +389,7 @@ const renderYamlItem = (target: EditTarget, record: unknown): string | null => {
       `- title: ${yamlDoubleQuoted(title)}`,
       `  datetime: ${yamlDoubleQuoted(datetime)}`,
       `  room: ${yamlDoubleQuoted(room)}`,
+      `  AV: ${yamlDoubleQuoted(av)}`,
     ];
 
     if (programparticipants.length > 0) {
@@ -410,7 +420,7 @@ const renderYamlItem = (target: EditTarget, record: unknown): string | null => {
 
     lines.push(`  published: ${published ? "true" : "false"}`);
 
-    lines.push(...renderExtraFields(record, ["title", "datetime", "room", "programparticipants", "tags", "description", "published"]));
+    lines.push(...renderExtraFields(record, ["title", "datetime", "room", "AV", "programparticipants", "tags", "description", "published"]));
     return lines.join("\n");
   }
 

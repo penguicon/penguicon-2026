@@ -5,10 +5,6 @@
   {% set scheduleTitle = "Schedule for presenter " ~ presetParticipant %}
 {% endif %}
 <h1>{{ scheduleTitle }}</h1>
-<p>
-  The following is a list of fictional events for Penguicon 2026. The only way they'll become real is if
-  <em>YOU</em> make them real!
-</p>
 
 {% set visibleSchedule = schedule | excludeFake %}
 <section class="schedule-list" data-expand-target>
