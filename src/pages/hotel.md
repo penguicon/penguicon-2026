@@ -18,4 +18,4 @@ No payment is required up front, simply reserve your room now and pay when you c
 
 Fill out the form below and we’ll be in touch! (FYI on the room party situation [here](/news/regarding-room-parties/)!)
 
-<a class="button" href="https://forms.gle/PBkMjFov3xV8oXHFA">Suite request form</a>
+<a class="button" href="https://forms.gle/PBkMjFov3xV8oXHFA">Suite Request Form</a>
