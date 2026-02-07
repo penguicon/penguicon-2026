@@ -1436,7 +1436,8 @@
   AV: "maybe"
   programparticipants:
     - Llewella Forgie
-  tags: []
+  tags:
+    - Writing
   description: >
     This is an interactive workshop where Llewella will help you reach an
     understanding of how authors use the setting of their story to do more.
