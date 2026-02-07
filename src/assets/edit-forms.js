@@ -968,11 +968,16 @@
 
         if (body && typeof body === "object" && ("mergeRequestUrl" in body || "commitUrl" in body)) {
           const bodyRecord = /** @type {Record<string, unknown>} */ (body);
-          const hasMergeRequestUrl = "mergeRequestUrl" in bodyRecord;
-          const hasCommitUrl = "commitUrl" in bodyRecord;
-          const mergeRequestUrl = hasMergeRequestUrl && typeof bodyRecord.mergeRequestUrl === "string" ? bodyRecord.mergeRequestUrl : "";
-          const commitUrl = hasCommitUrl && typeof bodyRecord.commitUrl === "string" ? bodyRecord.commitUrl : "";
-          const isDirectCommit = hasCommitUrl && !hasMergeRequestUrl;
+          const hasMergeRequestField = "mergeRequestUrl" in bodyRecord;
+          const hasCommitField = "commitUrl" in bodyRecord;
+          const mergeRequestUrl = typeof bodyRecord.mergeRequestUrl === "string" ? bodyRecord.mergeRequestUrl.trim() : "";
+          const commitUrl = typeof bodyRecord.commitUrl === "string" ? bodyRecord.commitUrl.trim() : "";
+          const isDirectCommit = hasCommitField && !hasMergeRequestField;
+          const successMessage = mergeRequestUrl
+            ? "Merge request created. The site will update after it is merged."
+            : isDirectCommit || commitUrl
+              ? "Commit created. It can take a minute for the site to rebuild."
+              : "Update submitted. It can take a minute for the site to rebuild.";
 
           if (isDirectCommit) {
             if (mode === "create") {
@@ -1000,7 +1005,7 @@
             }
           }
 
-          setStatus(status, "success", hasMergeRequestUrl ? "Merge request created. The site will update after it is merged." : "Commit created. It can take a minute for the site to rebuild.", {
+          setStatus(status, "success", successMessage, {
             mergeRequestUrl: mergeRequestUrl || undefined,
             commitUrl: commitUrl || undefined,
           });
@@ -1300,18 +1305,23 @@
 
         if (body && typeof body === "object" && ("mergeRequestUrl" in body || "commitUrl" in body)) {
           const bodyRecord = /** @type {Record<string, unknown>} */ (body);
-          const hasMergeRequestUrl = "mergeRequestUrl" in bodyRecord;
-          const hasCommitUrl = "commitUrl" in bodyRecord;
-          const mergeRequestUrl = hasMergeRequestUrl && typeof bodyRecord.mergeRequestUrl === "string" ? bodyRecord.mergeRequestUrl : "";
-          const commitUrl = hasCommitUrl && typeof bodyRecord.commitUrl === "string" ? bodyRecord.commitUrl : "";
-          const isDirectCommit = hasCommitUrl && !hasMergeRequestUrl;
+          const hasMergeRequestField = "mergeRequestUrl" in bodyRecord;
+          const hasCommitField = "commitUrl" in bodyRecord;
+          const mergeRequestUrl = typeof bodyRecord.mergeRequestUrl === "string" ? bodyRecord.mergeRequestUrl.trim() : "";
+          const commitUrl = typeof bodyRecord.commitUrl === "string" ? bodyRecord.commitUrl.trim() : "";
+          const isDirectCommit = hasCommitField && !hasMergeRequestField;
+          const successMessage = mergeRequestUrl
+            ? "Merge request created. The site will update after it is merged."
+            : isDirectCommit || commitUrl
+              ? "Commit created. It can take a minute for the site to rebuild."
+              : "Update submitted. It can take a minute for the site to rebuild.";
 
           if (isDirectCommit && selectedPageIndex >= 0 && selectedPageIndex < pages.length) {
             pages[selectedPageIndex].body = bodyEl.value;
             selectedExpectedKey = computeTextKey(pages[selectedPageIndex].body);
           }
 
-          setStatus(status, "success", hasMergeRequestUrl ? "Merge request created. The site will update after it is merged." : "Commit created. It can take a minute for the site to rebuild.", {
+          setStatus(status, "success", successMessage, {
             mergeRequestUrl: mergeRequestUrl || undefined,
             commitUrl: commitUrl || undefined,
           });

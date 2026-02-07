@@ -890,13 +890,23 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
 
   if (directCommit) {
     const commitWebUrl = isRecord(commitResult.value) && typeof commitResult.value.web_url === "string"
-      ? commitResult.value.web_url
+      ? commitResult.value.web_url.trim()
       : "";
-    return json(200, {
-      commitUrl: commitWebUrl,
+    const responseBody: Record<string, unknown> = {
       branch: targetBranch,
       title,
+    };
+    if (commitWebUrl) responseBody.commitUrl = commitWebUrl;
+
+    console.info("Edit yaml succeeded.", {
+      flow: "direct-commit",
+      project: gitlabProject,
+      target: normalized.value.target,
+      targetBranch,
+      commitUrl: commitWebUrl || null,
     });
+
+    return json(200, responseBody);
   }
 
   const mrUrl = `${apiBase}/projects/${projectId}/merge_requests`;
@@ -919,12 +929,23 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
     return json(502, { error: `GitLab merge request failed: ${mrResult.error}` });
   }
 
-  if (!isRecord(mrResult.value) || typeof mrResult.value.web_url !== "string") {
+  if (!isRecord(mrResult.value) || typeof mrResult.value.web_url !== "string" || !mrResult.value.web_url.trim()) {
     return json(502, { error: "Unexpected GitLab merge request response." });
   }
 
+  const mergeRequestUrl = mrResult.value.web_url.trim();
+
+  console.info("Edit yaml succeeded.", {
+    flow: "merge-request",
+    project: gitlabProject,
+    target: normalized.value.target,
+    sourceBranch: branchName,
+    targetBranch,
+    mergeRequestUrl,
+  });
+
   return json(200, {
-    mergeRequestUrl: mrResult.value.web_url,
+    mergeRequestUrl,
     branch: branchName,
     title,
   });
