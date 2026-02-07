@@ -1,24 +1,14 @@
 <aside class="page-shell__tracks" aria-label="Tracks">
   <div class="filters-panel">
     <h2 class="filters-panel__title">Tracks</h2>
-    {% set tracks = [
-      "Tech",
-      "Literature",
-      "Boardgames",
-      "Costuming",
-      "DIY",
-      "Music",
-      "Film",
-      "Food",
-      "Action Adventure",
-      "After Dark",
-      "Eco",
-      "Life"
-    ] %}
+    {% set tracks = collections.scheduleTags or [] %}
     <ul class="tracks-pane__list">
       {% for track in tracks %}
       <li class="tracks-pane__item"><a href="/schedule/tags/{{ track | slugify }}/">{{ track }}</a></li>
       {% endfor %}
+      {% if not tracks.length %}
+      <li class="tracks-pane__item">No tracks available yet.</li>
+      {% endif %}
     </ul>
   </div>
 </aside>
