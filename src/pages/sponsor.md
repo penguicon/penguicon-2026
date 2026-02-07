@@ -18,7 +18,9 @@ We are currently looking for:
 - Suggestions for who we should reach out to
 - Volunteers to join the sponsorship team
 
-We don’t have shiny tier packages posted yet, but if you have ideas, want to support us, or want to be involved, now is the time to jump in!
+Let us know if you want a copy of our sponsorship packet! 
+
+If you have ideas, want to support us, or want to be involved, now is the time to jump in!
 
 ### Suggest a Sponsor
 
