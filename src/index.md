@@ -10,7 +10,7 @@ Penguicon is a weekend-long, volunteer-run convention for people who like to thi
 
 What makes Penguicon unusual is that it never decided it had to be only one thing. You can attend a technical talk about Linux, databases, or security; wander into a panel about writing science fiction or worldbuilding; learn to solder, knit, or repair a costume; play board games or roleplaying games; watch anime or cult movies; or take part in rituals that are half joke and half community glue.
 
-The emphasis is not on celebrity or spectacle, but on participation. Many events are hands-on, discussion-based, or experimental. Speakers are often practitioners rather than performers, and audiences are expected to ask questions, challenge ideas, and occasionally help build the thing being discussed. If you like learning by doing, Penguicon is designed for that!
+The emphasis is on *your* direct participation! Many events are hands-on, discussion-based, or experimental. A huge number our speakers are from our attendees, and audiences are expected to ask questions, challenge ideas, and occasionally help build the thing being discussed. If you like learning by doing, Penguicon is designed for that!
 
 Penguicon also has a strong tradition of humor and self-awareness. Panels may be serious, but they rarely take themselves too seriously. Long-running traditions like coffee and chocolate rituals, late-night anime, geek music, and improvised events exist alongside more formal programming. The result is a convention that does not feel *at all* like a trade show and more like a temporary village of curious people.
 
