@@ -585,7 +585,7 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addCollection("scheduleTags", (collectionApi) => {
     const scheduleData = getScheduleData(collectionApi);
-    const set = new Set();
+    const tagBySlug = new Map();
     (Array.isArray(scheduleData) ? scheduleData : []).forEach((item) => {
       const tags = Array.isArray(item?.tags)
         ? item.tags
@@ -593,11 +593,15 @@ module.exports = function (eleventyConfig) {
           ? [item.tags]
           : [];
       tags.forEach((tag) => {
-        if (tag != null) set.add(String(tag));
+        if (tag == null) return;
+        const tagText = String(tag).trim();
+        if (!tagText) return;
+        const slug = slugifyValue(tagText);
+        if (!slug) return;
+        if (!tagBySlug.has(slug)) tagBySlug.set(slug, tagText);
       });
     });
-    return Array.from(set)
-      .filter((tag) => tag.length > 0)
+    return Array.from(tagBySlug.values())
       .sort((a, b) => a.localeCompare(b));
   });
 
