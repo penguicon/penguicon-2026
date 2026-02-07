@@ -1,13 +1,26 @@
 ---
 layout: layouts/base.njk
-title: "Penguicon 2026"
+title: "Penguicon 2026 Homepage"
 description: "Science Fiction, Open Source, & All Geeky Interests"
 ---
 
 <hr class="section-divider" />
 
+Penguicon is a weekend-long, volunteer-run convention for people who like to think, make, argue, build, and occasionally stay up too late doing all of the above. It sits at the intersection of open source software, science fiction and fantasy, gaming, anime, maker culture, and the many overlapping communities that orbit those worlds.
+
+What makes Penguicon unusual is that it never decided it had to be only one thing. You can attend a technical talk about Linux, databases, or security; wander into a panel about writing science fiction or worldbuilding; learn to solder, knit, or repair a costume; play board games or roleplaying games; watch anime or cult movies; or take part in rituals that are half joke and half community glue.
+
+The emphasis is not on celebrity or spectacle, but on participation. Many events are hands-on, discussion-based, or experimental. Speakers are often practitioners rather than performers, and audiences are expected to ask questions, challenge ideas, and occasionally help build the thing being discussed. If you like learning by doing, Penguicon is designed for that!
+
+Penguicon also has a strong tradition of humor and self-awareness. Panels may be serious, but they rarely take themselves too seriously. Long-running traditions like coffee and chocolate rituals, late-night anime, geek music, and improvised events exist alongside more formal programming. The result is a convention that does not feel *at all* like a trade show and more like a temporary village of curious people.
+
+For newcomers, Penguicon works because there is no single “right” way to attend. Come for the technical content, the creative panels, the games, the social atmosphere, or simply to discover new interests, a new hobby, a new perspective, or a new set of friends. There has usually been too much on the schedule for anyone to attend all of it, and we're proud of the embarrassment of riches! Just make sure you get *some* sleep.
+
+If you enjoy thoughtful conversations, collaborative making, and communities that value both rigor and play, Penguicon is worth your weekend!
+
+<hr class="section-divider" />
+
 <section class="start-here section" aria-labelledby="start-here-title">
-  <h2 class="start-here__title" id="start-here-title">Not Sure Where to Start?</h2>
   <div class="start-here__grid">
     <article class="panel start-here__panel">
       <span class="start-here__number">1</span>
