@@ -31,7 +31,7 @@ description: "Science Fiction, Open Source, & All Geeky Interests"
       <p class="start-here__text">
         Want to run a panel? Or just have something you want to see at the con? Make sure to submit your ideas!
       </p>
-      <a class="button start-here__link" href="/get-involved/">Submit Ideas!</a>
+      <a class="button start-here__link" href="/submit-ideas/">Submit Ideas!</a>
     </article>
   </div>
 </section>

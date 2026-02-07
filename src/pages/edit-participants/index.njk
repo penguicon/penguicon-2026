@@ -8,9 +8,10 @@ bodyClass: "page-edit-participants"
 
 <h1>Edit Participants</h1>
 
+{% set visibleParticipants = programparticipants | excludeFake %}
 <section class="edit-card" aria-label="Instructions">
   <p class="edit-meta">Submits a GitLab change that updates <code>src/_data/programparticipants.yaml</code>.</p>
-  <p class="edit-meta">Existing participants: <strong>{{ programparticipants | length }}</strong></p>
+  <p class="edit-meta">Existing participants: <strong>{{ visibleParticipants | length }}</strong></p>
 </section>
 
 <section class="edit-card" aria-label="Participant form">
@@ -95,7 +96,7 @@ bodyClass: "page-edit-participants"
     <div class="edit-status" data-edit-status aria-live="polite"></div>
 
     <script type="application/json" data-edit-records>
-      {{ programparticipants | safeJson | safe }}
+      {{ visibleParticipants | safeJson | safe }}
     </script>
   </form>
 </section>

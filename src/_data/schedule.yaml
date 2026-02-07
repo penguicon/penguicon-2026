@@ -10,7 +10,8 @@
   description: >
     A gentle walkthrough of what Linux is, why people care, and how to try
     it without breaking your computer. No prior technical knowledge assumed.
-  published: true
+  published: false
+  fake: true
 - title: "Concert: The Erstwhile Duke of Portland"
   datetime: ""
   room: ""
@@ -18,11 +19,13 @@
     - The Erstwhile Duke of Portland
   tags:
     - music
+    - blahblah
   description: >
     An extremely-live performance by the yet-to-be-renowned comedy musician 
     The Erstwhile Duke of Portland. Audience participation mandatory HELP HE 
     IS MAKING ME WRITE HIS CONCERT BLURB CALL THE POLICE
-  published: true
+  published: false
+  fake: true
 - title: "Chocolate Ritual: Dark, Milk, and Heretical Fillings"
   datetime: ""
   room: ""
@@ -35,7 +38,8 @@
     A ceremonial tasting and playful invocation of chocolate in multiple
     forms, directions, and moods. Not for the lactose-intolerant or the
     spiritually humorless.
-  published: true
+  published: false
+  fake: true
 - title: "Writing Science Fiction with Real Science"
   datetime: ""
   room: ""
@@ -47,7 +51,8 @@
   description: >
     Panelists discuss how much physics, biology, and plausibility your story
     really needs before it collapses into space opera.
-  published: true
+  published: false
+  fake: true
 - title: "Open Source and Fan Culture: Same Tribe or Parallel Worlds?"
   datetime: ""
   room: ""
@@ -58,7 +63,8 @@
   description: >
     A discussion of how fandom communities and software communities organize
     themselves, resolve conflict, and survive success.
-  published: true
+  published: false
+  fake: true
 - title: "Anime Midnight Madness: Three Episodes Too Weird for Daytime"
   datetime: ""
   room: ""
@@ -71,7 +77,8 @@
   description: >
     A late-night screening block of cult and experimental anime, introduced
     with brief context and warnings about plot coherence.
-  published: true
+  published: false
+  fake: true
 - title: "Junk Pile Engineering Challenge"
   datetime: ""
   room: ""
@@ -82,7 +89,8 @@
   description: >
     Teams receive a pile of obsolete electronics and must build something
     useful, artistic, or at least blinking by the end of the session.
-  published: true
+  published: false
+  fake: true
 - title: "Coffee Ritual: Congregation of the Caffeinated"
   datetime: ""
   room: ""
@@ -94,7 +102,8 @@
   description: >
     A morning gathering for those who worship the holy bean. Includes
     liturgy, debate over creamer doctrine, and quiet staring into mugs.
-  published: true
+  published: false
+  fake: true
 - title: "How to Run a Convention Room Party That People Remember"
   datetime: ""
   room: ""
@@ -106,7 +115,8 @@
   description: >
     Veteran hosts explain logistics, safety, ambiance, and how not to get
     shut down by hotel security in the first ten minutes.
-  published: true
+  published: false
+  fake: true
 - title: "NetHack, Roguelikes, and the Psychology of Permadeath"
   datetime: ""
   room: ""
@@ -120,7 +130,8 @@
   description: >
     Why games that punish you brutally are still beloved, and what they
     teach about risk, learning, and obsession.
-  published: true
+  published: false
+  fake: true
 - title: "Geek Music Sing-Along"
   datetime: ""
   room: ""
@@ -131,7 +142,8 @@
   description: >
     Parody songs, filk classics, and spontaneous harmonies. Lyrics provided,
     dignity optional.
-  published: true
+  published: false
+  fake: true
 - title: "Cybersecurity Myths from Movies and TV"
   datetime: ""
   room: ""
@@ -144,7 +156,8 @@
   description: >
     Separating cinematic hacking from what actually happens when systems
     fail in the real world.
-  published: true
+  published: false
+  fake: true
 - title: "Worldbuilding Through Food"
   datetime: ""
   room: ""
@@ -158,7 +171,8 @@
   description: >
     How cuisine, trade, and scarcity shape believable fictional cultures
     more than maps or magic systems ever will.
-  published: true
+  published: false
+  fake: true
 - title: "Live Action Customizable Meta-Chess"
   datetime: ""
   room: ""
@@ -171,7 +185,8 @@
   description: >
     Participants design their own chess piece movement rules and then play a
     human-sized match. Strategy meets wearable signage.
-  published: true
+  published: false
+  fake: true
 - title: "Podcasting for Weird Niches"
   datetime: ""
   room: ""
@@ -184,7 +199,8 @@
   description: >
     How to record, publish, and sustain a podcast when your target audience
     is "people who like Linux and Victorian horror."
-  published: true
+  published: false
+  fake: true
 - title: "Buffy, Rewatched by Engineers"
   datetime: ""
   room: ""
@@ -195,7 +211,8 @@
   description: >
     A critical viewing of one episode with commentary on plot logic, monster
     design, and emotional recursion.
-  published: true
+  published: false
+  fake: true
 - title: "Filk 101: Why This Exists and Why You Might Love It"
   datetime: ""
   room: ""
@@ -207,7 +224,8 @@
   description: >
     An introduction to the long tradition of nerd folk music and parody
     songwriting.
-  published: true
+  published: false
+  fake: true
 - title: "The Ethics of Artificial Intelligence in Science Fiction"
   datetime: ""
   room: ""
@@ -221,7 +239,8 @@
   description: >
     What classic and modern SF gets right and wrong about thinking machines,
     and why it still matters.
-  published: true
+  published: false
+  fake: true
 - title: "Improvised Weapons in Roleplaying Games"
   datetime: ""
   room: ""
@@ -234,7 +253,8 @@
   description: >
     From teacups to keyboards: how to turn everyday objects into dramatic
     narrative tools without derailing the story.
-  published: true
+  published: false
+  fake: true
 - title: "Linux Installfest (Bring Your Own Laptop)"
   datetime: ""
   room: ""
@@ -245,7 +265,8 @@
   description: >
     Hands-on help installing or fixing Linux systems, with volunteers and
     spare flash drives.
-  published: true
+  published: false
+  fake: true
 - title: "How to Build a Con Badge That Does Something"
   datetime: ""
   room: ""
@@ -257,7 +278,8 @@
   description: >
     A show-and-tell panel on programmable badges, blinking LEDs, and why
     every convention eventually reinvents wearable hardware.
-  published: true
+  published: false
+  fake: true
 - title: "Science Fiction vs. the Future We Actually Got"
   datetime: ""
   room: ""
@@ -271,7 +293,8 @@
   description: >
     A discussion of which classic SF predictions came true, which failed,
     and which turned into social media instead.
-  published: true
+  published: false
+  fake: true
 - title: "Anime After Midnight: Questionable Life Choices Edition"
   datetime: ""
   room: ""
@@ -283,7 +306,8 @@
   description: >
     A late-night block of bizarre, hilarious, or emotionally confusing anime
     selected by audience vote.
-  published: true
+  published: false
+  fake: true
 - title: "Lockpicking for Beginners (Legally and Theoretically)"
   datetime: ""
   room: ""
@@ -295,7 +319,8 @@
   description: >
     An introduction to physical security, locks as puzzles, and why doors
     are mostly a suggestion.
-  published: true
+  published: false
+  fake: true
 - title: "Writing Short Stories That Don't Turn Into Novels"
   datetime: ""
   room: ""
@@ -306,7 +331,8 @@
   description: >
     Tips and tricks for finishing fiction before it grows out of control and
     demands a trilogy.
-  published: true
+  published: false
+  fake: true
 - title: "The Ritual of the Command Line"
   datetime: ""
   room: ""
@@ -319,7 +345,8 @@
   description: >
     A humorous-but-serious exploration of shell prompts, aliases, and the
     strange poetry of terminal culture.
-  published: true
+  published: false
+  fake: true
 - title: "Board Games for People Who Hate Monopoly"
   datetime: ""
   room: ""
@@ -331,7 +358,8 @@
   description: >
     A curated demo session of modern tabletop games with explanations of why
     design has moved past dice and rage.
-  published: true
+  published: false
+  fake: true
 - title: "Mad Science Show-and-Tell"
   datetime: ""
   room: ""
@@ -344,7 +372,8 @@
   description: >
     Attendees present their strangest projects: robots, art hacks, failed
     experiments, and things that probably shouldn't be plugged in.
-  published: true
+  published: false
+  fake: true
 - title: "Gender, Identity, and Aliens in Science Fiction"
   datetime: ""
   room: ""
@@ -358,7 +387,8 @@
   description: >
     How SF has explored (and avoided) questions of identity through nonhuman
     characters.
-  published: true
+  published: false
+  fake: true
 - title: "Improvised Tech Support Theater"
   datetime: ""
   room: ""
@@ -381,7 +411,8 @@
   description: >
     A tongue-in-cheek panel on applying open source ideas--forking, version
     control, and bug reports--to personal projects and communities.
-  published: true
+  published: false
+  fake: true
 - title: "Cosplay Repair Clinic"
   datetime: ""
   room: ""
@@ -393,7 +424,8 @@
   description: >
     Emergency sewing, glue guns, and duct tape for costumes that did not
     survive the hotel hallway.
-  published: true
+  published: false
+  fake: true
 - title: "Podcasting from the Apocalypse"
   datetime: ""
   room: ""
@@ -405,7 +437,8 @@
   description: >
     How to keep making creative work when motivation, hardware, and sanity
     are in short supply.
-  published: true
+  published: false
+  fake: true
 - title: "The History of Weird Programming Languages"
   datetime: ""
   room: ""
@@ -418,7 +451,8 @@
   description: >
     From esoteric joke languages to ones people accidentally use in
     production.
-  published: true
+  published: false
+  fake: true
 - title: "Worldbuilding with Spreadsheets"
   datetime: ""
   room: ""
@@ -432,7 +466,8 @@
   description: >
     How authors and game designers use boring tools to create believable
     universes.
-  published: true
+  published: false
+  fake: true
 - title: "Filk Karaoke: Courage Required"
   datetime: ""
   room: ""
@@ -443,7 +478,8 @@
   description: >
     Sing parody and nerd songs with lyrics on screen and a room full of
     sympathetic witnesses.
-  published: true
+  published: false
+  fake: true
 - title: "The Physics of Giant Robots"
   datetime: ""
   room: ""
@@ -455,7 +491,8 @@
   description: >
     What would actually happen if mecha existed, and why the pilots would
     have a very bad time.
-  published: true
+  published: false
+  fake: true
 - title: "Privacy in a World of Dragons and Drones"
   datetime: ""
   room: ""
@@ -468,7 +505,8 @@
   description: >
     A speculative panel on surveillance, magic, and resistance across
     fantasy and SF settings.
-  published: true
+  published: false
+  fake: true
 - title: "Speedrunning: Games as Performance Art"
   datetime: ""
   room: ""
@@ -479,7 +517,8 @@
   description: >
     Why finishing a game in six minutes is a different experience than
     playing it for forty hours.
-  published: true
+  published: false
+  fake: true
 - title: "The Internet Was a Neighborhood Once"
   datetime: ""
   room: ""
@@ -491,7 +530,8 @@
   description: >
     A reflective panel on early online culture, BBSes, forums, and how
     community norms changed with scale and platforms.
-  published: true
+  published: false
+  fake: true
 - title: "Intro to Hardware Hacking with Cheap Parts"
   datetime: ""
   room: ""
@@ -503,7 +543,8 @@
   description: >
     Learn how to make small interactive gadgets using microcontrollers,
     LEDs, and parts that cost less than lunch.
-  published: true
+  published: false
+  fake: true
 - title: "Writing Hopeful Science Fiction in a Dystopian Age"
   datetime: ""
   room: ""
@@ -517,7 +558,8 @@
   description: >
     How to imagine futures that are strange and challenging without
     defaulting to collapse and despair.
-  published: true
+  published: false
+  fake: true
 - title: "Consent, Boundaries, and Geek Spaces"
   datetime: ""
   room: ""
@@ -529,7 +571,8 @@
   description: >
     A practical discussion of how conventions and fan communities can build
     healthier social norms.
-  published: true
+  published: false
+  fake: true
 - title: "Build a Card Game in One Hour"
   datetime: ""
   room: ""
@@ -542,7 +585,8 @@
   description: >
     Small groups design, prototype, and playtest a brand-new tabletop game
     before time runs out.
-  published: true
+  published: false
+  fake: true
 - title: "Privacy Tools for Ordinary Humans"
   datetime: ""
   room: ""
@@ -555,7 +599,8 @@
   description: >
     An overview of password managers, encrypted chat, and why threat models
     should match your actual life.
-  published: true
+  published: false
+  fake: true
 - title: "Anime with Food: Cultural Context Edition"
   datetime: ""
   room: ""
@@ -569,7 +614,8 @@
   description: >
     A screening block paired with commentary on how meals and cooking are
     used to express character and mood in anime.
-  published: true
+  published: false
+  fake: true
 - title: "The Science of Time Travel (Bad News Edition)"
   datetime: ""
   room: ""
@@ -581,7 +627,8 @@
   description: >
     Why paradoxes, energy requirements, and causality make time machines
     deeply inconvenient.
-  published: true
+  published: false
+  fake: true
 - title: "Knitting, Coding, and Other Repetitive Arts"
   datetime: ""
   room: ""
@@ -591,7 +638,8 @@
     - diy
   description: >
     A cross-disciplinary discussion of craft, pattern, and flow state.
-  published: true
+  published: false
+  fake: true
 - title: "Bad Ideas That Became Great Games"
   datetime: ""
   room: ""
@@ -601,7 +649,8 @@
     - videogaming
   description: >
     Designers talk about mechanics that sounded terrible and somehow worked.
-  published: true
+  published: false
+  fake: true
 - title: "Fanfiction as Literary Experiment"
   datetime: ""
   room: ""
@@ -613,7 +662,8 @@
   description: >
     How fanfic explores voice, genre, and social critique outside
     traditional publishing.
-  published: true
+  published: false
+  fake: true
 - title: "Live Podcast Recording: Convention Edition"
   datetime: ""
   room: ""
@@ -626,7 +676,8 @@
   description: >
     A real-time episode recorded with audience participation and improvised
     segments.
-  published: true
+  published: false
+  fake: true
 - title: "Accessibility in Games and Software"
   datetime: ""
   room: ""
@@ -636,7 +687,8 @@
     - videogaming
   description: >
     Designing for users with different bodies, senses, and cognitive styles.
-  published: true
+  published: false
+  fake: true
 - title: "The Ethics of Robots in Children's Cartoons"
   datetime: ""
   room: ""
@@ -649,7 +701,8 @@
   description: >
     Why animated shows keep sneaking serious philosophy into toy-friendly
     packaging.
-  published: true
+  published: false
+  fake: true
 - title: "Costume Failure Stories"
   datetime: ""
   room: ""
@@ -661,7 +714,8 @@
   description: >
     Panelists share disasters involving glue, armor, heat, and hotel
     elevators.
-  published: true
+  published: false
+  fake: true
 - title: "Introduction to 3D Printing for Absolute Beginners"
   datetime: ""
   room: ""
@@ -672,7 +726,8 @@
   description: >
     What printers can and cannot do, and why calibration is a personality
     test.
-  published: true
+  published: false
+  fake: true
 - title: "Geek Jeopardy: Linux, Sci-Fi, and Ridiculous Trivia"
   datetime: ""
   room: ""
@@ -684,7 +739,8 @@
     - boardgames
   description: >
     A game show format with categories no other quiz night would dare use.
-  published: true
+  published: false
+  fake: true
 - title: "Making Ritual Without Religion"
   datetime: ""
   room: ""
@@ -695,7 +751,8 @@
   description: >
     How communities invent meaningful traditions without invoking gods or
     dogma.
-  published: true
+  published: false
+  fake: true
 - title: "Social Media Archaeology"
   datetime: ""
   room: ""
@@ -706,4 +763,5 @@
   description: >
     Digging up forgotten platforms, memes, and digital ruins from the last
     20 years.
-  published: true
+  published: false
+  fake: true

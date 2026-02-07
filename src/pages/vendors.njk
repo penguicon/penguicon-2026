@@ -8,8 +8,9 @@ permalink: "/vendors/index.html"
 
 <h1>Vendors</h1>
 
-{% if vendors and (vendors | length) %}
-{% set sortedVendors = vendors | sort(attribute="business_name") | sort(attribute="category") %}
+{% set visibleVendors = vendors | excludeFake %}
+{% if visibleVendors and (visibleVendors | length) %}
+{% set sortedVendors = visibleVendors | sort(attribute="business_name") | sort(attribute="category") %}
 {% for vendor in sortedVendors %}
   {% set vendorCategory = vendor.category | default("") %}
   <article class="vendor-card panel" id="{{ vendor.business_name | slugify }}">

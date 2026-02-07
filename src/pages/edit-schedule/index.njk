@@ -8,9 +8,11 @@ bodyClass: "page-edit-schedule"
 
 <h1>Edit Schedule</h1>
 
+{% set visibleSchedule = schedule | excludeFake %}
+{% set visibleParticipants = programparticipants | excludeFake %}
 <section class="edit-card" aria-label="Instructions">
   <p class="edit-meta">Submits a GitLab change that updates <code>src/_data/schedule.yaml</code>.</p>
-  <p class="edit-meta">Existing schedule items: <strong>{{ schedule | length }}</strong></p>
+  <p class="edit-meta">Existing schedule items: <strong>{{ visibleSchedule | length }}</strong></p>
 </section>
 
 <section class="edit-card" aria-label="Schedule form">
@@ -100,7 +102,7 @@ bodyClass: "page-edit-schedule"
 
 	    <script type="application/json" data-edit-options="programparticipants">
 	      [
-	      {% for participant in programparticipants %}
+	      {% for participant in visibleParticipants %}
 	        {{ participant.name | safeJson | safe }}{% if not loop.last %},{% endif %}
 	      {% endfor %}
 	      ]
@@ -111,7 +113,7 @@ bodyClass: "page-edit-schedule"
 		    </script>
 
 	    <script type="application/json" data-edit-records>
-	      {{ schedule | safeJson | safe }}
+	      {{ visibleSchedule | safeJson | safe }}
 	    </script>
 	  </form>
 	</section>

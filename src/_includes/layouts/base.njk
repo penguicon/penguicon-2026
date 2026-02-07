@@ -3,10 +3,104 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {% set isNewsArticle = page.inputPath and "/src/news/" in page.inputPath %}
+    {% set derivedTitle = "" %}
+    {% if page.url and presetTag and page.url.indexOf("/news/tags/") == 0 %}
+      {% set derivedTitle = 'News tagged "' ~ presetTag ~ '"' %}
+    {% elif page.url and presetAuthor and page.url.indexOf("/news/authors/") == 0 %}
+      {% set derivedTitle = "News by " ~ presetAuthor %}
+    {% elif page.url and presetTag and page.url.indexOf("/schedule/tags/") == 0 %}
+      {% set derivedTitle = 'Schedule tagged "' ~ presetTag ~ '"' %}
+    {% elif page.url and presetParticipant and page.url.indexOf("/schedule/participants/") == 0 %}
+      {% set derivedTitle = "Schedule for presenter " ~ presetParticipant %}
+    {% endif %}
+    {% set derivedDescription = "" %}
+    {% if page.url and presetTag and page.url.indexOf("/news/tags/") == 0 %}
+      {% set derivedDescription = "Updates and announcements tagged " ~ presetTag ~ " from the Penguicon team." %}
+    {% elif page.url and presetAuthor and page.url.indexOf("/news/authors/") == 0 %}
+      {% set derivedDescription = "Updates and announcements written by " ~ presetAuthor ~ " for Penguicon 2026." %}
+    {% elif page.url and presetTag and page.url.indexOf("/schedule/tags/") == 0 %}
+      {% set derivedDescription = "Penguicon 2026 schedule items tagged " ~ presetTag ~ "." %}
+    {% elif page.url and presetParticipant and page.url.indexOf("/schedule/participants/") == 0 %}
+      {% set derivedDescription = "Penguicon 2026 schedule items featuring " ~ presetParticipant ~ "." %}
+    {% endif %}
+    {% set autoDescription = (content | newsMetaDescription(160)) if isNewsArticle else ((templateContent | metaDescription(160)) or (content | metaDescription(160))) %}
+    {% set articleImageSrc = (content | firstImageSrc) if isNewsArticle else "" %}
+    {% set articleImageAlt = (content | firstImageAlt) if isNewsArticle else "" %}
+    {% set resolvedTitle = seoTitle or derivedTitle or title or site.name %}
+    {% set resolvedDescription = seoDescription or derivedDescription or description or autoDescription or site.description or site.tagline %}
+    {% set resolvedCanonicalUrl = (page.url or "/") | absoluteUrl(site.url) %}
+    {% set resolvedRobots = seoRobots or ("noindex, follow" if seoNoIndex else "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1") %}
+    {% set resolvedOgType = ogType or ("article" if isNewsArticle else "website") %}
+    {% set resolvedSocialImage = (seoImage or articleImageSrc or site.defaultSocialImage or "/assets/images/site-icon.png") | absoluteUrl(site.url) %}
+    {% set resolvedSocialImageAlt = seoImageAlt or articleImageAlt or site.defaultSocialImageAlt or site.name %}
+    {% set resolvedTwitterCard = twitterCard or "summary_large_image" %}
+    {% set resolvedLocale = site.locale or "en_US" %}
+    {% set resolvedAuthors = (authors or author) | asArray %}
     <title>
-      {% if title and title != site.name %}{{ title }} | {% endif %}{{ site.name }}
+      {% if resolvedTitle and resolvedTitle != site.name %}{{ resolvedTitle }} | {% endif %}{{ site.name }}
     </title>
-    {% if description %}<meta name="description" content="{{ description }}" />{% endif %}
+    {% if resolvedDescription %}<meta name="description" content="{{ resolvedDescription }}" />{% endif %}
+    <meta name="robots" content="{{ resolvedRobots }}" />
+    {% if site.themeColor %}<meta name="theme-color" content="{{ site.themeColor }}" />{% endif %}
+    {% if resolvedCanonicalUrl %}<link rel="canonical" href="{{ resolvedCanonicalUrl }}" />{% endif %}
+    <meta property="og:site_name" content="{{ site.name }}" />
+    <meta property="og:type" content="{{ resolvedOgType }}" />
+    <meta property="og:title" content="{{ resolvedTitle }}" />
+    {% if resolvedDescription %}<meta property="og:description" content="{{ resolvedDescription }}" />{% endif %}
+    {% if resolvedCanonicalUrl %}<meta property="og:url" content="{{ resolvedCanonicalUrl }}" />{% endif %}
+    <meta property="og:locale" content="{{ resolvedLocale }}" />
+    {% if resolvedSocialImage %}<meta property="og:image" content="{{ resolvedSocialImage }}" />{% endif %}
+    {% if resolvedSocialImageAlt %}<meta property="og:image:alt" content="{{ resolvedSocialImageAlt }}" />{% endif %}
+    <meta name="twitter:card" content="{{ resolvedTwitterCard }}" />
+    <meta name="twitter:title" content="{{ resolvedTitle }}" />
+    {% if resolvedDescription %}<meta name="twitter:description" content="{{ resolvedDescription }}" />{% endif %}
+    {% if site.twitterHandle %}<meta name="twitter:site" content="{{ site.twitterHandle }}" />{% endif %}
+    {% if resolvedSocialImage %}<meta name="twitter:image" content="{{ resolvedSocialImage }}" />{% endif %}
+    {% if isNewsArticle and page.date %}<meta property="article:published_time" content="{{ page.date | isoDateTimeString }}" />{% endif %}
+    {% if isNewsArticle and page.date %}<meta property="article:modified_time" content="{{ page.date | isoDateTimeString }}" />{% endif %}
+    {% if isNewsArticle and tags %}
+      {% for tag in tags | asArray %}
+    <meta property="article:tag" content="{{ tag }}" />
+      {% endfor %}
+    {% endif %}
+    {% if resolvedAuthors.length %}
+      {% for item in resolvedAuthors %}
+    <meta name="author" content="{{ item }}" />
+      {% endfor %}
+    {% endif %}
+    {% if site.url %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": {{ site.name | safeJson | safe }},
+        "url": {{ site.url | safeJson | safe }},
+        "description": {{ (site.description or site.tagline) | safeJson | safe }}
+      }
+    </script>
+    {% endif %}
+    {% if page.url == "/" and site.eventStart and site.eventEnd and site.eventVenue and site.eventAddress and site.url %}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Event",
+        "name": {{ site.name | safeJson | safe }},
+        "startDate": {{ site.eventStart | safeJson | safe }},
+        "endDate": {{ site.eventEnd | safeJson | safe }},
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "location": {
+          "@type": "Place",
+          "name": {{ site.eventVenue | safeJson | safe }},
+          "address": {{ site.eventAddress | safeJson | safe }}
+        },
+        "url": {{ resolvedCanonicalUrl | safeJson | safe }},
+        "description": {{ resolvedDescription | safeJson | safe }},
+        "image": {{ resolvedSocialImage | safeJson | safe }}
+      }
+    </script>
+    {% endif %}
     <link rel="icon" href="/assets/images/favicons/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicons/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicons/favicon-16x16.png" />

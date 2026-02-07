@@ -1,13 +1,21 @@
 <section class="news-hero section">
-  <h2 class="news-hero__title">Updates and announcements</h2>
+  {% set newsFeedTitle = "Updates and announcements" %}
+  {% if presetTag %}
+    {% set newsFeedTitle = 'News tagged "' ~ presetTag ~ '"' %}
+  {% elif presetAuthor %}
+    {% set newsFeedTitle = "News by " ~ presetAuthor %}
+  {% endif %}
+  <h1 class="news-hero__title" id="news-feed-title">{{ newsFeedTitle }}</h1>
 </section>
 
 <section class="news-feed section" aria-labelledby="news-feed-title">
-  {% if collections.news.length %}
-    <div class="news-feed__list" data-expand-target>
-      {% for post in collections.news %}
-        {% set authorList = (post.data.authors or post.data.author) | asArray %}
-        {% set tagList = post.data.tags | asArray %}
+  <div class="news-feed__list" data-expand-target>
+    {% for post in collections.news %}
+      {% set authorList = (post.data.authors or post.data.author) | asArray %}
+      {% set tagList = post.data.tags | asArray %}
+      {% set matchesTag = (not presetTag) or (tagList | includesValue(presetTag)) %}
+      {% set matchesAuthor = (not presetAuthor) or (authorList | includesValue(presetAuthor)) %}
+      {% if matchesTag and matchesAuthor %}
         <article class="news-article panel" data-filter-item data-tags="{{ tagList | safeJson }}" data-authors="{{ authorList | safeJson }}">
           <header class="news-article__header">
             <h3 class="news-article__title">
@@ -36,11 +44,7 @@
             {% endif %}
           </div>
         </article>
-      {% endfor %}
-    </div>
-  {% else %}
-    <div class="panel news-empty">
-      <p>No news yet. Check back soon for updates on programming, fundraising, and guests of honor.</p>
-    </div>
-  {% endif %}
+      {% endif %}
+    {% endfor %}
+  </div>
 </section>

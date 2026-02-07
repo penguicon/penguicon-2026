@@ -2,56 +2,67 @@
   contact_person: "Miriam Feld"
   category: "Small press books and zines"
   description: "Independent publisher specializing in science fiction, fantasy, and experimental short fiction, including chapbooks, zines, and limited-run anthologies by emerging authors."
+  fake: true
 
 - business_name: "Penguin Byte Creations"
   contact_person: "Alex Nguyen"
   category: "Geek art and prints"
   description: "Original illustrations, posters, and stickers inspired by open source culture, science fiction, and retro computing aesthetics, printed locally on archival paper."
+  fake: true
 
 - business_name: "Critical Hit Crafts"
   contact_person: "Dana Whitaker"
   category: "Tabletop gaming accessories"
   description: "Handmade dice bags, laser-cut tokens, condition markers, and compact storage solutions designed for tabletop and roleplaying games."
+  fake: true
 
 - business_name: "Terminal Velocity Apparel"
   contact_person: "Jordan Alvarez"
   category: "Clothing and wearables"
   description: "T-shirts, hoodies, and patches featuring programmer humor, command-line jokes, and minimalist designs referencing classic science fiction and hacker culture."
+  fake: true
 
 - business_name: "Myth & Metric Games"
   contact_person: "Samuel Ortiz"
   category: "Indie tabletop games"
   description: "Small-run board and card games focused on unusual mechanics, narrative play, and collaborative problem solving. Demos available at the table."
+  fake: true
 
 - business_name: "Starlit Needleworks"
   contact_person: "Rachel Bloom"
   category: "Fiber arts and handmade goods"
   description: "Geek-themed knitting, crochet items, embroidered patches, and patterns inspired by fandom, programming languages, and science fiction iconography."
+  fake: true
 
 - business_name: "Quantum Trinkets"
   contact_person: "Leo Park"
   category: "Jewelry and accessories"
   description: "Laser-cut and resin jewelry featuring mathematical symbols, circuit motifs, and subtle references to physics and speculative fiction."
+  fake: true
 
 - business_name: "Secondhand Futures"
   contact_person: "Elena Morozova"
   category: "Used books and media"
   description: "Curated selection of used science fiction, fantasy, anime DVDs, and out-of-print geek culture books, with an emphasis on classics and cult favorites."
+  fake: true
 
 - business_name: "Arcane Components"
   contact_person: "Victor Hall"
   category: "Electronics kits and parts"
   description: "Beginner-friendly electronics kits, microcontrollers, LEDs, and small components aimed at hobbyists, educators, and curious tinkerers."
+  fake: true
 
 - business_name: "Filk & Circuitry"
   contact_person: "Nina Rodriguez"
   category: "Music and audio media"
   description: "CDs, downloads, and merchandise from geek musicians and filk artists, including parody songs, narrative ballads, and convention classics."
+  fake: true
 
 - business_name: "Paper Golem Studios"
   contact_person: "Thomas Reed"
   category: "Art books and stationery"
   description: "Sketchbooks, notebooks, and small art books featuring original monsters, robots, and speculative designs, printed in short runs."
+  fake: true
 
 - business_name: "Ritual Objects, LLC"
   contact_person: "Katherine Shaw"

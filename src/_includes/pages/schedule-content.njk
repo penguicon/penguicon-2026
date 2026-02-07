@@ -1,24 +1,35 @@
-<h1>Schedule</h1>
+{% set scheduleTitle = "Schedule" %}
+{% if presetTag %}
+  {% set scheduleTitle = 'Schedule tagged "' ~ presetTag ~ '"' %}
+{% elif presetParticipant %}
+  {% set scheduleTitle = "Schedule for presenter " ~ presetParticipant %}
+{% endif %}
+<h1>{{ scheduleTitle }}</h1>
 <p>
   The following is a list of fictional events for Penguicon 2026. The only way they'll become real is if
   <em>YOU</em> make them real!
 </p>
 
+{% set visibleSchedule = schedule | excludeFake %}
 <section class="schedule-list" data-expand-target>
-  {% for item in schedule %}
+  {% for item in visibleSchedule %}
   {% set tagList = item.tags | asArray %}
   {% set participantList = item.programparticipants | asArray %}
-  <article class="schedule-item" data-filter-item data-tags="{{ tagList | safeJson }}" data-participants="{{ participantList | safeJson }}">
-    <header class="schedule-item__header">
-      <h2>{{ item.title }}</h2>
-      <p class="schedule-item__meta">
-        <span class="schedule-item__room">Room: {{ item.room or "TBD" }}</span>
-        <span class="schedule-item__time">Time: {{ item.datetime or "TBD" }}</span>
-        {% if tagList.length %}<span class="schedule-item__tags-inline">Tags: {% for tag in tagList %}<a href="/schedule/tags/{{ tag | slugify }}/">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
-        {% if participantList.length %}<span class="schedule-item__presenters-inline">Presenters: {% for presenterName in participantList %}<a href="/presenters/#{{ presenterName | slugify }}">{{ presenterName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
-      </p>
-    </header>
-    <p class="schedule-item__description">{{ item.description }}</p>
-  </article>
+  {% set matchesTag = (not presetTag) or (tagList | includesValue(presetTag)) %}
+  {% set matchesParticipant = (not presetParticipant) or (participantList | includesValue(presetParticipant)) %}
+  {% if matchesTag and matchesParticipant %}
+    <article class="schedule-item" data-filter-item data-tags="{{ tagList | safeJson }}" data-participants="{{ participantList | safeJson }}">
+      <header class="schedule-item__header">
+        <h2>{{ item.title }}</h2>
+        <p class="schedule-item__meta">
+          <span class="schedule-item__room">Room: {{ item.room or "TBD" }}</span>
+          <span class="schedule-item__time">Time: {{ item.datetime or "TBD" }}</span>
+          {% if tagList.length %}<span class="schedule-item__tags-inline">Tags: {% for tag in tagList %}<a href="/schedule/tags/{{ tag | slugify }}/">{{ tag }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+          {% if participantList.length %}<span class="schedule-item__presenters-inline">Presenters: {% for presenterName in participantList %}<a href="/presenters/#{{ presenterName | slugify }}">{{ presenterName }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</span>{% endif %}
+        </p>
+      </header>
+      <p class="schedule-item__description">{{ item.description }}</p>
+    </article>
+  {% endif %}
   {% endfor %}
 </section>

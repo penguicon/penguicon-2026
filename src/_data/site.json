@@ -1,9 +1,16 @@
 {
   "name": "Penguicon 2026",
+  "url": "https://2026.penguicon.org",
+  "description": "Penguicon 2026 is a fan-run convention celebrating science fiction, open source, and all geeky interests.",
   "tagline": "Science Fiction, Open Source, & All Geeky Interests",
   "taglineSecondary": "March 27-29, Westin Southfield-Detroit",
+  "locale": "en_US",
+  "themeColor": "#0b0e1a",
+  "defaultSocialImage": "/assets/images/flyers/2026-Printable-8x10-Flyer-Hexagon-Color.png",
+  "defaultSocialImageAlt": "Penguicon 2026 promotional flyer",
   "eventDates": "March 27-29 2026",
   "eventVenue": "Westin Southfield-Detroit",
   "eventAddress": "1500 Town Center, Southfield, MI 48075",
-  "eventStart": "2026-03-27T00:00:00-04:00"
+  "eventStart": "2026-03-27T00:00:00-04:00",
+  "eventEnd": "2026-03-29T23:59:59-04:00"
 }

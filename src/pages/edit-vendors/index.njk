@@ -8,9 +8,10 @@ bodyClass: "page-edit-vendors"
 
 <h1>Edit Vendors</h1>
 
+{% set visibleVendors = vendors | excludeFake %}
 <section class="edit-card" aria-label="Instructions">
   <p class="edit-meta">Submits a GitLab change that updates <code>src/_data/vendors.yaml</code>.</p>
-  <p class="edit-meta">Existing vendors: <strong>{{ vendors | length }}</strong></p>
+  <p class="edit-meta">Existing vendors: <strong>{{ visibleVendors | length }}</strong></p>
 </section>
 
 <section class="edit-card" aria-label="Vendor form">
@@ -84,7 +85,7 @@ bodyClass: "page-edit-vendors"
     <div class="edit-status" data-edit-status aria-live="polite"></div>
 
     <script type="application/json" data-edit-records>
-      {{ vendors | safeJson | safe }}
+      {{ visibleVendors | safeJson | safe }}
     </script>
   </form>
 </section>

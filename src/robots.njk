@@ -1,0 +1,13 @@
+---
+permalink: "/robots.txt"
+eleventyExcludeFromCollections: true
+---
+User-agent: *
+Allow: /
+Disallow: /edit/
+Disallow: /edit-pages/
+Disallow: /edit-participants/
+Disallow: /edit-schedule/
+Disallow: /edit-vendors/
+
+Sitemap: {{ "/sitemap.xml" | absoluteUrl(site.url) }}

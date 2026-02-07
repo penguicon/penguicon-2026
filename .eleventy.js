@@ -57,6 +57,91 @@ const stripHtmlTags = (value) => {
 
 /**
  * @param {string} html
+ * @returns {string}
+ */
+const extractNewsArticleContentHtml = (html) => {
+  const match = html.match(/<div class="news-article__content">\s*([\s\S]*?)<\/div>/i);
+  return match?.[1] ? match[1] : html;
+};
+
+/**
+ * @param {string} html
+ * @returns {string}
+ */
+const firstImageSrcFromHtml = (html) => {
+  const match = html.match(/<img[^>]*\ssrc=(["'])(.*?)\1/i);
+  return match?.[2] ? match[2].trim() : "";
+};
+
+/**
+ * @param {string} html
+ * @returns {string}
+ */
+const firstImageAltFromHtml = (html) => {
+  const match = html.match(/<img[^>]*\salt=(["'])(.*?)\1/i);
+  return match?.[2] ? match[2].trim() : "";
+};
+
+/**
+ * @param {string} value
+ * @returns {string}
+ */
+const normalizeWhitespace = (value) => {
+  return value.replace(/\s+/g, " ").trim();
+};
+
+/**
+ * @param {string} value
+ * @param {number} maxLength
+ * @returns {string}
+ */
+const truncateForMetaDescription = (value, maxLength = 160) => {
+  const parsedLimit = Number(maxLength);
+  const limit = Number.isFinite(parsedLimit) && parsedLimit > 0
+    ? Math.floor(parsedLimit)
+    : 160;
+  const normalized = normalizeWhitespace(decodeHtmlEntities(stripHtmlTags(value)));
+  if (!normalized) return "";
+  if (normalized.length <= limit) return normalized;
+  if (limit <= 1) return "…";
+  return `${normalized.slice(0, limit - 1).trimEnd()}…`;
+};
+
+/**
+ * @param {string} relativeOrAbsoluteUrl
+ * @param {string} baseUrl
+ * @returns {string}
+ */
+const absoluteUrlFromBase = (relativeOrAbsoluteUrl, baseUrl) => {
+  const candidate = relativeOrAbsoluteUrl.trim();
+  const normalizedBaseUrl = baseUrl.trim();
+  if (!candidate) return "";
+  try {
+    if (!normalizedBaseUrl) {
+      return new URL(candidate).toString();
+    }
+    const base = normalizedBaseUrl.endsWith("/")
+      ? normalizedBaseUrl
+      : `${normalizedBaseUrl}/`;
+    return new URL(candidate, base).toString();
+  } catch {
+    return candidate;
+  }
+};
+
+/**
+ * @param {unknown} value
+ * @returns {string}
+ */
+const isoDateTimeString = (value) => {
+  if (value == null) return "";
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toISOString();
+};
+
+/**
+ * @param {string} html
  * @param {number} startIndex
  * @returns {number}
  */
@@ -104,6 +189,33 @@ const ensureUniqueId = (id, usedIds) => {
  */
 const escapeRegExp = (value) => {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+};
+
+/**
+ * @param {unknown} value
+ * @returns {string}
+ */
+const normalizeComparableValue = (value) => {
+  if (value == null) return "";
+  return value.toString().trim().toLowerCase();
+};
+
+/**
+ * @param {unknown} entry
+ * @returns {boolean}
+ */
+const isFakeEntry = (entry) => {
+  if (!entry || typeof entry !== "object") return false;
+  return entry.fake === true;
+};
+
+/**
+ * @param {unknown} value
+ * @returns {unknown[]}
+ */
+const excludeFakeEntries = (value) => {
+  if (!Array.isArray(value)) return [];
+  return value.filter((entry) => !isFakeEntry(entry));
 };
 
 /**
@@ -314,9 +426,57 @@ module.exports = function (eleventyConfig) {
     return dateObj.toISOString().split("T")[0];
   });
 
+  eleventyConfig.addFilter("isoDateTimeString", (value) => {
+    return isoDateTimeString(value);
+  });
+
+  eleventyConfig.addFilter("metaDescription", (value, maxLength = 160) => {
+    if (value == null) return "";
+    return truncateForMetaDescription(value.toString(), maxLength);
+  });
+
+  eleventyConfig.addFilter("newsMetaDescription", (value, maxLength = 160) => {
+    if (value == null) return "";
+    const html = value.toString();
+    const articleBodyHtml = extractNewsArticleContentHtml(html);
+    return truncateForMetaDescription(articleBodyHtml, maxLength);
+  });
+
+  eleventyConfig.addFilter("absoluteUrl", (value, baseUrl) => {
+    if (value == null) return "";
+    const urlValue = value.toString();
+    const normalizedBaseUrl = baseUrl == null ? "" : baseUrl.toString();
+    return absoluteUrlFromBase(urlValue, normalizedBaseUrl);
+  });
+
+  eleventyConfig.addFilter("firstImageSrc", (value) => {
+    if (value == null) return "";
+    return firstImageSrcFromHtml(value.toString());
+  });
+
+  eleventyConfig.addFilter("firstImageAlt", (value) => {
+    if (value == null) return "";
+    return firstImageAltFromHtml(value.toString());
+  });
+
   eleventyConfig.addFilter("asArray", (value) => {
     if (!value) return [];
     return Array.isArray(value) ? value : [value];
+  });
+
+  eleventyConfig.addFilter("includesValue", (value, expected) => {
+    const target = normalizeComparableValue(expected);
+    if (!target) return false;
+    const values = Array.isArray(value)
+      ? value
+      : value == null
+        ? []
+        : [value];
+    return values.some((entry) => normalizeComparableValue(entry) === target);
+  });
+
+  eleventyConfig.addFilter("excludeFake", (value) => {
+    return excludeFakeEntries(value);
   });
 
   eleventyConfig.addFilter("safeJson", (value) => {
@@ -418,7 +578,7 @@ module.exports = function (eleventyConfig) {
     const items = typeof collectionApi?.getAll === "function" ? collectionApi.getAll() : [];
     for (const item of items) {
       const schedule = item?.data?.schedule;
-      if (Array.isArray(schedule)) return schedule;
+      if (Array.isArray(schedule)) return excludeFakeEntries(schedule);
     }
     return [];
   };

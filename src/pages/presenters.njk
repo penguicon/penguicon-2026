@@ -9,7 +9,8 @@ permalink: "/presenters/index.html"
 <h1>Presenters</h1>
 
 <section class="presenters-grid" aria-label="Presenters">
-  {% for presenter in programparticipants | sort(attribute="name") %}
+  {% set visiblePresenters = programparticipants | excludeFake | sort(attribute="name") %}
+  {% for presenter in visiblePresenters %}
   {% set imageUrl = presenter.filename | programParticipantImageUrl %}
   <article class="presenter-card panel" id="{{ presenter.name | slugify }}">
     {% if imageUrl %}
