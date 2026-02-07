@@ -1332,7 +1332,8 @@
   AV: "maybe"
   programparticipants:
     - Storm Humbert
-  tags: []
+  tags:
+    - Writing
   description: >
     Making sure our magic (or advanced tech) serves our purpose" This
     workshop with Storm Humbert will discuss magic system design theory and
