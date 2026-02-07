@@ -8,7 +8,9 @@ description: "Science Fiction, Open Source, & All Geeky Interests"
 
 Penguicon is a weekend-long, volunteer-run convention for people who like to think, make, argue, build, and occasionally stay up too late doing all of the above. It sits at the intersection of open source software, science fiction and fantasy, gaming, anime, maker culture, and the many overlapping communities that orbit those worlds.
 
-What makes Penguicon unusual is that it never decided it had to be only one thing. You can attend a technical talk about Linux, databases, or security; wander into a panel about writing science fiction or worldbuilding; learn to solder, knit, or repair a costume; play board games or roleplaying games; watch anime or cult movies; or take part in rituals that are half joke and half community glue.
+What makes Penguicon unusual is that it never decided it had to be only one thing. You can attend a technical talk about Linux, databases, or security. Wander into a panel about writing science fiction or worldbuilding. Learn to solder, knit, or repair a costume. Play board games or roleplaying games. Watch anime or cult movies. Argue about text editors and debate the philosophy of Star Trek _at the same time_. Take part in rituals that are half joke and half community glue.
+
+You know how your favorite moments at a conference are the hallway conversations between the talks? There's a complimentary hospitality suite to encourage that!
 
 The emphasis is on *your* direct participation! Many events are hands-on, discussion-based, or experimental. A huge number our speakers are from our attendees, and audiences are expected to ask questions, challenge ideas, and occasionally help build the thing being discussed. If you like learning by doing, Penguicon is designed for that!
 
