@@ -14,4 +14,4 @@ Please [fill out this form](https://forms.gle/HLbWeXDMgmvcDGsYA)!
 
 ## For monetary donations:
 
-<givebutter-iframe src="https://givebutter.com/embed/c/penguicon-donate?goalBar=false&amp;gba_gb.element.id=pr2E4p" closable="false" max-width="440px" max-height="" footer-class="mr-auto" iframe-class="mr-auto" class="flex flex-col"></givebutter-iframe>
+<givebutter-widget id="pdQ0Yj"></givebutter-widget>
