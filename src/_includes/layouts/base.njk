@@ -110,6 +110,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" />
     <link rel="stylesheet" href="/assets/styles.css" />
+    {% if page.url == "/donate/" %}
+    <script async src="https://widgets.givebutter.com/latest.umd.cjs?acct=DfO6Ax0dVMPkcWIA"></script>
+    {% endif %}
     <script src="/assets/countdown.js" defer></script>
   </head>
   <body class="{{ bodyClass | default('') }}">
