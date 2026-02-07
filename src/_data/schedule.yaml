@@ -401,6 +401,7 @@
     Volunteers role-play impossible customer support scenarios submitted by
     the audience.
   published: false
+  fake: true
 - title: "Open Source Your Life"
   datetime: ""
   room: ""
