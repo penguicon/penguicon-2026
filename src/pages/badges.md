@@ -17,6 +17,6 @@ To keep everything running smoothly:
 Age will be verified at check-in
 If an adult accidentally purchases a teen or kid badge, they’ll need to pay the difference to receive the appropriate badge
 We won’t be issuing refunds in those cases
-As always, adult-only programming and spaces will remain 18+, with ID checks at the door.
+As always, adult-only programming and spaces will remain 21+, with ID checks at the door.
 
 [Click Here For Badges!](https://penguicon2026.sched.com/?iframe=no)
