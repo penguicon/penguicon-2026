@@ -862,13 +862,13 @@
     hygiene to help professionals thrive in an increasingly digital world.
     The presentation highlights how over-reliance on AI and constant
     connectivity can lead to burnout, reduced productivity, and increased
-    cyber risks. It advocates for a balanced approach � introducing AI
+    cyber risks. It advocates for a balanced approach - introducing AI
     thoughtfully, maintaining strong security practices, and supporting
     physical health through exercise, nutrition, and mindful movement. The
     talk also showcases creative integrations between technology and
     wellness, from fitness gaming setups to accessibility innovations like
     custom-built AI communication tools. Ultimately, this session inspires
-    attendees to adopt a holistic mindset � one that harmonizes human
+    attendees to adopt a holistic mindset - one that harmonizes human
     performance, digital ethics, and personal well-being in the modern tech
     landscape.
   published: false
@@ -881,8 +881,8 @@
   tags:
     - Technology
   description: >
-    The presentation �Fundamental AI Prompts for Cybersecurity and
-    Leveraging AI for SOC Analysts� explores how artificial intelligence can
+    The presentation "Fundamental AI Prompts for Cybersecurity and
+    Leveraging AI for SOC Analysts" explores how artificial intelligence can
     enhance cybersecurity operations and the effectiveness of Security
     Operations Center (SOC) analysts. It introduces key AI models like GPT-5
     and Gemini, outlines best practices for privacy and security, and
@@ -1013,11 +1013,11 @@
     and psychological experiences, and years later, some of the participants
     wrote regretful blog posts saying they gained a sense of purpose but
     lost their sense of self; their sense of proportion; and their sense.
-    We�ve heard the story many times. Mostly what we hear is advice about
+    We've heard the story many times. Mostly what we hear is advice about
     how to prevent joining one, but what about how to prevent starting one?
     Sometimes a group takes hold of each other negatively without anyone
     having ever planned for that. Can it be better designed from the outset?
-    I�ll suggest practical ways to short-circuit several kinds of
+    I'll suggest practical ways to short-circuit several kinds of
     self-reinforcing spirals of group norms, and share perspectives from
     multiple sources, plus my own experiences."
   published: false
@@ -1045,7 +1045,7 @@
   room: ""
   AV: "no"
   programparticipants:
-    - Aurora �Rory� VanderMolen
+    - Aurora "Rory" VanderMolen
   tags:
     - DIY
   description: >
@@ -1292,4 +1292,455 @@
     Have you ever wanted to run your own Live Action Role Playing game?
     Learn the ins and outs of running LARPs for your friends or at
     conventions. *there is no profit
+  published: false
+- title: "Writer's Block in the Age of Distraction"
+  datetime: "Friday 3:00 PM"
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Katie Spina
+    - Storm Humbert
+    - Evan Dicken
+    - Christine Daigle
+  tags: []
+  description: >
+    We're surrounded by distractions and it's easier than ever to
+    procrastinate your writing. How do professionals make sure they keep
+    putting down words in the face of a world on fire, smartphones full of
+    notifications, and impostor syndrome?
+  published: false
+- title: "Will Write for Loot: How to Start Writing for Games"
+  datetime: "Friday 4:00 PM"
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Stephanie Loree
+    - Tracy Barnett
+    - Evan Dicken
+  tags: []
+  description: >
+    How do you get a job in an industry that doesn't have a "Help Wanted"
+    sign for writers? Whether you're looking to script branching dialogue
+    for a video game, pen an official tie-in novel for a major franchise,
+    create your own board game, or publish your own tabletop RPG adventures,
+    the path to entry can feel like a locked high-level dungeon. This
+    session is a roadmap for the aspiring pro across all platforms.
+  published: false
+- title: "Magic as Metaphor"
+  datetime: "Saturday 10:00 AM"
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Storm Humbert
+  tags: []
+  description: >
+    Making sure our magic (or advanced tech) serves our purpose" This
+    workshop with Storm Humbert will discuss magic system design theory and
+    methods for making sure our magic is more than just window
+    dressing--that it's operating meaningfully at all levels of our story.
+  published: false
+- title: "World Building in a Dystopia"
+  datetime: "Saturday 11:00 AM"
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Katie Spina
+  tags: []
+  description: >
+    So you're inspired to write a dystopia but not sure where to start. This
+    workshop walks you through the rules of a dystopia and the multiple
+    approaches to world/story building while leaving time to discuss
+    works/ideas in progress and workshop them as a group.
+  published: false
+- title: "Writing Truth in Fiction"
+  datetime: "Saturday 1:00 PM"
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Leslie Gulvas
+  tags: []
+  description: >
+    Our written voice gives us a connection to our readers. It is important
+    to be truthful to the readers. Through our characters and the situations
+    they endure, we can instill empathy in our readers, help them see new
+    possibilities, or simply help them escape the real world for a bit of
+    time. Our words need to be honest to allow the reader to suspend
+    disbelief and accept the world we've created. If what you've written
+    doesn't feel real to you, the writer, the reader won't believe it
+    either.
+  published: false
+- title: "Self-Publishing 101"
+  datetime: "Saturday 2:00 PM"
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Jean Davis
+    - Katie Spina
+    - Jennifer Blackstream
+    - Tracy Barnett
+    - Sarah Hans
+  tags: []
+  description: >
+    Self-published authors discuss why they chose the self-published route
+    and detail just how they went about publishing their own books.
+  published: false
+- title: "Outline like a Pro"
+  datetime: "Saturday 3:00 PM"
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Christine Daigle
+    - Christian Klaver
+    - Sarah Hans
+    - Llewella Forgie
+    - Matt Betts
+  tags: []
+  description: >
+    Outlining your novel can speed your writing and help you get to the
+    finish line. Authors explore different ways to write an outline for your
+    novel.
+  published: false
+- title: "We Love to be Scared"
+  datetime: "Saturday 4:00 PM"
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Ken MacGregor
+    - Christian Klaver
+    - Sarah Hans
+    - Matt Betts
+  tags: []
+  description: >
+    Horror authors discuss why readers love the horror genre, why they write
+    it, and what modern classics you should check out.
+  published: false
+- title: "What is Style, and Do I Have It?"
+  datetime: "Saturday 4:00 PM"
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Storm Humbert
+  tags: []
+  description: >
+    This workshop with Storm Humber will focus on breaking down what it
+    means to have a prose style (spoiler, everyone does) and how we go about
+    discovering, fine-tuning, foregrounding, and capitalizing on our
+    personal styles.
+  published: false
+- title: "The Wicked, Weird and Wild Side of Setting"
+  datetime: "Saturday 5:00 PM"
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Llewella Forgie
+  tags: []
+  description: >
+    This is an interactive workshop where Llewella will help you reach an
+    understanding of how authors use the setting of their story to do more.
+    Subjects covered may include using the setting to show emotion, to
+    foreshadow, to show an aspect of character, and weaving the setting in
+    so it doesn't slow down the story.
+  published: false
+- title: "Navigating Contracts for Authors"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Matt Betts
+    - Stephanie Loree
+    - Jarod K. Anderson
+    - Christine Daigle
+  tags: []
+  description: >
+    We'll talk about navigating book contracts for authors and poets
+    publishing with traditional and small presses. We'll examine pitfalls
+    and red flags, common terms, and when to get a professional's opinion.
+  published: false
+- title: "Crowdfunding Your Way to Success"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Storm Humbert
+    - Tracy Barnett
+    - Sarah Hans
+    - Llewella Forgie
+  tags: []
+  description: >
+    Crowdfunding has taken the world by storm as a way for creatives to fund
+    their projects. Writers reveal how crowdfunding has helped to make their
+    projects a reality.
+  published: false
+- title: "Avoiding Problematic Stereotypes and Tropes"
+  datetime: "Sunday 1:00 PM"
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Valtinen Erik Karille
+    - Ryan Rose
+    - Leslie Gulvas
+    - Jennifer Blackstream
+  tags: []
+  description: >
+    Tropes and stereotypes in your books can be upsetting to readers if
+    they're not carefully handled. Authors discuss how to avoid using
+    stereotyped characters and offensive tropes, and also how to turn them
+    on their heads to write better fiction.
+  published: false
+- title: "The Art of the Short Story"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Jean Davis
+    - Ken MacGregor
+    - Leslie Gulvas
+    - Paul Michael Peters
+    - Storm Humbert
+  tags: []
+  description: >
+    Short story writers discuss how ideas can be turned into short stories
+    that sell for cold, hard cash.
+  published: false
+- title: "The Evolution of Science Fiction"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Ray Tabler
+    - David Weber
+    - Paul Michael Peters
+    - Evan Dicken
+    - Katie Spina
+  tags: []
+  description: >
+    Science fiction novels used to be short, what we'd now call novellas or
+    even novellettes. Hard science was prioritized, with characters like
+    cardboard cutouts, and now characters and their story arcs are critical
+    to Science Fiction stories. In what other ways has Science Fiction
+    changed since its inception? Why did these changes come about, and what
+    do they mean for authors now?
+  published: false
+- title: "Ask the Author Guests of Honor"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Sarah Hans
+    - Jennifer Blackstream
+    - Tracy Barnett
+    - Ryan Rose
+    - David Weber
+  tags: []
+  description: >
+    The PenguiCon 2026 Author Guests of Honor will answer your questions
+    about their work and careers.
+  published: false
+- title: "Fiction Writing: Where to Begin"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Jean Davis
+    - Jennifer Blackstream
+    - Ray Tabler
+    - Paul Michael Peters
+    - Stephanie Loree
+  tags: []
+  description: >
+    Got an idea you want to turn into a story? Seasoned pros will walk you
+    through the process of turning an idea into a story with all the
+    necessary elements.
+  published: false
+- title: "What I Wish I'd Known"
+  datetime: "Sunday 11:00 AM"
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Jean Davis
+    - Katie Spina
+    - Ryan Rose
+    - Ray Tabler
+    - Paul Michael Peters
+  tags: []
+  description: >
+    Authors discuss what they've learned about writing, publishing, and
+    marketing they wish they'd known when they first started.
+  published: false
+- title: "Effective Worldbuilding"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Stephanie Loree
+    - Storm Humbert
+    - Ray Tabler
+    - Paul Michael Peters
+    - Evan Dicken
+  tags: []
+  description: >
+    Fiction requires creating interesting, immersive worlds, especially in
+    Fantasy, SciFi, and Horror. Panelists discuss the most popular worlds in
+    fiction and why they stand out, as well as how the panelists create the
+    worlds they use in their fiction.
+  published: false
+- title: "The Paths to Publishing"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Jarod K. Anderson
+    - Ray Tabler
+    - Llewella Forgie
+    - Matt Betts
+    - Jean Davis
+  tags: []
+  description: >
+    An exploration of the various paths to becoming a published author and
+    finding your audience, whether you want to be traditionally published,
+    published with small or medium presses, or self-published.
+  published: false
+- title: "Maintaining Motivation"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Evan Dicken
+    - Storm Humbert
+    - Valtinen Erik Karille
+    - Katie Spina
+    - Jarod K. Anderson
+  tags: []
+  description: >
+    A lot of writers struggle to finish a first draft. Pros offer tips and
+    tricks to stick with and finish your book, even through the dreaded
+    Middle.
+  published: false
+- title: "Creating Compelling Characters with Agency"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Jean Davis
+    - Vera West
+    - Paul Michael Peters
+    - Ray Tabler
+    - Tracy Barnett
+  tags: []
+  description: >
+    Authors explain how they come up with characters that are complex,
+    believable, and compelling to read about.
+  published: false
+- title: "Poetry Isn't Dead, It's Undead"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Vera West
+    - Matt Betts
+    - Jarod K. Anderson
+    - Sarah Hans
+  tags: []
+  description: >
+    A discussion of how to write poetry that resonates with a broad audience
+    and challenges traditional ideas of verse. Poets will discuss
+    speculative poetry and how the use of science fiction and horror tropes
+    can make it more accessible. Panelists will also detail markets and
+    opportunities for speculative poets, and give the audience prompts to
+    help them get started on their own poems.
+  published: false
+- title: "Fantasy+Romance=Romantasy"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Sarah Hans
+    - Jennifer Blackstream
+    - Valtinen Erik Karille
+    - Ray Tabler
+  tags: []
+  description: >
+    "Romantasy" is considered by many to be a hot "new" genre. What's the
+    deal?
+  published: false
+- title: "Keep it Spicy: Writing Intimate Scenes"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Sarah Hans
+    - Vera West
+    - Stephanie Loree
+    - Valtinen Erik Karille
+  tags: []
+  description: >
+    This is a late-night panel where writers discuss the dos and don'ts of
+    writing physically intimate scenes.
+  published: false
+- title: "Hook Your Reader: Starting Your Book"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Jennifer Blackstream
+    - Ryan Rose
+    - Paul Michael Peters
+    - Jarod K. Anderson
+    - David Weber
+  tags: []
+  description: >
+    The first page of a book is the most important one, because this is
+    where you grab your reader. Authors explore some of fiction's most
+    powerful opening lines and discuss how they write their own.
+  published: false
+- title: "Finishing Strong: Writing a Great Ending"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Jennifer Blackstream
+    - Llewella Forgie
+    - David Weber
+    - Jarod K. Anderson
+  tags: []
+  description: >
+    The ending of a book or series can determine whether or not readers
+    review it favorably and recommend it to others. What makes a great
+    ending to a book or series that will leave your readers satisfied?
+  published: false
+- title: "How to Collaborate with Friends and Not Kill Each Other"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Ken MacGregor
+    - Katie Spina
+    - Vera West
+    - Llewella Forgie
+    - David Weber
+  tags: []
+  description: >
+    There's an old saying about not going into business with your friends if
+    you want to remain friends. But plenty of writers have written books
+    with their friends. Authors who have experience collaborating will
+    discuss the process and how to maintain a friendship in the face of
+    disagreements.
+  published: false
+- title: "The Dreaded Second Draft: Editing Your Novel"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Valtinen Erik Karille
+    - Jarod K. Anderson
+    - Vera West
+    - Stephanie Loree
+    - Leslie Gulvas
+  tags: []
+  description: >
+    You've finished the first draft of your novel. Now what? Whether you plan
+    to submit to literary agents or self-publish, the editing process is
+    crucial to streamlining your plot, intensifying your character arcs, and
+    sharpening your prose. Authors discuss how to use reader feedback and
+    structure your edits to make your novel stand out.
   published: false
