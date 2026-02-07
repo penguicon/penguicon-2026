@@ -12,7 +12,7 @@ What makes Penguicon unusual is that it never decided it had to be only one thin
 
 You know how your favorite moments at a conference are the hallway conversations between the talks? There's a complimentary hospitality suite to encourage that!
 
-The emphasis is on *your* direct participation! Many events are hands-on, discussion-based, or experimental. A huge number our speakers are from our attendees, and audiences are expected to ask questions, challenge ideas, and occasionally help build the thing being discussed. If you like learning by doing, Penguicon is designed for that!
+In the spirit of open source development, the emphasis is on *your* direct participation! Many events are hands-on, discussion-based, or experimental. A huge number our speakers are from our attendees, and audiences are expected to ask questions, challenge ideas, and occasionally help build the thing being discussed. If you like learning by doing, Penguicon is designed for that!
 
 Penguicon also has a strong tradition of humor and self-awareness. Panels may be serious, but they rarely take themselves too seriously. Long-running traditions like coffee and chocolate rituals, late-night anime, geek music, and improvised events exist alongside more formal programming. The result is a convention that does not feel *at all* like a trade show and more like a temporary village of curious people.
 
