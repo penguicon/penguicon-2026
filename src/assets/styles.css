@@ -535,9 +535,33 @@ a:focus::after {
   object-fit: cover;
 }
 
+.home-carousel__single[hidden],
+.home-carousel__pair[hidden] {
+  display: none;
+}
+
 .home-carousel__overlay.is-visible {
   opacity: 1;
   transform: scale(1);
+}
+
+.home-carousel__controls {
+  margin-top: clamp(0.7rem, 1.8vw, 1rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(0.5rem, 1.6vw, 0.85rem);
+}
+
+.home-carousel__control {
+  min-width: 5.75rem;
+}
+
+.home-carousel__control[disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 @media (max-width: 700px) {

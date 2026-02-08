@@ -291,6 +291,13 @@ const observeViewport = (target, onChange) => {
     return;
   }
 
+  const prevButtonElement = carousel.querySelector("[data-home-carousel-prev]");
+  const nextButtonElement = carousel.querySelector("[data-home-carousel-next]");
+  const pauseButtonElement = carousel.querySelector("[data-home-carousel-pause]");
+  const prevButton = prevButtonElement instanceof HTMLButtonElement ? prevButtonElement : null;
+  const nextButton = nextButtonElement instanceof HTMLButtonElement ? nextButtonElement : null;
+  const pauseButton = pauseButtonElement instanceof HTMLButtonElement ? pauseButtonElement : null;
+
   const imageUrls = parseImageUrls(imageManifest.textContent);
   if (!imageUrls.length) return;
 
@@ -302,8 +309,12 @@ const observeViewport = (target, onChange) => {
   let isTransitioning = false;
   let isInViewport = false;
   let isStartQueued = false;
+  let isPausedByUser = false;
   /** @type {number | null} */
   let cycleTimer = null;
+  /** @type {CarouselDisplayItem[]} */
+  let displayHistory = [];
+  let historyCursor = -1;
 
   /**
    * @returns {void}
@@ -312,6 +323,30 @@ const observeViewport = (target, onChange) => {
     if (cycleTimer === null) return;
     window.clearTimeout(cycleTimer);
     cycleTimer = null;
+  };
+
+  /**
+   * @returns {void}
+   */
+  const syncPauseButton = () => {
+    if (!pauseButton) return;
+    pauseButton.setAttribute("aria-pressed", isPausedByUser ? "true" : "false");
+    pauseButton.textContent = isPausedByUser ? "Resume" : "Pause";
+  };
+
+  /**
+   * @returns {void}
+   */
+  const syncControlState = () => {
+    if (prevButton) {
+      prevButton.disabled = isTransitioning || historyCursor <= 0;
+    }
+    if (nextButton) {
+      nextButton.disabled = isTransitioning;
+    }
+    if (pauseButton) {
+      pauseButton.disabled = isTransitioning;
+    }
   };
 
   /**
@@ -327,6 +362,18 @@ const observeViewport = (target, onChange) => {
     const randomPosition = Math.floor(Math.random() * remainingIndices.length);
     const selected = remainingIndices.splice(randomPosition, 1)[0];
     return typeof selected === "number" ? selected : -1;
+  };
+
+  /**
+   * @param {CarouselDisplayItem} item
+   * @returns {void}
+   */
+  const pushHistoryItem = (item) => {
+    if (historyCursor < displayHistory.length - 1) {
+      displayHistory = displayHistory.slice(0, historyCursor + 1);
+    }
+    displayHistory.push(item);
+    historyCursor = displayHistory.length - 1;
   };
 
   /**
@@ -431,6 +478,38 @@ const observeViewport = (target, onChange) => {
   };
 
   /**
+   * @param {number} targetCursor
+   * @returns {Promise<boolean>}
+   */
+  const showHistoryItem = async (targetCursor) => {
+    if (targetCursor < 0 || targetCursor >= displayHistory.length) return false;
+    const item = displayHistory[targetCursor];
+    if (!item) return false;
+
+    await transitionToItem(item);
+
+    historyCursor = targetCursor;
+    currentIndex = item.currentIndex;
+    hasStarted = true;
+    return true;
+  };
+
+  /**
+   * @returns {Promise<boolean>}
+   */
+  const showNextRandomItem = async () => {
+    const nextItem = await chooseNextDisplayItem();
+    if (!nextItem) return false;
+
+    await transitionToItem(nextItem);
+
+    pushHistoryItem(nextItem);
+    currentIndex = nextItem.currentIndex;
+    hasStarted = true;
+    return true;
+  };
+
+  /**
    * @returns {void}
    */
   const scheduleNextSwap = () => {
@@ -438,44 +517,66 @@ const observeViewport = (target, onChange) => {
 
     if (!hasStarted) return;
     if (isTransitioning) return;
+    if (isPausedByUser) return;
     if (!isInViewport || document.hidden) return;
     if (imageUrls.length <= 1) return;
 
     cycleTimer = window.setTimeout(() => {
-      void showNextItem();
+      void showNextItem("auto");
     }, randomBetween(5200, 10500));
+  };
+
+  /**
+   * @param {"auto" | "manual"} source
+   * @returns {Promise<void>}
+   */
+  const showNextItem = async (source) => {
+    if (isTransitioning) return;
+    if (!isInViewport || document.hidden) return;
+    if (source === "auto" && isPausedByUser) return;
+
+    let didSwap = false;
+    isTransitioning = true;
+    syncControlState();
+
+    try {
+      if (source === "manual" && historyCursor < displayHistory.length - 1) {
+        didSwap = await showHistoryItem(historyCursor + 1);
+      } else {
+        didSwap = await showNextRandomItem();
+      }
+    } finally {
+      isTransitioning = false;
+      syncControlState();
+
+      if (!didSwap && !hasStarted && isInViewport && !document.hidden) {
+        clearCycleTimer();
+        cycleTimer = window.setTimeout(() => {
+          cycleTimer = null;
+          void showNextItem("auto");
+        }, randomBetween(900, 1800));
+        return;
+      }
+      scheduleNextSwap();
+    }
   };
 
   /**
    * @returns {Promise<void>}
    */
-  const showNextItem = async () => {
+  const showPreviousItem = async () => {
     if (isTransitioning) return;
     if (!isInViewport || document.hidden) return;
+    if (historyCursor <= 0) return;
 
-    let didSwap = false;
     isTransitioning = true;
+    syncControlState();
 
     try {
-      const nextItem = await chooseNextDisplayItem();
-      if (!nextItem) return;
-      if (!isInViewport || document.hidden) return;
-
-      await transitionToItem(nextItem);
-
-      currentIndex = nextItem.currentIndex;
-      hasStarted = true;
-      didSwap = true;
+      await showHistoryItem(historyCursor - 1);
     } finally {
       isTransitioning = false;
-      if (!didSwap && !hasStarted && isInViewport && !document.hidden) {
-        clearCycleTimer();
-        cycleTimer = window.setTimeout(() => {
-          cycleTimer = null;
-          void showNextItem();
-        }, randomBetween(900, 1800));
-        return;
-      }
+      syncControlState();
       scheduleNextSwap();
     }
   };
@@ -488,14 +589,14 @@ const observeViewport = (target, onChange) => {
       scheduleNextSwap();
       return;
     }
-    void showNextItem();
+    void showNextItem("auto");
   };
 
   /**
    * @returns {void}
    */
   const updateRunState = () => {
-    if (!isInViewport || document.hidden) {
+    if (!isInViewport || document.hidden || isPausedByUser) {
       clearCycleTimer();
       return;
     }
@@ -505,7 +606,7 @@ const observeViewport = (target, onChange) => {
       isStartQueued = true;
       queueIdleWork(() => {
         isStartQueued = false;
-        if (!isInViewport || document.hidden) return;
+        if (!isInViewport || document.hidden || isPausedByUser) return;
         startCarousel();
       });
       return;
@@ -515,6 +616,32 @@ const observeViewport = (target, onChange) => {
       scheduleNextSwap();
     }
   };
+
+  if (prevButton) {
+    prevButton.addEventListener("click", () => {
+      clearCycleTimer();
+      void showPreviousItem();
+    });
+  }
+
+  if (nextButton) {
+    nextButton.addEventListener("click", () => {
+      clearCycleTimer();
+      void showNextItem("manual");
+    });
+  }
+
+  if (pauseButton) {
+    pauseButton.addEventListener("click", () => {
+      isPausedByUser = !isPausedByUser;
+      syncPauseButton();
+      syncControlState();
+      updateRunState();
+    });
+  }
+
+  syncPauseButton();
+  syncControlState();
 
   observeViewport(stage, (isIntersecting) => {
     isInViewport = isIntersecting;

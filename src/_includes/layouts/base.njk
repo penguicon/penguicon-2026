@@ -202,6 +202,11 @@
                 </div>
               </div>
             </div>
+            <div class="home-carousel__controls" data-home-carousel-controls>
+              <button class="button button--ghost home-carousel__control" type="button" data-home-carousel-prev aria-label="Show previous carousel item">Prev</button>
+              <button class="button button--ghost home-carousel__control" type="button" data-home-carousel-pause aria-pressed="false" aria-label="Pause automatic carousel rotation">Pause</button>
+              <button class="button button--ghost home-carousel__control" type="button" data-home-carousel-next aria-label="Show next carousel item">Next</button>
+            </div>
             <script type="application/json" data-home-carousel-images>{{ carouselImages | safeJson | safe }}</script>
           </section>
           <section class="home-countdown section section--tight" aria-labelledby="countdown-title" data-home-countdown="{{ site.eventStart }}">
