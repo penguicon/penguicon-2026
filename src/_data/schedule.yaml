@@ -1641,7 +1641,7 @@
   description: >
     Authors explain how they come up with characters that are complex,
     believable, and compelling to read about.
-  published: false
+  published: true
 - title: "Poetry Isn't Dead, It's Undead"
   datetime: ""
   room: ""
