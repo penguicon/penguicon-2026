@@ -564,6 +564,25 @@ a:focus::after {
   box-shadow: none;
 }
 
+.home-carousel__timer {
+  margin: 0.4rem auto 0;
+  width: min(24rem, 78vw);
+  height: 0.32rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(138, 143, 179, 0.25);
+  border: 1px solid rgba(0, 243, 255, 0.25);
+}
+
+.home-carousel__timer-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(0, 243, 255, 0.85), rgba(255, 0, 255, 0.85));
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
 @media (max-width: 700px) {
   .home-carousel {
     aspect-ratio: 4 / 3;

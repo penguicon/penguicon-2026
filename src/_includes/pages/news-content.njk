@@ -35,7 +35,14 @@
             </div>
           </header>
           <div class="news-article__content">
+            {% set previewImageSrc = post.templateContent | firstImageSrc %}
+            {% set previewImageAlt = post.templateContent | firstImageAlt %}
             {% set totalWords = post.templateContent | wordCount %}
+            {% if previewImageSrc %}
+              <figure class="news-goh-figure">
+                <img class="news-goh-figure__image" src="{{ previewImageSrc }}" alt="{{ previewImageAlt or post.data.title }}" loading="lazy" />
+              </figure>
+            {% endif %}
             <p>{{ post.templateContent | truncateWords(200) }}</p>
             {% if totalWords > 200 %}
               <p>

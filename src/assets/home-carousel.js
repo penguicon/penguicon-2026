@@ -291,15 +291,24 @@ const observeViewport = (target, onChange) => {
     return;
   }
 
-  const prevButtonElement = carousel.querySelector("[data-home-carousel-prev]");
-  const nextButtonElement = carousel.querySelector("[data-home-carousel-next]");
-  const pauseButtonElement = carousel.querySelector("[data-home-carousel-pause]");
-  const prevButton = prevButtonElement instanceof HTMLButtonElement ? prevButtonElement : null;
-  const nextButton = nextButtonElement instanceof HTMLButtonElement ? nextButtonElement : null;
-  const pauseButton = pauseButtonElement instanceof HTMLButtonElement ? pauseButtonElement : null;
+  const backButtonElement = carousel.querySelector("[data-home-carousel-back]");
+  const forwardButtonElement = carousel.querySelector("[data-home-carousel-forward]");
+  const liveButtonElement = carousel.querySelector("[data-home-carousel-live]");
+  const timerElement = carousel.querySelector("[data-home-carousel-timer]");
+  const timerBarElement = carousel.querySelector("[data-home-carousel-timer-bar]");
+
+  const backButton = backButtonElement instanceof HTMLButtonElement ? backButtonElement : null;
+  const forwardButton = forwardButtonElement instanceof HTMLButtonElement ? forwardButtonElement : null;
+  const liveButton = liveButtonElement instanceof HTMLButtonElement ? liveButtonElement : null;
+  const timerBar = timerBarElement instanceof HTMLElement ? timerBarElement : null;
+  const timer = timerElement instanceof HTMLElement ? timerElement : null;
 
   const imageUrls = parseImageUrls(imageManifest.textContent);
   if (!imageUrls.length) return;
+
+  const pauseStorageKey = "penguicon_home_carousel_paused";
+  const minAutoDelayMs = 5200;
+  const maxAutoDelayMs = 10500;
 
   let currentIndex = -1;
   let remainingIndices = buildIndexPool(imageUrls.length, currentIndex);
@@ -312,40 +321,150 @@ const observeViewport = (target, onChange) => {
   let isPausedByUser = false;
   /** @type {number | null} */
   let cycleTimer = null;
+  /** @type {number | null} */
+  let timerAnimationFrame = null;
+  let timerStartMs = 0;
+  let timerDurationMs = 0;
   /** @type {CarouselDisplayItem[]} */
   let displayHistory = [];
   let historyCursor = -1;
 
   /**
+   * @param {boolean} isPaused
    * @returns {void}
    */
-  const clearCycleTimer = () => {
-    if (cycleTimer === null) return;
-    window.clearTimeout(cycleTimer);
-    cycleTimer = null;
+  const persistPausePreference = (isPaused) => {
+    try {
+      window.localStorage.setItem(pauseStorageKey, isPaused ? "1" : "0");
+    } catch {
+      return;
+    }
+  };
+
+  /**
+   * @returns {boolean}
+   */
+  const readPausePreference = () => {
+    try {
+      return window.localStorage.getItem(pauseStorageKey) === "1";
+    } catch {
+      return false;
+    }
+  };
+
+  /**
+   * @param {number} progress
+   * @returns {void}
+   */
+  const setTimerProgress = (progress) => {
+    if (!timerBar) return;
+    const clamped = Math.max(0, Math.min(1, progress));
+    timerBar.style.transform = `scaleX(${clamped})`;
   };
 
   /**
    * @returns {void}
    */
-  const syncPauseButton = () => {
-    if (!pauseButton) return;
-    pauseButton.setAttribute("aria-pressed", isPausedByUser ? "true" : "false");
-    pauseButton.textContent = isPausedByUser ? "Resume" : "Pause";
+  const stopTimerAnimation = () => {
+    if (timerAnimationFrame === null) return;
+    window.cancelAnimationFrame(timerAnimationFrame);
+    timerAnimationFrame = null;
+  };
+
+  /**
+   * @returns {void}
+   */
+  const clearVisualTimer = () => {
+    stopTimerAnimation();
+    timerStartMs = 0;
+    timerDurationMs = 0;
+    setTimerProgress(0);
+  };
+
+  /**
+   * @param {number} durationMs
+   * @returns {void}
+   */
+  const startVisualTimer = (durationMs) => {
+    if (!timer) return;
+
+    clearVisualTimer();
+    if (durationMs <= 0) return;
+
+    timerStartMs = window.performance.now();
+    timerDurationMs = durationMs;
+    setTimerProgress(0);
+
+    /**
+     * @param {number} now
+     * @returns {void}
+     */
+    const tick = (now) => {
+      if (timerDurationMs <= 0) {
+        setTimerProgress(1);
+        timerAnimationFrame = null;
+        return;
+      }
+
+      const elapsed = now - timerStartMs;
+      const progress = elapsed / timerDurationMs;
+      setTimerProgress(progress);
+
+      if (
+        progress < 1
+        && cycleTimer !== null
+        && !isPausedByUser
+        && !document.hidden
+        && isInViewport
+      ) {
+        timerAnimationFrame = window.requestAnimationFrame(tick);
+        return;
+      }
+
+      timerAnimationFrame = null;
+    };
+
+    timerAnimationFrame = window.requestAnimationFrame(tick);
+  };
+
+  /**
+   * @returns {void}
+   */
+  const clearCycleTimer = () => {
+    if (cycleTimer !== null) {
+      window.clearTimeout(cycleTimer);
+      cycleTimer = null;
+    }
+    clearVisualTimer();
+  };
+
+  /**
+   * @returns {void}
+   */
+  const syncLiveButton = () => {
+    if (!liveButton) return;
+    liveButton.setAttribute("aria-pressed", isPausedByUser ? "true" : "false");
+    liveButton.textContent = isPausedByUser ? "Live" : "Pause";
+    liveButton.setAttribute(
+      "aria-label",
+      isPausedByUser
+        ? "Resume automatic random carousel rotation"
+        : "Pause automatic carousel rotation",
+    );
   };
 
   /**
    * @returns {void}
    */
   const syncControlState = () => {
-    if (prevButton) {
-      prevButton.disabled = isTransitioning || historyCursor <= 0;
+    if (backButton) {
+      backButton.disabled = isTransitioning || historyCursor <= 0;
     }
-    if (nextButton) {
-      nextButton.disabled = isTransitioning;
+    if (forwardButton) {
+      forwardButton.disabled = isTransitioning;
     }
-    if (pauseButton) {
-      pauseButton.disabled = isTransitioning;
+    if (liveButton) {
+      liveButton.disabled = isTransitioning;
     }
   };
 
@@ -521,9 +640,13 @@ const observeViewport = (target, onChange) => {
     if (!isInViewport || document.hidden) return;
     if (imageUrls.length <= 1) return;
 
+    const delayMs = randomBetween(minAutoDelayMs, maxAutoDelayMs);
     cycleTimer = window.setTimeout(() => {
+      cycleTimer = null;
+      clearVisualTimer();
       void showNextItem("auto");
-    }, randomBetween(5200, 10500));
+    }, delayMs);
+    startVisualTimer(delayMs);
   };
 
   /**
@@ -553,6 +676,7 @@ const observeViewport = (target, onChange) => {
         clearCycleTimer();
         cycleTimer = window.setTimeout(() => {
           cycleTimer = null;
+          clearVisualTimer();
           void showNextItem("auto");
         }, randomBetween(900, 1800));
         return;
@@ -617,30 +741,32 @@ const observeViewport = (target, onChange) => {
     }
   };
 
-  if (prevButton) {
-    prevButton.addEventListener("click", () => {
+  if (backButton) {
+    backButton.addEventListener("click", () => {
       clearCycleTimer();
       void showPreviousItem();
     });
   }
 
-  if (nextButton) {
-    nextButton.addEventListener("click", () => {
+  if (forwardButton) {
+    forwardButton.addEventListener("click", () => {
       clearCycleTimer();
       void showNextItem("manual");
     });
   }
 
-  if (pauseButton) {
-    pauseButton.addEventListener("click", () => {
+  if (liveButton) {
+    liveButton.addEventListener("click", () => {
       isPausedByUser = !isPausedByUser;
-      syncPauseButton();
+      persistPausePreference(isPausedByUser);
+      syncLiveButton();
       syncControlState();
       updateRunState();
     });
   }
 
-  syncPauseButton();
+  isPausedByUser = readPausePreference();
+  syncLiveButton();
   syncControlState();
 
   observeViewport(stage, (isIntersecting) => {
@@ -654,5 +780,8 @@ const observeViewport = (target, onChange) => {
   }
 
   document.addEventListener("visibilitychange", updateRunState);
-  window.addEventListener("pagehide", clearCycleTimer);
+  window.addEventListener("pagehide", () => {
+    clearCycleTimer();
+    clearVisualTimer();
+  });
 })();
