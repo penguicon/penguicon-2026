@@ -1,0 +1,87 @@
+---
+layout: layouts/base.njk
+title: "Suggested Sessions"
+description: "Session ideas looking for people to run them at Penguicon 2026."
+bodyClass: "page-suggested-sessions"
+permalink: "/suggested-sessions/index.html"
+---
+
+{% set suggestedSchedule = schedule | includeFake %}
+
+<h1>Suggested Sessions</h1>
+
+<p>These are potential session ideas that still need someone to bring them to life. Pick one, click <strong>Run this session</strong>, edit the title and description if you want to, and tell us how to contact you.</p>
+
+{% if suggestedSchedule.length %}
+<section class="suggested-session-list" aria-label="Suggested sessions" data-expand-target>
+  {% for item in suggestedSchedule %}
+  {% set tagList = item.tags | asArray %}
+  <article class="suggested-session-item" data-suggested-session-item data-suggested-session-index="{{ loop.index0 }}" data-filter-item data-tags="{{ tagList | safeJson }}">
+    <div class="suggested-session-item__main">
+      <h2>{{ item.title }}</h2>
+      {% if tagList.length %}
+      <ul class="suggested-session-item__chips" aria-label="Session tags">
+        {% for tag in tagList %}
+        <li><span class="suggested-session-chip">{{ tag }}</span></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <p class="suggested-session-item__description">{{ item.description }}</p>
+    </div>
+    <div class="suggested-session-item__actions">
+      <button class="button" type="button" data-suggested-session-select data-suggested-session-index="{{ loop.index0 }}" aria-controls="suggested-session-run-panel" aria-pressed="false">
+        Run this session
+      </button>
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<section id="suggested-session-run-panel" class="suggested-session-run panel" data-suggested-session-panel hidden>
+  <h2>Run This Session</h2>
+  <p class="contact__note">Selected session details are prefilled below. Submit this form and programming will follow up.</p>
+  <form class="contact__form suggested-session-form" name="suggested-session-run" method="POST" action="/suggested-sessions/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-suggested-session-form>
+    <input type="hidden" name="form-name" value="suggested-session-run" />
+    <p class="contact__hidden">
+      <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+    </p>
+    <div class="contact__field contact__field--full">
+      <label for="suggested-session-title">Session Idea (Editable)</label>
+      <input id="suggested-session-title" name="session_title" type="text" required data-suggested-session-title />
+    </div>
+    <div class="contact__field contact__field--full">
+      <label for="suggested-session-description">Session Description (Editable)</label>
+      <textarea id="suggested-session-description" name="session_description" rows="6" required data-suggested-session-description></textarea>
+    </div>
+    <div class="contact__field contact__field--full">
+      <label for="suggested-session-tags">Tags</label>
+      <input id="suggested-session-tags" name="session_tags" type="text" readonly data-suggested-session-tags />
+    </div>
+    <div class="contact__field contact__field--full">
+      <label for="suggested-session-notes">Notes</label>
+      <textarea id="suggested-session-notes" name="notes" rows="4" data-suggested-session-notes></textarea>
+    </div>
+    <div class="contact__field">
+      <label for="suggested-session-name">Your Name</label>
+      <input id="suggested-session-name" name="name" type="text" autocomplete="name" required data-suggested-session-name />
+    </div>
+    <div class="contact__field">
+      <label for="suggested-session-email">Your Email</label>
+      <input id="suggested-session-email" name="email" type="email" autocomplete="email" required />
+    </div>
+    <input name="session_slug" type="hidden" data-suggested-session-slug />
+    <input name="source_page" type="hidden" value="/suggested-sessions/" data-suggested-session-source />
+    <input name="original_session_title" type="hidden" data-suggested-session-original-title />
+    <input name="original_session_description" type="hidden" data-suggested-session-original-description />
+    <button class="button" type="submit">Send to Programming</button>
+  </form>
+</section>
+
+<script type="application/json" data-suggested-session-records>{{ suggestedSchedule | safeJson | safe }}</script>
+{% else %}
+<p>No suggested sessions are available right now.</p>
+{% endif %}
+
+<noscript>
+  <p>JavaScript is required for this page because the form is prepopulated from the selected session.</p>
+</noscript>

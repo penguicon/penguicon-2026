@@ -12,20 +12,6 @@
     it without breaking your computer. No prior technical knowledge assumed.
   published: false
   fake: true
-- title: "Concert: The Erstwhile Duke of Portland"
-  datetime: ""
-  room: ""
-  programparticipants:
-    - The Erstwhile Duke of Portland
-  tags:
-    - music
-    - blahblah
-  description: >
-    An extremely-live performance by the yet-to-be-renowned comedy musician 
-    The Erstwhile Duke of Portland. Audience participation mandatory HELP HE 
-    IS MAKING ME WRITE HIS CONCERT BLURB CALL THE POLICE
-  published: false
-  fake: true
 - title: "Chocolate Ritual: Dark, Milk, and Heretical Fillings"
   datetime: ""
   room: ""
@@ -46,7 +32,7 @@
   programparticipants:
     - Casey Blackwell
   tags:
-    - literature
+    - writing
     - science
   description: >
     Panelists discuss how much physics, biology, and plausibility your story
@@ -59,6 +45,8 @@
   programparticipants:
     - Riley Baltimore
   tags:
+    - penguicon
+    - writing
     - tech
   description: >
     A discussion of how fandom communities and software communities organize
@@ -73,6 +61,7 @@
     - Casey Blackwell
   tags:
     - after dark
+    - anime
     - film
   description: >
     A late-night screening block of cult and experimental anime, introduced
@@ -110,8 +99,7 @@
   programparticipants:
     - Alice Easton
   tags:
-    - life
-    - science
+    - penguicon
   description: >
     Veteran hosts explain logistics, safety, ambiance, and how not to get
     shut down by hotel security in the first ten minutes.
@@ -165,7 +153,7 @@
     - Dakota Hart
     - Casey Blackwell
   tags:
-    - literature
+    - writing
     - diy
     - food
   description: >
@@ -219,7 +207,7 @@
   programparticipants:
     - Cory Alder
   tags:
-    - literature
+    - writing
     - music
   description: >
     An introduction to the long tradition of nerd folk music and parody
@@ -234,7 +222,7 @@
     - Taylor Navarro
     - Laura Timmons
   tags:
-    - literature
+    - writing
     - science
   description: >
     What classic and modern SF gets right and wrong about thinking machines,
@@ -287,7 +275,7 @@
     - Charlotte Allen
     - Quinn Mercer
   tags:
-    - literature
+    - writing
     - life
     - science
   description: >
@@ -302,6 +290,7 @@
     - Michael K Kimsay
   tags:
     - after dark
+    - anime
     - film
   description: >
     A late-night block of bizarre, hilarious, or emotionally confusing anime
@@ -327,7 +316,7 @@
   programparticipants:
     - Paul Thompson
   tags:
-    - literature
+    - writing
   description: >
     Tips and tricks for finishing fiction before it grows out of control and
     demands a trilogy.
@@ -381,7 +370,7 @@
     - Rowan Dartsmith
     - Taylor Navarro
   tags:
-    - literature
+    - writing
     - life
     - science
   description: >
@@ -462,7 +451,7 @@
     - Quinn Mercer
   tags:
     - videogaming
-    - literature
+    - writing
     - diy
   description: >
     How authors and game designers use boring tools to create believable
@@ -502,7 +491,7 @@
     - Jamie Renwick
   tags:
     - tech
-    - literature
+    - writing
   description: >
     A speculative panel on surveillance, magic, and resistance across
     fantasy and SF settings.
@@ -554,7 +543,7 @@
     - Dakota Hart
     - Cory Alder
   tags:
-    - literature
+    - writing
     - science
   description: >
     How to imagine futures that are strange and challenging without
@@ -659,7 +648,7 @@
     - Bill Trombley
     - Bob Calder
   tags:
-    - literature
+    - writing
   description: >
     How fanfic explores voice, genre, and social critique outside
     traditional publishing.
@@ -1776,3 +1765,16 @@
     and sharpening your prose. Authors discuss how to use reader feedback
     and structure your edits to make your novel stand out.
   published: false
+- title: "Concert: The Erstwhile Duke of Portland"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - The Erstwhile Duke of Portland
+  tags:
+    - music
+  description: >
+    An extremely-live performance by the yet-to-be-renowned comedy musician 
+    The Erstwhile Duke of Portland. Audience participation mandatory HELP HE 
+    IS MAKING ME WRITE HIS CONCERT BLURB CALL THE POLICE
+  published: false
+  fake: true

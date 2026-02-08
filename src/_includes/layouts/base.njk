@@ -145,6 +145,7 @@
               <ul class="site-header__submenu" id="nav-submenu-get-involved" data-nav-submenu-panel hidden>
                 <li><a class="site-header__nav-link" href="/volunteer/">Volunteer</a></li>
                 <li><a class="site-header__nav-link" href="/submit-ideas/">Submit Ideas</a></li>
+                <li><a class="site-header__nav-link" href="/suggested-sessions/">Suggested Sessions</a></li>
                 <li><a class="site-header__nav-link" href="/news/concom-meeting-schedule/">Meetings</a></li>
                 <li><a class="site-header__nav-link" href="/donate/">Donate</a></li>
                 <li><a class="site-header__nav-link" href="/sponsor/">Sponsor</a></li>
@@ -254,6 +255,9 @@
     </div>
     {% if filtersPane %}
     <script src="/assets/filters-pane.js" defer></script>
+    {% endif %}
+    {% if page.url == "/suggested-sessions/" %}
+    <script src="/assets/suggested-sessions.js" defer></script>
     {% endif %}
     <script src="/assets/nav-submenu.js" defer></script>
     <footer class="site-footer">

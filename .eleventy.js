@@ -219,6 +219,15 @@ const excludeFakeEntries = (value) => {
 };
 
 /**
+ * @param {unknown} value
+ * @returns {unknown[]}
+ */
+const includeFakeEntries = (value) => {
+  if (!Array.isArray(value)) return [];
+  return value.filter((entry) => isFakeEntry(entry));
+};
+
+/**
  * @param {string} openTag
  * @param {string} id
  * @returns {string}
@@ -479,6 +488,10 @@ module.exports = function (eleventyConfig) {
     return excludeFakeEntries(value);
   });
 
+  eleventyConfig.addFilter("includeFake", (value) => {
+    return includeFakeEntries(value);
+  });
+
   eleventyConfig.addFilter("safeJson", (value) => {
     return JSON.stringify(value)
       .replace(/</g, "\\u003c")
@@ -574,13 +587,29 @@ module.exports = function (eleventyConfig) {
    * @param {{ getAll: () => unknown[] }} collectionApi
    * @returns {unknown[]}
    */
-  const getScheduleData = (collectionApi) => {
+  const getRawScheduleData = (collectionApi) => {
     const items = typeof collectionApi?.getAll === "function" ? collectionApi.getAll() : [];
     for (const item of items) {
       const schedule = item?.data?.schedule;
-      if (Array.isArray(schedule)) return excludeFakeEntries(schedule);
+      if (Array.isArray(schedule)) return schedule;
     }
     return [];
+  };
+
+  /**
+   * @param {{ getAll: () => unknown[] }} collectionApi
+   * @returns {unknown[]}
+   */
+  const getScheduleData = (collectionApi) => {
+    return excludeFakeEntries(getRawScheduleData(collectionApi));
+  };
+
+  /**
+   * @param {{ getAll: () => unknown[] }} collectionApi
+   * @returns {unknown[]}
+   */
+  const getSuggestedScheduleData = (collectionApi) => {
+    return includeFakeEntries(getRawScheduleData(collectionApi));
   };
 
   eleventyConfig.addCollection("scheduleTags", (collectionApi) => {
@@ -620,6 +649,28 @@ module.exports = function (eleventyConfig) {
     });
     return Array.from(set)
       .filter((name) => name.length > 0)
+      .sort((a, b) => a.localeCompare(b));
+  });
+
+  eleventyConfig.addCollection("suggestedSessionTags", (collectionApi) => {
+    const scheduleData = getSuggestedScheduleData(collectionApi);
+    const tagBySlug = new Map();
+    (Array.isArray(scheduleData) ? scheduleData : []).forEach((item) => {
+      const tags = Array.isArray(item?.tags)
+        ? item.tags
+        : item?.tags
+          ? [item.tags]
+          : [];
+      tags.forEach((tag) => {
+        if (tag == null) return;
+        const tagText = String(tag).trim();
+        if (!tagText) return;
+        const slug = slugifyValue(tagText);
+        if (!slug) return;
+        if (!tagBySlug.has(slug)) tagBySlug.set(slug, tagText);
+      });
+    });
+    return Array.from(tagBySlug.values())
       .sort((a, b) => a.localeCompare(b));
   });
 
