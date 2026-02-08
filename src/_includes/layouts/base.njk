@@ -114,6 +114,9 @@
     <script async src="https://widgets.givebutter.com/latest.umd.cjs?acct=DfO6Ax0dVMPkcWIA"></script>
     {% endif %}
     <script src="/assets/countdown.js" defer></script>
+    {% if page.url == "/" %}
+    <script src="/assets/home-carousel.js" defer></script>
+    {% endif %}
   </head>
   <body class="{{ bodyClass | default('') }}">
     <a class="site-skip-link" href="#main">Skip to content</a>
@@ -188,10 +191,18 @@
       <main id="main" class="site-main page-shell__main">
         <div class="site-main__content wrapper">
         {% if page.url == "/" %}
-          <section class="home-hero section section--tight">
-            <div class="home-hero__icon">
-              <img class="home-hero__image" src="/assets/images/site-icon.png" alt="Penguicon firebird icon" />
+          <section class="home-hero section section--tight" data-home-carousel>
+            <div class="home-carousel panel" data-home-carousel-stage>
+              <img class="home-carousel__hero" src="/assets/images/site-icon.png" alt="Penguicon firebird icon" decoding="async" />
+              <div class="home-carousel__overlay" data-home-carousel-overlay>
+                <img class="home-carousel__single" data-home-carousel-single alt="" loading="lazy" decoding="async" fetchpriority="low" />
+                <div class="home-carousel__pair" data-home-carousel-pair hidden>
+                  <img class="home-carousel__pair-image" data-home-carousel-pair-left alt="" loading="lazy" decoding="async" fetchpriority="low" />
+                  <img class="home-carousel__pair-image" data-home-carousel-pair-right alt="" loading="lazy" decoding="async" fetchpriority="low" />
+                </div>
+              </div>
             </div>
+            <script type="application/json" data-home-carousel-images>{{ carouselImages | safeJson | safe }}</script>
           </section>
           <section class="home-countdown section section--tight" aria-labelledby="countdown-title" data-home-countdown="{{ site.eventStart }}">
             <div class="home-countdown__header">

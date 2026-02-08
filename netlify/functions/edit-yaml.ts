@@ -894,6 +894,8 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
       : "";
     const responseBody: Record<string, unknown> = {
       branch: targetBranch,
+      targetProject: gitlabProject,
+      targetBranch,
       title,
     };
     if (commitWebUrl) responseBody.commitUrl = commitWebUrl;
@@ -947,6 +949,8 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
   return json(200, {
     mergeRequestUrl,
     branch: branchName,
+    targetProject: gitlabProject,
+    targetBranch,
     title,
   });
 };

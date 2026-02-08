@@ -434,6 +434,12 @@ input.edit-list-picker__input:focus-visible {
   border-color: color-mix(in srgb, var(--edit-danger) 40%, var(--edit-border));
 }
 
+.edit-status__debug {
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+  color: var(--edit-muted);
+}
+
 .edit-footer {
   border-top: 1px solid var(--edit-border);
   background: var(--edit-panel);

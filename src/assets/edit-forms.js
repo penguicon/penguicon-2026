@@ -625,7 +625,7 @@
    * @param {HTMLElement} status
    * @param {"idle" | "working" | "success" | "error"} state
    * @param {string} message
-   * @param {{ mergeRequestUrl?: string; commitUrl?: string } | null} details
+   * @param {{ mergeRequestUrl?: string; commitUrl?: string; targetProject?: string; targetBranch?: string } | null} details
    * @returns {void}
    */
   const setStatus = (status, state, message, details) => {
@@ -645,6 +645,15 @@
       const wrapper = document.createElement("p");
       wrapper.append(link);
       status.append(wrapper);
+    }
+
+    if (details?.targetProject || details?.targetBranch) {
+      const debug = document.createElement("p");
+      debug.className = "edit-status__debug";
+      const projectLabel = details.targetProject || "(unknown)";
+      const branchLabel = details.targetBranch || "(unknown)";
+      debug.textContent = `Target: ${projectLabel} / ${branchLabel}`;
+      status.append(debug);
     }
   };
 
@@ -972,6 +981,12 @@
           const hasCommitField = "commitUrl" in bodyRecord;
           const mergeRequestUrl = typeof bodyRecord.mergeRequestUrl === "string" ? bodyRecord.mergeRequestUrl.trim() : "";
           const commitUrl = typeof bodyRecord.commitUrl === "string" ? bodyRecord.commitUrl.trim() : "";
+          const targetProject = typeof bodyRecord.targetProject === "string" ? bodyRecord.targetProject.trim() : "";
+          const targetBranch = typeof bodyRecord.targetBranch === "string"
+            ? bodyRecord.targetBranch.trim()
+            : typeof bodyRecord.branch === "string"
+              ? bodyRecord.branch.trim()
+              : "";
           const isDirectCommit = hasCommitField && !hasMergeRequestField;
           const successMessage = mergeRequestUrl
             ? "Merge request created. The site will update after it is merged."
@@ -1008,6 +1023,8 @@
           setStatus(status, "success", successMessage, {
             mergeRequestUrl: mergeRequestUrl || undefined,
             commitUrl: commitUrl || undefined,
+            targetProject: targetProject || undefined,
+            targetBranch: targetBranch || undefined,
           });
           return;
         }
@@ -1309,6 +1326,12 @@
           const hasCommitField = "commitUrl" in bodyRecord;
           const mergeRequestUrl = typeof bodyRecord.mergeRequestUrl === "string" ? bodyRecord.mergeRequestUrl.trim() : "";
           const commitUrl = typeof bodyRecord.commitUrl === "string" ? bodyRecord.commitUrl.trim() : "";
+          const targetProject = typeof bodyRecord.targetProject === "string" ? bodyRecord.targetProject.trim() : "";
+          const targetBranch = typeof bodyRecord.targetBranch === "string"
+            ? bodyRecord.targetBranch.trim()
+            : typeof bodyRecord.branch === "string"
+              ? bodyRecord.branch.trim()
+              : "";
           const isDirectCommit = hasCommitField && !hasMergeRequestField;
           const successMessage = mergeRequestUrl
             ? "Merge request created. The site will update after it is merged."
@@ -1324,6 +1347,8 @@
           setStatus(status, "success", successMessage, {
             mergeRequestUrl: mergeRequestUrl || undefined,
             commitUrl: commitUrl || undefined,
+            targetProject: targetProject || undefined,
+            targetBranch: targetBranch || undefined,
           });
           return;
         }
