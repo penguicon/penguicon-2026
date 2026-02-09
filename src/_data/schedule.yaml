@@ -12,6 +12,31 @@
     it without breaking your computer. No prior technical knowledge assumed.
   published: false
   fake: true
+- title: Hacosot
+  datetime: ""
+  room: ""
+  tags:
+    - gaming
+  description: >
+    Players sit around a large table performing a pattern while singing a 
+    chant. "SAVE, YOUR, DIXIE CUPS, 'CAUSE WE'RE GONNA PLAY HACOSOT! 
+    SAVE, YOUR, DIXIE CUPS, 'CAUSE WE'RE GONNA PLAY HACOSOT!" The pattern
+    is to take a dixie cup from the last player with one hand while passing 
+    the previous one with your other hand to the next player. And oh yeah, 
+    clap the dixie cup on the table before passing it. This always takes 
+    place after midnight, preferably in the lobby near the stairs and fountain.
+  published: false
+  fake: true
+- tile: After Dark Boardgame
+  datetime: ""
+  room: ""
+  tags:
+    - after dark
+    - gaming
+  description: >
+    In this late-night activity, game pieces are made of jello shots and 
+    alcohol-filled chocolate bonbons. A player who captures an opponents' 
+    piece picks it up and eats it.
 - title: "Chocolate Ritual: Dark, Milk, and Heretical Fillings"
   datetime: ""
   room: ""
@@ -53,6 +78,15 @@
     themselves, resolve conflict, and survive success.
   published: false
   fake: true
+- title: Weekend-Long Diplomacy
+  datetime: ""
+  room: ""
+  tags:
+    - gaming
+  description: >
+    Players meet two-to-four times per day for a few minutes at a time, to 
+    resolve a turn of the game of Diplomacy. Then they go off into the 
+    convention to scheme and betray each other over the weekend.
 - title: "Anime Midnight Madness: Three Episodes Too Weird for Daytime"
   datetime: ""
   room: ""
@@ -114,7 +148,7 @@
     - Dakota Hart
   tags:
     - tech
-    - videogaming
+    - gaming
   description: >
     Why games that punish you brutally are still beloved, and what they
     teach about risk, learning, and obsession.
@@ -168,7 +202,7 @@
     - Laura Timmons
     - Morgan Voss
   tags:
-    - boardgames
+    - gaming
     - action adventure
   description: >
     Participants design their own chess piece movement rules and then play a
@@ -236,7 +270,7 @@
     - Catherine Knox
     - Riley Baltimore
   tags:
-    - videogaming
+    - gaming
     - science
   description: >
     From teacups to keyboards: how to turn everyday objects into dramatic
@@ -342,8 +376,8 @@
   programparticipants:
     - Andrew Inman
   tags:
-    - videogaming
-    - boardgames
+    - gaming
+    - gaming
   description: >
     A curated demo session of modern tabletop games with explanations of why
     design has moved past dice and rage.
@@ -450,7 +484,7 @@
     - Reese Mercer
     - Quinn Mercer
   tags:
-    - videogaming
+    - gaming
     - writing
     - diy
   description: >
@@ -503,7 +537,7 @@
   programparticipants:
     - Cameron Renwick
   tags:
-    - videogaming
+    - gaming
   description: >
     Why finishing a game in six minutes is a different experience than
     playing it for forty hours.
@@ -569,8 +603,8 @@
   programparticipants:
     - Karen Way
   tags:
-    - videogaming
-    - boardgames
+    - gaming
+    - gaming
     - diy
   description: >
     Small groups design, prototype, and playtest a brand-new tabletop game
@@ -636,7 +670,7 @@
   programparticipants:
     - Tim Blevins
   tags:
-    - videogaming
+    - gaming
   description: >
     Designers talk about mechanics that sounded terrible and somehow worked.
   published: false
@@ -674,7 +708,7 @@
   programparticipants:
     - Chuck Engels
   tags:
-    - videogaming
+    - gaming
   description: >
     Designing for users with different bodies, senses, and cognitive styles.
   published: false
@@ -725,8 +759,8 @@
     - Mary Ballou
   tags:
     - tech
-    - videogaming
-    - boardgames
+    - gaming
+    - gaming
   description: >
     A game show format with categories no other quiz night would dare use.
   published: false
