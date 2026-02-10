@@ -20,6 +20,8 @@ For newcomers, Penguicon works because there is no single “right” way to att
 
 If you enjoy thoughtful conversations, collaborative making, and communities that value both rigor and play, Penguicon is worth your weekend!
 
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ulPb9JIgMw4?si=K6QzxLFxsyfSm2I0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 <hr class="section-divider" />
 
 <section class="start-here section" aria-labelledby="start-here-title">
