@@ -350,7 +350,7 @@
     items.forEach((item) => {
       const visible = groups.every((group) => {
         const activeValues = group.getActiveValues();
-        if (activeValues.length === 0) return true;
+        if (activeValues.length === 0) return false;
         return group.itemMatches(item, activeValues);
       });
       if (!visible) {
