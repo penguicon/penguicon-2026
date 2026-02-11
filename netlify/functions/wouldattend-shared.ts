@@ -267,23 +267,27 @@ const originFromHeaders = (headers: Record<string, string | undefined> | undefin
   return normalizeBaseUrl(`${proto}://${host}`);
 };
 
+const resolveSiteBaseUrls = (headers?: Record<string, string | undefined>): string[] => {
+  const urls: string[] = [];
+  const add = (value: string): void => {
+    const normalized = normalizeBaseUrl(value);
+    if (!normalized) return;
+    if (urls.includes(normalized)) return;
+    urls.push(normalized);
+  };
+
+  add(wouldAttendSiteBaseUrl);
+  add(normalizeString(process.env.URL));
+  add(normalizeString(process.env.DEPLOY_PRIME_URL));
+  add(normalizeString(process.env.DEPLOY_URL));
+  add(originFromHeaders(headers));
+
+  return urls;
+};
+
 export const resolveSiteBaseUrl = (headers?: Record<string, string | undefined>): string => {
-  const preferred = normalizeBaseUrl(wouldAttendSiteBaseUrl);
-  if (preferred) return preferred;
-
-  const runtimeUrl = normalizeBaseUrl(normalizeString(process.env.URL));
-  if (runtimeUrl) return runtimeUrl;
-
-  const deployPrime = normalizeBaseUrl(normalizeString(process.env.DEPLOY_PRIME_URL));
-  if (deployPrime) return deployPrime;
-
-  const deployUrl = normalizeBaseUrl(normalizeString(process.env.DEPLOY_URL));
-  if (deployUrl) return deployUrl;
-
-  const fromHeaders = originFromHeaders(headers);
-  if (fromHeaders) return fromHeaders;
-
-  return "";
+  const candidates = resolveSiteBaseUrls(headers);
+  return candidates[0] || "";
 };
 
 export const submitNetlifyForm = async (
@@ -292,35 +296,50 @@ export const submitNetlifyForm = async (
   fields: Record<string, string>,
   headers?: Record<string, string | undefined>,
 ): Promise<{ ok: true } | { ok: false; error: string; status: number }> => {
-  const baseUrl = resolveSiteBaseUrl(headers);
-  if (!baseUrl) {
+  const baseUrls = resolveSiteBaseUrls(headers);
+  if (!baseUrls.length) {
     return { ok: false, error: "Could not resolve site URL for form submission.", status: 500 };
   }
 
-  const targetUrl = `${baseUrl}${formPath.startsWith("/") ? formPath : `/${formPath}`}`;
   const formValues = new URLSearchParams({
     "form-name": formName,
     ...fields,
   });
 
-  const response = await fetch(targetUrl, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
-    },
-    body: formValues.toString(),
-  });
+  let lastError = "Unknown form submission failure.";
+  let lastStatus = 500;
 
-  if (!response.ok) {
-    const text = await response.text();
-    return {
-      ok: false,
-      status: response.status,
-      error: text.trim() || `Form submission failed with status ${response.status}.`,
-    };
+  for (const baseUrl of baseUrls) {
+    const targetUrl = `${baseUrl}${formPath.startsWith("/") ? formPath : `/${formPath}`}`;
+    try {
+      const response = await fetch(targetUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8",
+        },
+        body: formValues.toString(),
+      });
+
+      if (response.ok) return { ok: true };
+
+      const text = await response.text();
+      lastStatus = response.status;
+      lastError = text.trim() || `Form submission failed with status ${response.status}.`;
+    } catch (error) {
+      lastStatus = 502;
+      if (error instanceof Error) {
+        lastError = error.message || "Network error during form submission.";
+      } else {
+        lastError = "Network error during form submission.";
+      }
+    }
   }
 
-  return { ok: true };
+  return {
+    ok: false,
+    status: lastStatus,
+    error: lastError,
+  };
 };
 
 export const extractQueryParam = (event: HandlerEvent, key: string): string => {
