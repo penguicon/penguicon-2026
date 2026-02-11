@@ -57,3 +57,44 @@ If `NETLIFY_DEV=true` (or `CONTEXT=dev`), the edit functions also allow:
 If you want CLI type checking, install `typescript` + `@types/node` and run:
 
 `npx tsc -p netlify/functions/tsconfig.json --noEmit`
+
+## Wouldattend ops
+
+Suggested Sessions now supports anonymous `wouldattend` events with scheduled rollups:
+
+- Submit event: `/.netlify/functions/wouldattend-submit`
+- Read counts snapshot: `/.netlify/functions/wouldattend-bootstrap`
+- Roll up events into snapshot (manual trigger): `/.netlify/functions/wouldattend-rollup`
+- Scheduled rollup entrypoint: `wouldattend-rollup-scheduled` (`netlify/functions/wouldattend-rollup-scheduled.ts`, cron: `*/15 * * * *`)
+
+No GitLab merge requests are involved in this flow. Events and snapshots are append-only Netlify form submissions.
+Each rollup recomputes counts from the full event log, so approved changes do not depend on merge order.
+
+Netlify form backends used by this feature:
+
+- `wouldattend-events` (append-only event log)
+- `wouldattend-snapshots` (periodic aggregated counts)
+
+Hidden static forms live at:
+
+- `/wouldattend-event/`
+- `/wouldattend-snapshot/`
+
+### Required environment variables
+
+- `WOULDATTEND_HMAC_SECRET`
+  - HMAC key used to hash voter cookies and sign events.
+- `NETLIFY_ACCESS_TOKEN`
+  - Required for `wouldattend-bootstrap` and `wouldattend-rollup` to read form submissions via Netlify API.
+- `NETLIFY_SITE_ID`
+  - Site identifier for Netlify API form lookup/read.
+
+### Configuration in code
+
+Wouldattend non-secret runtime settings now live in `netlify/functions/wouldattend-config.ts`:
+
+- CORS allowlist
+- Refresh interval (minutes)
+- Bootstrap cache duration (ms)
+- Scheduled rollup cron
+- Fallback site base URL

@@ -10,13 +10,17 @@ permalink: "/suggested-sessions/index.html"
 
 <h1>Suggested Sessions</h1>
 
-<p>These are potential session ideas that still need someone to bring them to life. Pick one, click <strong>Run this session</strong>, edit the title and description if you want to, and tell us how to contact you.</p>
+<p>These are potential session ideas that still need someone to bring them to life. Pick one, click <strong>Run this session</strong>, edit the title and description if you want to, and tell us how to contact you. Instead of a "like" button, we have a "woulattend" button. (Only for those currently registered for Penguicon 2026, please.)</p>
 
 {% if suggestedSchedule.length %}
 <section class="suggested-session-list" aria-label="Suggested sessions" data-expand-target>
   {% for item in suggestedSchedule %}
   {% set tagList = item.tags | asArray %}
-  <article class="suggested-session-item" data-suggested-session-item data-suggested-session-index="{{ loop.index0 }}" data-filter-item data-tags="{{ tagList | safeJson }}">
+  {% set sessionId = item | suggestedSessionId %}
+  {% if not sessionId %}
+    {% set sessionId = "suggested-session-" ~ loop.index0 %}
+  {% endif %}
+  <article class="suggested-session-item" data-suggested-session-item data-suggested-session-index="{{ loop.index0 }}" data-filter-item data-session-id="{{ sessionId }}" data-tags="{{ tagList | safeJson }}">
     <div class="suggested-session-item__main">
       <h2>{{ item.title }}</h2>
       {% if tagList.length %}
@@ -29,8 +33,20 @@ permalink: "/suggested-sessions/index.html"
       <p class="suggested-session-item__description">{{ item.description }}</p>
     </div>
     <div class="suggested-session-item__actions">
-      <button class="button" type="button" data-suggested-session-select data-suggested-session-index="{{ loop.index0 }}" aria-controls="suggested-session-run-panel" aria-pressed="false">
-        Run this session
+      <div class="suggested-session-item__wouldattend-group">
+        <button class="button button--ghost suggested-session-item__wouldattend-toggle" type="button" data-wouldattend-toggle data-session-id="{{ sessionId }}" aria-pressed="false">
+          <span class="suggested-session-item__wouldattend-label">
+            <span>Would</span>
+            <span>attend</span>
+          </span>
+        </button>
+        <p class="suggested-session-item__wouldattend-count" aria-label="Wouldattends"><span data-wouldattend-count>0</span></p>
+      </div>
+      <button class="button suggested-session-item__run" type="button" data-suggested-session-select data-suggested-session-index="{{ loop.index0 }}" aria-controls="suggested-session-run-panel" aria-pressed="false">
+        <span class="suggested-session-item__run-label">
+          <span>Run This</span>
+          <span>Session</span>
+        </span>
       </button>
     </div>
   </article>

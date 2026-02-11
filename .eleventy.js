@@ -492,6 +492,17 @@ module.exports = function (eleventyConfig) {
     return includeFakeEntries(value);
   });
 
+  eleventyConfig.addFilter("suggestedSessionId", (value) => {
+    if (!value || typeof value !== "object") return "";
+    const item = value;
+    const explicitId = slugifyValue(item.id);
+    if (explicitId) return explicitId;
+
+    const titleSlug = slugifyValue(item.title);
+    if (titleSlug) return titleSlug;
+    return "";
+  });
+
   eleventyConfig.addFilter("safeJson", (value) => {
     return JSON.stringify(value)
       .replace(/</g, "\\u003c")
