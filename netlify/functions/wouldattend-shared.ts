@@ -268,6 +268,9 @@ const originFromHeaders = (headers: Record<string, string | undefined> | undefin
 };
 
 export const resolveSiteBaseUrl = (headers?: Record<string, string | undefined>): string => {
+  const preferred = normalizeBaseUrl(wouldAttendSiteBaseUrl);
+  if (preferred) return preferred;
+
   const runtimeUrl = normalizeBaseUrl(normalizeString(process.env.URL));
   if (runtimeUrl) return runtimeUrl;
 
@@ -279,9 +282,6 @@ export const resolveSiteBaseUrl = (headers?: Record<string, string | undefined>)
 
   const fromHeaders = originFromHeaders(headers);
   if (fromHeaders) return fromHeaders;
-
-  const preferred = normalizeBaseUrl(wouldAttendSiteBaseUrl);
-  if (preferred) return preferred;
 
   return "";
 };
