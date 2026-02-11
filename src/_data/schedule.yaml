@@ -1817,111 +1817,155 @@
     Bring in a machine that "just needs one more chance." Volunteers help 
     install Linux, recover files, or declare honorable retirement.
   published: false
+  fake: true
 - title: "The Great Fandom/Open Source Analogy Debate"
   description: >
     Is contributing to a codebase like writing fanfiction? Panelists attempt 
     to map pull requests to zines and argue about governance models.
   published: false
+  fake: true
 - title: "Chaos Machine 2.0: Now With APIs"
   description: >
     A live demo of a marble-driven contraption wired to sensors and 
     microcontrollers. Audience suggestions can trigger effects.
+  published: false
+  fake: true
 - title: "Intro to Git for People Who Are Still Afraid of Git"
   description: >
     A beginner-friendly walkthrough of version control. Branching, 
     merging, and recovering from mistakes without panic.
   published: false
+  fake: true
 - title: "Anime Nostalgia Hour: The Ones That Got You Here"
   description: >
     A curated discussion and clips from formative anime series of 
     the 90s and 2000s.
   published: false
+  fake: true  
 - title: "Make a Zine in 90 Minutes"
   description: >
     Collaborative low-tech publishing with photocopiers, staplers, 
     and too many inside jokes.
   published: false
+  fake: true
 - title: "Hacking the Hotel Room: Travel Tips for Con Survival"
   description: >
     Power strips, extension cords, badge organization, and why 
     duct tape solves most problems.
   published: false
+  fake: true
 - title: "The Ethics of Resurrection in Fantasy and SF"
   description: >
     If death is reversible, what changes? Theology, economics, and narrative 
     stakes examined.
   published: false
+  fake: true
 - title: "Geek Game Show: Obscure Command Line Trivia"
   description: >
     Contestants answer terminal commands, science fiction deep cuts, 
     and bizarre historical tech facts.
   published: false
+  fake: true
 - title: "Writing Across Media: Novel, Webcomic, Podcast"
   description: >
     Creators discuss adapting stories between formats without losing voice.
   published: false
+  fake: true
 - title: "Lockpicks, Passwords, and Social Engineering"
   description: >
     An overview of physical and digital security from a defensive 
     perspective.
   published: false
+  fake: true
 - title: "Fandom Archaeology: Mailing Lists to Discord"
   description: >
     Tracing the evolution of online community spaces and what was gained 
     or lost.
   published: false
+  fake: true
 - Liquid Nitrogen Ice Cream: Flavor Experiments
   description: >
     A repeatable but unpredictable spectacle. Audience votes on classic 
     vs. ill-advised flavor combinations.
   published: false
+  fake: true
 - title: "Miniature Painting: From Grey Plastic to Glory"
   description: >
     Hands-on techniques for shading, dry brushing, and making tiny armor 
     look heroic.
   published: false
+  fake: true
 - title: "Board Game Design Lab"
   description: >
     Small teams prototype mechanics using paper, dice, and limited time 
     constraints.
   published: false
+  fake: true
 - title: "Privacy in Speculative Worlds"
   description: >
     How surveillance works in cyberpunk, fantasy kingdoms, and space operas.
   published: false
+  fake: true
 - title: "Filk Jam: Bring an Instrument or Just Your Voice"
   description: >
     Collaborative music session spanning parody, earnest ballads, and 
     improbable rhymes.
   published: false
+  fake: true
 - title: "Intro to Esoteric Programming Languages"
   description: >
     A survey of joke languages, minimal languages, and why anyone builds 
     them.
   published: false
+  fake: true
 - title: "Open Source in Space"
   description: >
     What happens to licensing and collaboration when software runs on 
     satellites or Mars rovers?
+  published: false
+  fake: true
 - title: "The Panel About Panels"
   description: >
     Meta-discussion of what makes a convention panel succeed or fail.
+  published: false
+  fake: true
 - title: "Coffee Ritual: Advanced Liturgical Variants"
   description: >
     Exploration of brew methods, beans, and sectarian disagreements.
+  published: false
+  fake: true
 - title: "Building a Better Room Party"
   description: >
     Logistics, theme design, connecting to a hotel TV, doorstops, 
     carpet-protecting film, trash bags, advil, and how to avoid becoming 
     "that room."
+  published: false
+  fake: true
 - title: "Retro Tech Petting Zoo"
   description: >
     Hands-on display of obsolete hardware, from floppy drives to early 
     handhelds.
+  published: false
+  fake: true
 - title: "Writing Hopeful Futures"
   description: >
     Constructing optimistic or resilient speculative worlds without 
     ignoring conflict.
+  published: false
+  fake: true
 - title: "Anime Speed Review: Convince Us in 60 Seconds"
   description: >
     Attendees pitch their favorite series in one minute to win converts.
+  published: false
+  fake: true
+- title: "Morton's Reality Machine"
+  topic: "Action Adventure"
+  room: "Grand Foyer - Gaming"
+  description: >
+    This is a capsule toy vending machine that dispenses destiny. Your 
+    random adventure, designed by the creators of Morton's List, will 
+    send you off into the convention to have strange experiences you 
+    wouldn't have otherwise, with people and things you may have 
+    overlooked.
+  published: false
+  fake: true
