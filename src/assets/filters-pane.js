@@ -380,12 +380,11 @@
   const preset = parseRoutePresets();
   const hasPreset = preset.tags.length > 0 || preset.participants.length > 0 || preset.authors.length > 0;
   if (hasPreset) {
-    allValueButtons.forEach((button) => {
-      button.setAttribute("aria-pressed", "false");
-    });
-
     const applyPresetToGroup = (group, values) => {
       if (!group || !values.length) return;
+      group.valueButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", "false");
+      });
       group.valueButtons.forEach((button) => {
         const rawSlug = group.valueSlugDatasetKey ? button.dataset[group.valueSlugDatasetKey] : "";
         if (!rawSlug) return;
