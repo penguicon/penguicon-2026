@@ -295,10 +295,15 @@ export const submitNetlifyForm = async (
   formName: string,
   fields: Record<string, string>,
   headers?: Record<string, string | undefined>,
-): Promise<{ ok: true } | { ok: false; error: string; status: number }> => {
+): Promise<{ ok: true } | { ok: false; error: string; status: number; attempts: string[] }> => {
   const baseUrls = resolveSiteBaseUrls(headers);
   if (!baseUrls.length) {
-    return { ok: false, error: "Could not resolve site URL for form submission.", status: 500 };
+    return {
+      ok: false,
+      error: "Could not resolve site URL for form submission.",
+      status: 500,
+      attempts: [],
+    };
   }
 
   const formValues = new URLSearchParams({
@@ -308,9 +313,11 @@ export const submitNetlifyForm = async (
 
   let lastError = "Unknown form submission failure.";
   let lastStatus = 500;
+  const attempts: string[] = [];
 
   for (const baseUrl of baseUrls) {
     const targetUrl = `${baseUrl}${formPath.startsWith("/") ? formPath : `/${formPath}`}`;
+    const attemptContext = `[wouldattend] form=${formName} url=${targetUrl}`;
     try {
       const response = await fetch(targetUrl, {
         method: "POST",
@@ -320,11 +327,16 @@ export const submitNetlifyForm = async (
         body: formValues.toString(),
       });
 
-      if (response.ok) return { ok: true };
+      if (response.ok) {
+        console.log(`${attemptContext} status=${response.status} ok=true`);
+        return { ok: true };
+      }
 
       const text = await response.text();
       lastStatus = response.status;
       lastError = text.trim() || `Form submission failed with status ${response.status}.`;
+      attempts.push(`${targetUrl} -> HTTP ${response.status}: ${lastError}`);
+      console.warn(`${attemptContext} status=${response.status} ok=false body=${lastError.slice(0, 240)}`);
     } catch (error) {
       lastStatus = 502;
       if (error instanceof Error) {
@@ -332,6 +344,8 @@ export const submitNetlifyForm = async (
       } else {
         lastError = "Network error during form submission.";
       }
+      attempts.push(`${targetUrl} -> network error: ${lastError}`);
+      console.error(`${attemptContext} ok=false error=${lastError}`);
     }
   }
 
@@ -339,6 +353,7 @@ export const submitNetlifyForm = async (
     ok: false,
     status: lastStatus,
     error: lastError,
+    attempts,
   };
 };
 

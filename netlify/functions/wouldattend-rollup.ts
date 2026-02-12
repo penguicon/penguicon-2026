@@ -155,81 +155,101 @@ const methodFromEvent = (event: HandlerEvent): string => {
 export const runWouldAttendRollup = async (
   headers?: Record<string, string | undefined>,
 ): Promise<RollupRunResult> => {
-  const signingSecret = normalizeString(process.env.WOULDATTEND_HMAC_SECRET).trim();
-  if (!signingSecret) {
+  try {
+    const signingSecret = normalizeString(process.env.WOULDATTEND_HMAC_SECRET).trim();
+    if (!signingSecret) {
+      return {
+        ok: false,
+        statusCode: 500,
+        body: { error: "Server not configured (missing WOULDATTEND_HMAC_SECRET)." },
+      };
+    }
+
+    const eventForm = await getFormId(wouldAttendEventFormName);
+    if (!eventForm.ok) {
+      console.error("[wouldattend-rollup] Missing/invalid event form.", { error: eventForm.error });
+      return {
+        ok: false,
+        statusCode: 500,
+        body: {
+          error: eventForm.error,
+        },
+      };
+    }
+
+    const submissionsResult = await listAllFormSubmissions(eventForm.formId, 250, 100);
+    if (!submissionsResult.ok) {
+      console.error("[wouldattend-rollup] Failed to read event submissions.", { error: submissionsResult.error });
+      return {
+        ok: false,
+        statusCode: 500,
+        body: {
+          error: submissionsResult.error,
+        },
+      };
+    }
+
+    const parsedEvents: ParsedWouldAttendEvent[] = [];
+    submissionsResult.submissions.forEach((submission) => {
+      const parsed = parseEventFromSubmission(submission, signingSecret);
+      if (parsed) parsedEvents.push(parsed);
+    });
+
+    const snapshot = buildSnapshot(parsedEvents, submissionsResult.submissions.length);
+
+    const submitResult = await submitNetlifyForm(
+      wouldAttendSnapshotFormPath,
+      wouldAttendSnapshotFormName,
+      {
+        generated_at: snapshot.generatedAt,
+        snapshot_json: JSON.stringify(snapshot),
+        processed_events: String(snapshot.processedEvents),
+        accepted_events: String(snapshot.acceptedEvents),
+        unique_states: String(snapshot.uniqueStates),
+        version: String(snapshot.version),
+      },
+      headers,
+    );
+
+    if (!submitResult.ok) {
+      console.error("[wouldattend-rollup] Failed to write snapshot.", {
+        status: submitResult.status,
+        error: submitResult.error,
+        attempts: submitResult.attempts,
+      });
+      return {
+        ok: false,
+        statusCode: 500,
+        body: {
+          error: "Failed to write wouldattend snapshot.",
+          details: submitResult.error,
+          attempts: submitResult.attempts,
+        },
+      };
+    }
+
+    return {
+      ok: true,
+      statusCode: 200,
+      body: {
+        generatedAt: snapshot.generatedAt,
+        sessionCount: Object.keys(snapshot.countsBySessionId).length,
+        processedEvents: snapshot.processedEvents,
+        acceptedEvents: snapshot.acceptedEvents,
+        uniqueStates: snapshot.uniqueStates,
+      },
+    };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unexpected rollup error.";
+    console.error("[wouldattend-rollup] Unhandled error.", error);
     return {
       ok: false,
       statusCode: 500,
-      body: { error: "Server not configured (missing WOULDATTEND_HMAC_SECRET)." },
-    };
-  }
-
-  const eventForm = await getFormId(wouldAttendEventFormName);
-  if (!eventForm.ok) {
-    return {
-      ok: false,
-      statusCode: 500,
       body: {
-        error: eventForm.error,
+        error: message,
       },
     };
   }
-
-  const submissionsResult = await listAllFormSubmissions(eventForm.formId, 250, 100);
-  if (!submissionsResult.ok) {
-    return {
-      ok: false,
-      statusCode: 502,
-      body: {
-        error: submissionsResult.error,
-      },
-    };
-  }
-
-  const parsedEvents: ParsedWouldAttendEvent[] = [];
-  submissionsResult.submissions.forEach((submission) => {
-    const parsed = parseEventFromSubmission(submission, signingSecret);
-    if (parsed) parsedEvents.push(parsed);
-  });
-
-  const snapshot = buildSnapshot(parsedEvents, submissionsResult.submissions.length);
-
-  const submitResult = await submitNetlifyForm(
-    wouldAttendSnapshotFormPath,
-    wouldAttendSnapshotFormName,
-    {
-      generated_at: snapshot.generatedAt,
-      snapshot_json: JSON.stringify(snapshot),
-      processed_events: String(snapshot.processedEvents),
-      accepted_events: String(snapshot.acceptedEvents),
-      unique_states: String(snapshot.uniqueStates),
-      version: String(snapshot.version),
-    },
-    headers,
-  );
-
-  if (!submitResult.ok) {
-    return {
-      ok: false,
-      statusCode: 502,
-      body: {
-        error: "Failed to write wouldattend snapshot.",
-        details: submitResult.error,
-      },
-    };
-  }
-
-  return {
-    ok: true,
-    statusCode: 200,
-    body: {
-      generatedAt: snapshot.generatedAt,
-      sessionCount: Object.keys(snapshot.countsBySessionId).length,
-      processedEvents: snapshot.processedEvents,
-      acceptedEvents: snapshot.acceptedEvents,
-      uniqueStates: snapshot.uniqueStates,
-    },
-  };
 };
 
 export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => {

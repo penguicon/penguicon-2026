@@ -1,7 +1,7 @@
 export const wouldAttendRollupSchedule = "*/15 * * * *";
 export const wouldAttendRefreshIntervalMinutes = 15;
 export const wouldAttendBootstrapCacheMs = 60_000;
-export const wouldAttendSiteBaseUrl = "https://2026.penguicon.org";
+export const wouldAttendSiteBaseUrl = "https://penguicon2026.netlify.app";
 
 export const wouldAttendAllowedOrigins: readonly string[] = [
   "https://2026.penguicon.org",

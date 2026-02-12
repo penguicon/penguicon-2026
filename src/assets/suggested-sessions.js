@@ -298,7 +298,19 @@
       }),
     });
 
-    if (!response.ok) return { ok: false };
+    if (!response.ok) {
+      let details = "";
+      try {
+        details = (await response.text()).trim();
+      } catch {
+        details = "";
+      }
+      console.error("[wouldattend] submit failed", {
+        status: response.status,
+        details: details.slice(0, 500),
+      });
+      return { ok: false };
+    }
 
     const payload = await response.json();
     if (!payload || typeof payload !== "object") return { ok: false };
