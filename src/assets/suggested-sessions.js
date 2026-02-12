@@ -352,7 +352,7 @@
         votes[sessionId] = result.voted;
         persistStoredVotes(votes);
         const actionText = result.voted ? "Wouldattend saved." : "Wouldattend removed.";
-        showSubmitAlert(`${actionText} Counts update after scheduled rollups (about every ${currentRefreshIntervalMinutes} minutes on production).`, false);
+        showSubmitAlert(`${actionText} Counts update about every ${currentRefreshIntervalMinutes} minutes.`, false);
       }
 
       button.disabled = false;
