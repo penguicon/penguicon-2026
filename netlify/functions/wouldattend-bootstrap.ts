@@ -15,6 +15,7 @@ import {
   wouldAttendRefreshIntervalMinutes,
 } from "./wouldattend-config";
 import { getFormId, listFormSubmissionsPage, NetlifySubmission } from "./wouldattend-netlify-api";
+import { runWouldAttendRollup } from "./wouldattend-rollup";
 
 type SnapshotPayload = {
   version: number;
@@ -29,7 +30,17 @@ type SnapshotCache = {
   snapshot: SnapshotPayload | null;
 };
 
+type AutoRollupResult = {
+  triggered: boolean;
+  succeeded: boolean;
+};
+
 let snapshotCache: SnapshotCache | null = null;
+let autoRollupInFlight: Promise<boolean> | null = null;
+let lastAutoRollupAttemptMs = 0;
+
+const minuteMs = 60_000;
+const minAutoRollupIntervalMs = 5 * minuteMs;
 
 const safeInteger = (value: unknown, fallback: number): number => {
   const parsed = Number(value);
@@ -43,6 +54,10 @@ const refreshIntervalMinutes = (): number => {
 
 const bootstrapCacheMs = (): number => {
   return wouldAttendBootstrapCacheMs;
+};
+
+const staleSnapshotThresholdMs = (): number => {
+  return Math.max(refreshIntervalMinutes() * 2 * minuteMs, minAutoRollupIntervalMs);
 };
 
 const parseSnapshot = (submission: NetlifySubmission): SnapshotPayload | null => {
@@ -113,8 +128,10 @@ const selectLatestSnapshot = (submissions: NetlifySubmission[]): SnapshotPayload
   return sorted[0];
 };
 
-const loadLatestSnapshot = async (): Promise<{ ok: true; snapshot: SnapshotPayload | null } | { ok: false; error: string }> => {
-  if (snapshotCache && Date.now() < snapshotCache.expiresAtMs) {
+const loadLatestSnapshot = async (
+  forceRefresh = false,
+): Promise<{ ok: true; snapshot: SnapshotPayload | null } | { ok: false; error: string }> => {
+  if (!forceRefresh && snapshotCache && Date.now() < snapshotCache.expiresAtMs) {
     return { ok: true, snapshot: snapshotCache.snapshot };
   }
 
@@ -143,6 +160,61 @@ const loadLatestSnapshot = async (): Promise<{ ok: true; snapshot: SnapshotPaylo
   };
 
   return { ok: true, snapshot };
+};
+
+const snapshotIsStale = (snapshot: SnapshotPayload | null): boolean => {
+  if (!snapshot) return true;
+  const generatedAtMs = new Date(snapshot.generatedAt).getTime();
+  if (!Number.isFinite(generatedAtMs)) return true;
+  const ageMs = Date.now() - generatedAtMs;
+  return ageMs > staleSnapshotThresholdMs();
+};
+
+const canAttemptAutoRollup = (): boolean => {
+  if (autoRollupInFlight) return true;
+  return Date.now() - lastAutoRollupAttemptMs >= minAutoRollupIntervalMs;
+};
+
+const runAutoRollup = async (
+  headers?: Record<string, string | undefined>,
+): Promise<AutoRollupResult> => {
+  if (autoRollupInFlight) {
+    const inFlightSucceeded = await autoRollupInFlight;
+    return {
+      triggered: true,
+      succeeded: inFlightSucceeded,
+    };
+  }
+
+  if (!canAttemptAutoRollup()) {
+    return {
+      triggered: false,
+      succeeded: false,
+    };
+  }
+
+  lastAutoRollupAttemptMs = Date.now();
+
+  // Single-flight rollup prevents burst traffic from spawning overlapping jobs.
+  autoRollupInFlight = (async (): Promise<boolean> => {
+    const rollupResult = await runWouldAttendRollup(headers);
+    if (!rollupResult.ok) {
+      console.error("[wouldattend-bootstrap] Auto-rollup failed.", {
+        statusCode: rollupResult.statusCode,
+        body: rollupResult.body,
+      });
+      return false;
+    }
+    return true;
+  })().finally(() => {
+    autoRollupInFlight = null;
+  });
+
+  const succeeded = await autoRollupInFlight;
+  return {
+    triggered: true,
+    succeeded,
+  };
 };
 
 const parseRequestedSessionIds = (event: HandlerEvent): string[] => {
@@ -188,7 +260,19 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
   }
 
   const sessionIds = parseRequestedSessionIds(event);
-  const snapshotResult = await loadLatestSnapshot();
+  const firstSnapshotResult = await loadLatestSnapshot();
+  const firstSnapshot = firstSnapshotResult.ok ? firstSnapshotResult.snapshot : null;
+
+  const shouldAttemptAutoRollup = !firstSnapshotResult.ok || snapshotIsStale(firstSnapshot);
+  const autoRollupResult = shouldAttemptAutoRollup
+    ? await runAutoRollup(event.headers)
+    : {
+      triggered: false,
+      succeeded: false,
+    };
+  const snapshotResult = autoRollupResult.succeeded
+    ? await loadLatestSnapshot(true)
+    : firstSnapshotResult;
 
   const sessionCounts: Record<string, number> = {};
   sessionIds.forEach((sessionId) => {
@@ -208,6 +292,7 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
     sessionCounts,
     generatedAt: snapshot ? snapshot.generatedAt : null,
     refreshIntervalMinutes: refreshIntervalMinutes(),
+    autoRollupTriggered: autoRollupResult.triggered,
   };
 
   if (!snapshotResult.ok) {
