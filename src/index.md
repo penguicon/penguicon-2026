@@ -18,7 +18,7 @@ Penguicon also has a strong tradition of humor and self-awareness. Panels may be
 
 For newcomers, Penguicon works because there is no single “right” way to attend. Come for the technical content, the creative panels, the games, the social atmosphere, or simply to discover new interests, a new hobby, a new perspective, or a new set of friends. There has usually been too much on the schedule for anyone to attend all of it, and we're proud of the embarrassment of riches! Just make sure you get *some* sleep.
 
-If you enjoy thoughtful conversations, collaborative making, and communities that value both rigor and play, Penguicon is worth your weekend!
+If you enjoy thoughtful conversations, hands-on making, and communities that value both depth and play, Penguicon is worth your weekend!
 
 <iframe width="560" height="315" src="https://www.youtube.com/embed/ulPb9JIgMw4?si=K6QzxLFxsyfSm2I0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
