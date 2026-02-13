@@ -324,7 +324,7 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
     const inBlock = hotelConfirmationNumbers.has(normalized.value.confirmationNumber);
     const message = inBlock
       ? "That confirmation number is in the Penguicon room block."
-      : "That confirmation number is not in the Penguicon room block. Please email hotel@penguicon.org for assistance.";
+      : "That confirmation number is not in the Penguicon room block. Please email conchair26@penguicon.org for assistance.";
 
     return jsonResponse(200, {
       inBlock,

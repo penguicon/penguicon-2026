@@ -8,7 +8,7 @@ permalink: "/hotel/index.html"
 
 This year, Penguicon returns to The Westin Southfield Detroit!
 
-No payment is required up front, simply reserve your room now and pay when you check out! You may need to adjust the dates if you do not intend to stay for all four available nights, so please pay attention when selecting your arrival and departure dates. Reach out to [hotel@penguicon.org](mailto:hotel@penguicon.org) with any questions!
+No payment is required up front, simply reserve your room now and pay when you check out! You may need to adjust the dates if you do not intend to stay for all four available nights, so please pay attention when selecting your arrival and departure dates. Reach out to [conchair26@penguicon.org](mailto:conchair26@penguicon.org) with any questions!
 
 ## Reserve Your Room
 
@@ -60,6 +60,6 @@ If you and another attendee already have reservations and want your rooms next t
 
 ## Looking for a Suite?
 
-Fill out the form below and we’ll be in touch! (FYI on the room party situation [here](/news/regarding-room-parties/)!)
+Fill out the form in the link below, and we’ll be in touch! (FYI on the room party situation [here](/news/regarding-room-parties/)!)
 
 <a class="button" href="https://forms.gle/PBkMjFov3xV8oXHFA">Suite Request Form</a>
