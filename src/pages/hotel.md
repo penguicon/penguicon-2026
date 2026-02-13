@@ -14,6 +14,18 @@ No payment is required up front, simply reserve your room now and pay when you c
 
 <a class="button" href="https://urldefense.proofpoint.com/v2/url?u=https-3A__app.marriott.com_reslink-3Fid-3D1770486678615-26key-3DGRP-26app-3Dresvlink&d=DwMFaQ&c=euGZstcaTDllvimEN8b7jXrwqOf-v5A_CdpgnVfiiMM&r=yKTixzPcaoLuINshgY31m5HpK9MsUEzVHlPTOD_9-L9A2WsJQwP38RgBiMJTb48p&m=TSXhkfSFenwNbuthA3WjXI2OMPjDX4au_eODMoCacXGaLPx6eP7myDafb1cnh0Xl&s=me_xuhQZjUxSUUiD_vQ8Dgk5qN6uQf0lsm1Xnb8gNWg&e=">Reserve Your Room</a>
 
+## Hotel Confirmation Form
+
+Enter the confirmation number from your hotel room reservation email to find out if it's in the Penguicon room block.
+
+<form class="contact__form hotel-confirmation__form" data-hotel-confirmation-form>
+  <div class="contact__field">
+    <input id="hotel-confirmation-number" name="confirmation_number" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" minlength="8" autocomplete="off" required data-hotel-confirmation-input />
+  </div>
+  <button class="button" type="submit" data-hotel-confirmation-submit>Check Confirmation Number</button>
+  <p class="contact__note hotel-confirmation__result contact__field--full" role="status" aria-live="polite" hidden data-hotel-confirmation-result></p>
+</form>
+
 ## Request Adjacent Rooms
 
 If you and another attendee already have reservations and want your rooms next to each other, submit the details below.

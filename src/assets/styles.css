@@ -1901,6 +1901,44 @@ hr,
   font-size: 0.95rem;
 }
 
+.hotel-confirmation__form {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+}
+
+.hotel-confirmation__form button[data-hotel-confirmation-submit] {
+  grid-column: auto;
+  margin-top: 0;
+}
+
+.hotel-confirmation__result {
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 243, 255, 0.2);
+  background: rgba(0, 243, 255, 0.08);
+  color: var(--fg-color);
+}
+
+.hotel-confirmation__result.is-match {
+  border-color: rgba(0, 243, 255, 0.45);
+  background: rgba(0, 243, 255, 0.15);
+}
+
+.hotel-confirmation__result.is-pending {
+  border-color: rgba(0, 243, 255, 0.3);
+  background: rgba(0, 243, 255, 0.1);
+}
+
+.hotel-confirmation__result.is-miss {
+  border-color: rgba(224, 224, 255, 0.3);
+  background: rgba(224, 224, 255, 0.08);
+}
+
+.hotel-confirmation__result.is-error {
+  border-color: rgba(255, 41, 117, 0.55);
+  background: rgba(255, 41, 117, 0.2);
+}
+
 .contact__hidden {
   position: absolute;
   left: -10000px;

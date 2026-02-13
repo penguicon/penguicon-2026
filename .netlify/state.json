@@ -1,7 +1,7 @@
 {
 	"geolocation": {
 		"data": {
-			"city": "Detroit",
+			"city": "Center Line",
 			"country": {
 				"code": "US",
 				"name": "United States"
@@ -11,10 +11,10 @@
 				"name": "Michigan"
 			},
 			"timezone": "America/Detroit",
-			"latitude": 42.3761,
-			"longitude": -83.0775,
-			"postalCode": "48202"
+			"latitude": 42.4805,
+			"longitude": -83.0194,
+			"postalCode": "48015"
 		},
-		"timestamp": 1770383363293
+		"timestamp": 1770949962561
 	}
 }
