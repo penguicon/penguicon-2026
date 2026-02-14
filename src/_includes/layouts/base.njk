@@ -117,6 +117,9 @@
     {% if page.url == "/" %}
     <script src="/assets/home-carousel.js" defer></script>
     {% endif %}
+    {% if page.url == "/gallery/" %}
+    <script src="/assets/gallery-layout.js" defer></script>
+    {% endif %}
   </head>
   <body class="{{ bodyClass | default('') }}">
     <a class="site-skip-link" href="#main">Skip to content</a>

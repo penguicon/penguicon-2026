@@ -66,6 +66,60 @@ const parseImageUrls = (rawJson) => {
 };
 
 /**
+ * @param {string} value
+ * @returns {string}
+ */
+const normalizeImageUrl = (value) => {
+  const trimmed = value.trim();
+  if (!trimmed) return "";
+
+  try {
+    const resolved = new URL(trimmed, window.location.origin);
+    return resolved.pathname;
+  } catch {
+    return trimmed;
+  }
+};
+
+/**
+ * @param {string} value
+ * @returns {string}
+ */
+const slugifyForAnchor = (value) => {
+  return value
+    .toLowerCase()
+    .replace(/^\/+/, "")
+    .replace(/%[0-9a-f]{2}/gi, "-")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+};
+
+/**
+ * @param {string} value
+ * @returns {string}
+ */
+const hashString = (value) => {
+  let hash = 0;
+  for (let index = 0; index < value.length; index += 1) {
+    hash = ((hash << 5) - hash + value.charCodeAt(index)) | 0;
+  }
+  return Math.abs(hash).toString(36);
+};
+
+/**
+ * @param {string} imageUrl
+ * @returns {string}
+ */
+const galleryPhotoAnchorId = (imageUrl) => {
+  const normalized = normalizeImageUrl(imageUrl);
+  if (!normalized) return "";
+
+  const slug = slugifyForAnchor(normalized) || "image";
+  const hash = hashString(normalized);
+  return `gallery-photo-${slug}-${hash}`;
+};
+
+/**
  * @param {number} count
  * @param {number} excludedIndex
  * @returns {number[]}
@@ -307,6 +361,7 @@ const observeViewport = (target, onChange) => {
   if (!imageUrls.length) return;
 
   const pauseStorageKey = "penguicon_home_carousel_paused";
+  const galleryPageUrl = "/gallery/";
   const minAutoDelayMs = 5200;
   const maxAutoDelayMs = 10500;
 
@@ -717,6 +772,18 @@ const observeViewport = (target, onChange) => {
   };
 
   /**
+   * @param {string} imageUrl
+   * @returns {void}
+   */
+  const goToGalleryPage = (imageUrl) => {
+    const anchorId = galleryPhotoAnchorId(imageUrl);
+    const destination = anchorId
+      ? `${galleryPageUrl}#${anchorId}`
+      : galleryPageUrl;
+    window.location.assign(destination);
+  };
+
+  /**
    * @returns {void}
    */
   const updateRunState = () => {
@@ -764,6 +831,19 @@ const observeViewport = (target, onChange) => {
       updateRunState();
     });
   }
+
+  stage.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof HTMLImageElement)) return;
+    if (
+      !target.classList.contains("home-carousel__hero")
+      && !target.classList.contains("home-carousel__single")
+      && !target.classList.contains("home-carousel__pair-image")
+    ) {
+      return;
+    }
+    goToGalleryPage(target.currentSrc || target.src);
+  });
 
   isPausedByUser = readPausePreference();
   syncLiveButton();

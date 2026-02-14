@@ -1,0 +1,12 @@
+---
+layout: layouts/base.njk
+title: "Gallery"
+description: "A full-width Penguicon photo gallery."
+bodyClass: "page-gallery"
+permalink: "/gallery/index.html"
+---
+<section class="gallery" data-gallery>
+  <p class="gallery__status" data-gallery-status aria-live="polite">Loading gallery photos...</p>
+  <div class="gallery__rows" data-gallery-rows></div>
+  <script type="application/json" data-gallery-images>{{ carouselImageEntries | safeJson | safe }}</script>
+</section>

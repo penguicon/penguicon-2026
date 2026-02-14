@@ -477,6 +477,12 @@ a:focus::after {
   isolation: isolate;
 }
 
+.home-carousel__hero,
+.home-carousel__single,
+.home-carousel__pair-image {
+  cursor: pointer;
+}
+
 .home-carousel::after {
   content: "";
   position: absolute;
@@ -2268,6 +2274,125 @@ hr,
 
 .page-news [data-expand-target].is-collapsed .news-article__title-date {
   display: inline-block;
+}
+
+.page-gallery .page-shell {
+  margin-top: 0;
+  display: block;
+}
+
+.page-gallery .page-shell__tracks,
+.page-gallery .page-shell__news,
+.page-gallery .page-shell__filters {
+  display: none !important;
+}
+
+.page-gallery .site-main__content.wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.page-gallery .gallery {
+  width: 100vw;
+  margin: 0 calc(50% - 50vw);
+  padding: 0;
+}
+
+.page-gallery .gallery__status {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--muted-color);
+}
+
+.page-gallery .gallery__rows {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.page-gallery .gallery__window {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.page-gallery .gallery__spacer {
+  width: 100%;
+  height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.page-gallery .gallery__sentinel {
+  width: 100%;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+}
+
+.page-gallery .gallery__row {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  overflow: hidden;
+  content-visibility: auto;
+  contain: layout paint;
+  contain-intrinsic-size: 260px;
+}
+
+.page-gallery .gallery__item {
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+.page-gallery .gallery__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+body.gallery-lightbox-open {
+  overflow: hidden;
+}
+
+.page-gallery .gallery-lightbox {
+  --gallery-lightbox-padding: clamp(0.2rem, 0.7vw, 0.55rem);
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  margin: 0;
+  padding: var(--gallery-lightbox-padding);
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: zoom-out;
+}
+
+.page-gallery .gallery-lightbox[hidden] {
+  display: none;
+}
+
+.page-gallery .gallery-lightbox__image {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - (2 * var(--gallery-lightbox-padding)));
+  max-height: calc(100vh - (2 * var(--gallery-lightbox-padding)));
+  object-fit: contain;
+  cursor: default;
 }
 
 .site-footer {
