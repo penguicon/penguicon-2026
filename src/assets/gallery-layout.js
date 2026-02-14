@@ -680,8 +680,6 @@ const createRowElement = (row, containerWidth, useNetlifyThumbnails) => {
   let anchorRowIndexMap = new Map();
   /** @type {number | null} */
   let pendingLayoutFrame = null;
-  /** @type {number | null} */
-  let pendingWindowFrame = null;
   /** @type {IntersectionObserver | null} */
   let sentinelObserver = null;
   let materializedRowCount = 0;
@@ -813,23 +811,8 @@ const createRowElement = (row, containerWidth, useNetlifyThumbnails) => {
     const materializedHeight = materializedRowHeight();
     const fullHeight = totalRowHeight();
 
-    const viewportHeight = window.innerHeight || 0;
-    const overscanPx = Math.max(MIN_VIRTUAL_OVERSCAN_PX, viewportHeight * VIRTUAL_OVERSCAN_MULTIPLIER);
-    const containerTopInViewport = rowContainer.getBoundingClientRect().top;
-    const viewportTopInContainer = Math.max(0, -containerTopInViewport);
-    const viewportBottomInContainer = viewportTopInContainer + viewportHeight;
-
-    const startOffset = Math.max(0, viewportTopInContainer - overscanPx);
-    const endOffset = Math.min(materializedHeight, viewportBottomInContainer + overscanPx);
-
-    let nextStart = findRowStartByOffset(rowPrefixHeights, materializedRowCount, startOffset);
-    let nextEnd = findRowEndByOffset(rowPrefixHeights, materializedRowCount, nextStart, endOffset);
-
-    const hashTargetRowIndex = pendingHashTargetRowIndex();
-    if (typeof hashTargetRowIndex === "number") {
-      nextStart = Math.max(0, hashTargetRowIndex - 1);
-      nextEnd = Math.min(materializedRowCount, hashTargetRowIndex + 2);
-    }
+    const nextStart = 0;
+    const nextEnd = materializedRowCount;
 
     const topHeight = sumHeightsBetween(rowPrefixHeights, 0, nextStart);
     const tailHeight = sumHeightsBetween(rowPrefixHeights, nextEnd, materializedRowCount);
@@ -859,17 +842,6 @@ const createRowElement = (row, containerWidth, useNetlifyThumbnails) => {
     renderedWindowStart = nextStart;
     renderedWindowEnd = nextEnd;
     renderedWindowMaterializedCount = materializedRowCount;
-  };
-
-  /**
-   * @returns {void}
-   */
-  const queueWindowUpdate = () => {
-    if (pendingWindowFrame !== null) return;
-    pendingWindowFrame = window.requestAnimationFrame(() => {
-      pendingWindowFrame = null;
-      updateVirtualWindow();
-    });
   };
 
   /**
@@ -1117,8 +1089,6 @@ const createRowElement = (row, containerWidth, useNetlifyThumbnails) => {
     if (event.key !== "Escape") return;
     closeLightbox();
   });
-
-  window.addEventListener("scroll", queueWindowUpdate, { passive: true });
 
   if (typeof ResizeObserver === "function") {
     const observer = new ResizeObserver(() => {
