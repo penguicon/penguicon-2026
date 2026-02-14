@@ -131,6 +131,8 @@
   const submitEndpoint = "/.netlify/functions/wouldattend-submit";
   const storageKey = "penguicon.wouldattend.v1";
   const defaultRefreshIntervalMinutes = 15;
+  const wouldAttendCookieName = "wouldattend_id";
+  const wouldAttendCookieMaxAgeSeconds = 60 * 60 * 24 * 365;
 
   const toStringValue = (value) => {
     if (value == null) return "";
@@ -177,6 +179,61 @@
     }
   };
 
+  const parseCookies = () => {
+    const result = {};
+    if (typeof document === "undefined") return result;
+    const rawCookie = toStringValue(document.cookie);
+    if (!rawCookie) return result;
+
+    rawCookie.split(";").forEach((pair) => {
+      const equalsIndex = pair.indexOf("=");
+      if (equalsIndex <= 0) return;
+      const rawName = pair.slice(0, equalsIndex).trim();
+      const rawValue = pair.slice(equalsIndex + 1).trim();
+      if (!rawName) return;
+      try {
+        result[rawName] = decodeURIComponent(rawValue);
+      } catch {
+        result[rawName] = rawValue;
+      }
+    });
+
+    return result;
+  };
+
+  const isValidWouldAttendCookieValue = (value) => {
+    return /^[a-f0-9]{32}$/i.test(toStringValue(value));
+  };
+
+  const hasWouldAttendCookie = () => {
+    const cookies = parseCookies();
+    const cookieValue = cookies[wouldAttendCookieName];
+    return isValidWouldAttendCookieValue(cookieValue);
+  };
+
+  const generateVoterId = () => {
+    if (typeof window === "undefined" || !window.crypto || typeof window.crypto.getRandomValues !== "function") {
+      return "";
+    }
+    const bytes = new Uint8Array(16);
+    window.crypto.getRandomValues(bytes);
+    return Array.from(bytes)
+      .map((byte) => byte.toString(16).padStart(2, "0"))
+      .join("");
+  };
+
+  const setWouldAttendCookie = () => {
+    if (typeof document === "undefined") return false;
+    const voterId = generateVoterId();
+    if (!isValidWouldAttendCookieValue(voterId)) return false;
+    const useSecure = typeof window !== "undefined"
+      && window.location
+      && window.location.protocol === "https:";
+    const securePart = useSecure ? "; Secure" : "";
+    document.cookie = `${wouldAttendCookieName}=${encodeURIComponent(voterId)}; Path=/; Max-Age=${wouldAttendCookieMaxAgeSeconds}; SameSite=Lax${securePart}`;
+    return hasWouldAttendCookie();
+  };
+
   const getSubmitAlert = () => {
     const existing = document.querySelector("[data-wouldattend-submit-alert]");
     if (existing instanceof HTMLElement) return existing;
@@ -191,8 +248,58 @@
     return alert;
   };
 
+  const getCookieConsentToast = () => {
+    const existing = document.querySelector("[data-wouldattend-cookie-toast]");
+    if (existing instanceof HTMLElement) return existing;
+
+    const toast = document.createElement("section");
+    toast.className = "wouldattend-cookie-toast";
+    toast.setAttribute("data-wouldattend-cookie-toast", "");
+    toast.setAttribute("role", "alertdialog");
+    toast.setAttribute("aria-modal", "true");
+    toast.setAttribute("aria-label", "Wouldattend cookie consent");
+    toast.hidden = true;
+
+    const closeButton = document.createElement("button");
+    closeButton.type = "button";
+    closeButton.className = "wouldattend-cookie-toast__close";
+    closeButton.setAttribute("data-wouldattend-cookie-close", "");
+    closeButton.setAttribute("aria-label", "Close");
+    closeButton.textContent = "x";
+
+    const message = document.createElement("p");
+    message.className = "wouldattend-cookie-toast__message";
+    message.id = "wouldattend-cookie-toast-message";
+    message.textContent = "Upvoting makes it necessary to set a cookie.";
+    toast.setAttribute("aria-describedby", message.id);
+
+    const actions = document.createElement("div");
+    actions.className = "wouldattend-cookie-toast__actions";
+
+    const acceptButton = document.createElement("button");
+    acceptButton.type = "button";
+    acceptButton.className = "button";
+    acceptButton.setAttribute("data-wouldattend-cookie-accept", "");
+    acceptButton.textContent = "Accept";
+
+    const denyButton = document.createElement("button");
+    denyButton.type = "button";
+    denyButton.className = "button";
+    denyButton.setAttribute("data-wouldattend-cookie-deny", "");
+    denyButton.textContent = "Deny";
+
+    actions.appendChild(acceptButton);
+    actions.appendChild(denyButton);
+    toast.appendChild(closeButton);
+    toast.appendChild(message);
+    toast.appendChild(actions);
+    document.body.appendChild(toast);
+    return toast;
+  };
+
   const submitAlert = getSubmitAlert();
   let submitAlertTimerId = 0;
+  let cookieConsentPromise = null;
 
   const showSubmitAlert = (message, isError) => {
     if (!(submitAlert instanceof HTMLElement)) return;
@@ -208,6 +315,103 @@
       submitAlert.classList.remove("is-visible");
       submitAlert.hidden = true;
     }, 5000);
+  };
+
+  const requestCookieConsent = () => {
+    if (hasWouldAttendCookie()) return Promise.resolve(true);
+    if (cookieConsentPromise) return cookieConsentPromise;
+
+    const toast = getCookieConsentToast();
+    if (!(toast instanceof HTMLElement)) return Promise.resolve(false);
+    const acceptButton = toast.querySelector("[data-wouldattend-cookie-accept]");
+    const denyButton = toast.querySelector("[data-wouldattend-cookie-deny]");
+    const closeButton = toast.querySelector("[data-wouldattend-cookie-close]");
+
+    if (
+      !(acceptButton instanceof HTMLButtonElement)
+      || !(denyButton instanceof HTMLButtonElement)
+      || !(closeButton instanceof HTMLButtonElement)
+    ) {
+      return Promise.resolve(false);
+    }
+
+    const previouslyFocusedElement = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+
+    cookieConsentPromise = new Promise((resolve) => {
+      let settled = false;
+      const cleanup = () => {
+        acceptButton.removeEventListener("click", handleAccept);
+        denyButton.removeEventListener("click", handleReject);
+        closeButton.removeEventListener("click", handleReject);
+        document.removeEventListener("keydown", handleKeydown);
+      };
+      const hideToast = () => {
+        toast.classList.remove("is-visible");
+        toast.hidden = true;
+      };
+      const restoreFocus = () => {
+        if (!(previouslyFocusedElement instanceof HTMLElement)) return;
+        if (!previouslyFocusedElement.isConnected) return;
+        previouslyFocusedElement.focus();
+      };
+      const settle = (accepted) => {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        hideToast();
+        restoreFocus();
+        resolve(accepted);
+      };
+      const handleAccept = () => {
+        settle(setWouldAttendCookie());
+      };
+      const handleReject = () => {
+        settle(false);
+      };
+      const handleKeydown = (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          settle(false);
+          return;
+        }
+        if (event.key !== "Tab") return;
+
+        const focusable = [closeButton, acceptButton, denyButton].filter((element) => !element.disabled);
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const activeElement = document.activeElement;
+
+        if (event.shiftKey) {
+          if (activeElement === first || !toast.contains(activeElement)) {
+            event.preventDefault();
+            last.focus();
+          }
+          return;
+        }
+
+        if (activeElement === last || !toast.contains(activeElement)) {
+          event.preventDefault();
+          first.focus();
+        }
+      };
+
+      acceptButton.addEventListener("click", handleAccept);
+      denyButton.addEventListener("click", handleReject);
+      closeButton.addEventListener("click", handleReject);
+      document.addEventListener("keydown", handleKeydown);
+
+      toast.hidden = false;
+      toast.classList.add("is-visible");
+      acceptButton.focus();
+    }).finally(() => {
+      cookieConsentPromise = null;
+    });
+
+    return cookieConsentPromise;
   };
 
   const buttonBySessionId = new Map();
@@ -323,40 +527,64 @@
     let pending = false;
     button.addEventListener("click", async () => {
       if (pending) return;
+      pending = true;
       const previouslyVoted = button.getAttribute("aria-pressed") === "true";
       const nextVoted = !previouslyVoted;
+
+      if (nextVoted && !hasWouldAttendCookie()) {
+        const consentAccepted = await requestCookieConsent();
+        if (!consentAccepted) {
+          pending = false;
+          return;
+        }
+        if (!hasWouldAttendCookie()) {
+          showSubmitAlert("Could not set cookie. Please allow cookies and try again.", true);
+          pending = false;
+          return;
+        }
+      }
+
+      button.disabled = true;
+
       const currentCount = Number(counts[sessionId] || 0);
       const optimisticCount = nextVoted
         ? currentCount + 1
         : Math.max(0, currentCount - 1);
 
-      pending = true;
-      button.disabled = true;
+      try {
+        setVotedState(sessionId, nextVoted);
+        setCount(sessionId, optimisticCount);
+        counts[sessionId] = optimisticCount;
+        votes[sessionId] = nextVoted;
+        persistStoredVotes(votes);
 
-      setVotedState(sessionId, nextVoted);
-      setCount(sessionId, optimisticCount);
-      counts[sessionId] = optimisticCount;
-      votes[sessionId] = nextVoted;
-      persistStoredVotes(votes);
-
-      const result = await submitVote(sessionId, nextVoted);
-      if (!result.ok) {
+        const result = await submitVote(sessionId, nextVoted);
+        if (!result.ok) {
+          setVotedState(sessionId, previouslyVoted);
+          setCount(sessionId, currentCount);
+          counts[sessionId] = currentCount;
+          votes[sessionId] = previouslyVoted;
+          persistStoredVotes(votes);
+          showSubmitAlert("Could not save your wouldattend. Please try again.", true);
+        } else {
+          setVotedState(sessionId, result.voted);
+          votes[sessionId] = result.voted;
+          persistStoredVotes(votes);
+          const actionText = result.voted ? "Wouldattend saved." : "Wouldattend removed.";
+          showSubmitAlert(`${actionText} Counts update about every ${currentRefreshIntervalMinutes} minutes.`, false);
+        }
+      } catch (error) {
         setVotedState(sessionId, previouslyVoted);
         setCount(sessionId, currentCount);
         counts[sessionId] = currentCount;
         votes[sessionId] = previouslyVoted;
         persistStoredVotes(votes);
         showSubmitAlert("Could not save your wouldattend. Please try again.", true);
-      } else {
-        setVotedState(sessionId, result.voted);
-        votes[sessionId] = result.voted;
-        persistStoredVotes(votes);
-        const actionText = result.voted ? "Wouldattend saved." : "Wouldattend removed.";
-        showSubmitAlert(`${actionText} Counts update about every ${currentRefreshIntervalMinutes} minutes.`, false);
+        console.error("[wouldattend] submit threw", error);
+      } finally {
+        button.disabled = false;
+        pending = false;
       }
-
-      button.disabled = false;
-      pending = false;
     });
   });
 

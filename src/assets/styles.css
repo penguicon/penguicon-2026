@@ -1257,6 +1257,80 @@ h3:focus-within .heading-anchor {
   border-color: rgba(255, 41, 117, 0.64);
 }
 
+.page-suggested-sessions .wouldattend-cookie-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(0.85rem + env(safe-area-inset-bottom));
+  z-index: 45;
+  width: fit-content;
+  max-width: min(92vw, 36rem);
+  margin: 0;
+  padding: 1rem 1.15rem 1.05rem;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 243, 255, 0.55);
+  background: rgba(10, 14, 28, 0.98);
+  color: var(--fg-color);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, calc(100% + 0.85rem));
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.page-suggested-sessions .wouldattend-cookie-toast.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.page-suggested-sessions .wouldattend-cookie-toast__close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--muted-color);
+  font-family: var(--font-human);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.page-suggested-sessions .wouldattend-cookie-toast__close:hover,
+.page-suggested-sessions .wouldattend-cookie-toast__close:focus-visible {
+  color: var(--fg-color);
+}
+
+.page-suggested-sessions .wouldattend-cookie-toast__message {
+  margin: 0 2.4rem 0.85rem 0;
+  font-size: 0.9rem;
+}
+
+.page-suggested-sessions .wouldattend-cookie-toast__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.55rem;
+}
+
+.page-suggested-sessions .wouldattend-cookie-toast__actions .button {
+  width: 100%;
+  padding-inline: 1rem;
+  font-size: 0.72rem;
+}
+
+.page-suggested-sessions .wouldattend-cookie-toast__close:focus-visible,
+.page-suggested-sessions .wouldattend-cookie-toast__actions .button:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
 .page-suggested-sessions [data-suggested-session-select][aria-pressed="true"] {
   border-color: rgba(0, 243, 255, 0.8);
   box-shadow: 0 0 14px rgba(0, 243, 255, 0.48);
@@ -1319,6 +1393,35 @@ h3:focus-within .heading-anchor {
 
   .page-suggested-sessions .wouldattend-submit-alert.is-visible {
     transform: translate(0, 0);
+  }
+
+  .page-suggested-sessions .wouldattend-cookie-toast {
+    left: auto;
+    right: 1rem;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    width: fit-content;
+    max-width: min(30rem, calc(100vw - 2rem));
+    transform: translate(0, calc(100% + 1rem));
+  }
+
+  .page-suggested-sessions .wouldattend-cookie-toast.is-visible {
+    transform: translate(0, 0);
+  }
+
+  .page-suggested-sessions .wouldattend-cookie-toast__actions {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .page-suggested-sessions .wouldattend-cookie-toast__actions .button {
+    width: auto;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-suggested-sessions .wouldattend-cookie-toast {
+    transition: none;
   }
 }
 
