@@ -108,8 +108,9 @@
     <link rel="manifest" href="/assets/images/favicons/site.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    {% set assetVersion = "20260214-gallery-nocrop-1" %}
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Source+Sans+3:wght@400;500;600&display=swap" />
-    <link rel="stylesheet" href="/assets/styles.css" />
+    <link rel="stylesheet" href="/assets/styles.css?v={{ assetVersion }}" />
     {% if page.url == "/donate/" %}
     <script async src="https://widgets.givebutter.com/latest.umd.cjs?acct=DfO6Ax0dVMPkcWIA"></script>
     {% endif %}
@@ -118,7 +119,7 @@
     <script src="/assets/home-carousel.js" defer></script>
     {% endif %}
     {% if page.url == "/gallery/" %}
-    <script src="/assets/gallery-layout.js" defer></script>
+    <script src="/assets/gallery-layout.js?v={{ assetVersion }}" defer></script>
     {% endif %}
   </head>
   <body class="{{ bodyClass | default('') }}">

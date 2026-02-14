@@ -579,6 +579,8 @@ const createRowElement = (row, containerWidth, useNetlifyThumbnails) => {
     imageElement.alt = "";
     imageElement.decoding = "async";
     imageElement.dataset.galleryFullSrc = image.src;
+    imageElement.style.objectFit = "contain";
+    imageElement.style.objectPosition = "center";
 
     const globalImageIndex = row.imageStart + index;
     imageElement.loading = globalImageIndex < EAGER_IMAGE_COUNT
@@ -635,7 +637,7 @@ const createRowElement = (row, containerWidth, useNetlifyThumbnails) => {
     return;
   }
 
-  const useNetlifyThumbnails = supportsNetlifyImageCdn();
+  const useNetlifyThumbnails = false;
 
   const lightbox = document.createElement("div");
   lightbox.className = "gallery-lightbox";
