@@ -452,7 +452,7 @@ const netlifyThumbnailUrl = (src, width) => {
   const params = new URLSearchParams();
   params.set("url", normalizedSrc);
   params.set("w", `${Math.max(1, Math.round(width))}`);
-  params.set("fit", "cover");
+  params.set("fit", "inside");
   params.set("q", "70");
   params.set("fm", "webp");
   return `/.netlify/images?${params.toString()}`;

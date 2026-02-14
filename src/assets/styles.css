@@ -2359,7 +2359,7 @@ hr,
   margin: 0;
   padding: 0;
   border: 0;
-  object-fit: cover;
+  object-fit: contain;
   cursor: zoom-in;
 }
 
