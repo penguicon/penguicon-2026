@@ -446,7 +446,6 @@
   const votes = parseStoredVotes();
   buttonBySessionId.forEach((_button, sessionId) => {
     setVotedState(sessionId, votes[sessionId] === true);
-    setCount(sessionId, 0);
   });
 
   const sessionIds = Array.from(buttonBySessionId.keys());
@@ -478,8 +477,9 @@
       if (payloadCounts) {
         sessionIds.forEach((sessionId) => {
           const count = Number(payloadCounts[sessionId]);
-          if (!Number.isFinite(count)) return;
-          const normalizedCount = Math.max(0, Math.floor(count));
+          const normalizedCount = Number.isFinite(count)
+            ? Math.max(0, Math.floor(count))
+            : 0;
           counts[sessionId] = normalizedCount;
           setCount(sessionId, normalizedCount);
         });
