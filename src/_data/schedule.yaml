@@ -792,22 +792,20 @@
 - title: "Knitting 101"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Kelly Vanderwell
   tags:
-    - DIY
+    - diy
   description: >
     Learn how to take 2 sticks and some string and make a dish cloth!
   published: false
 - title: "Crochet 101"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Kelly Vanderwell
   tags:
-    - DIY
+    - diy
   description: >
     Learn to take a hook and some string and make dish cloths!
   published: false
@@ -827,13 +825,12 @@
 - title: "Making Games with OpenSouce Tools"
   datetime: ""
   room: ""
-  AV: "yes"
   programparticipants:
     - James Brown
   tags:
-    - DIY
-    - Gaming
-    - Technology
+    - diy
+    - gaming
+    - technology
   description: >
     GODOT is a powerful and opensource game engine that you can use to make
     your own video games. The engine is easy to learn with lost get tutorial
@@ -845,7 +842,6 @@
 - title: "Mead: It's Not Just For Vikings Anymore"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Michael Cieslak
   tags:
@@ -859,7 +855,6 @@
 - title: "Fitness Yoga"
   datetime: ""
   room: ""
-  AV: "yes"
   programparticipants:
     - William Bowen
   tags:
@@ -875,11 +870,10 @@
 - title: "Becoming a Technorganic Combiner: Bringing AI, Fitness, and Cyber Hygiene Together"
   datetime: ""
   room: ""
-  AV: "yes"
   programparticipants:
     - William Bowen
   tags:
-    - DIY
+    - diy
   description: >
     This presentation bridges the worlds of technology, fitness, and cyber
     hygiene to help professionals thrive in an increasingly digital world.
@@ -898,11 +892,10 @@
 - title: "Fundamental AI Prompts for Cybersecurity and Leveraging AI For SOC Analyst"
   datetime: ""
   room: ""
-  AV: "yes"
   programparticipants:
     - William Bowen
   tags:
-    - Technology
+    - technology
   description: >
     The presentation "Fundamental AI Prompts for Cybersecurity and
     Leveraging AI for SOC Analysts" explores how artificial intelligence can
@@ -920,12 +913,11 @@
 - title: "How To Stay Human in the Time of AI"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Christine Daigle
     - Christian Klaver
   tags:
-    - Writing
+    - writing
   description: >
     With AI books flooding the market, how do we, as creators, stand out and
     connect with our audience. The panel will discuss tips and strategies to
@@ -934,11 +926,10 @@
 - title: "What shark movies teach writers about genre expectations"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Jennifer Blackstream
   tags:
-    - Writing
+    - writing
   description: >
     Shark movies have a lot to teach about how writers need to set and meet
     reader expectations in their genre.
@@ -946,11 +937,10 @@
 - title: "Why horror?"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Jennifer Blackstream
   tags:
-    - Writing
+    - writing
   description: >
     A discussion of what draws people, especially young people, to the
     horror genre. Why some people are drawn to horror at a very young age.
@@ -958,11 +948,10 @@
 - title: "Modular Synthesizers: The Lego of Electronic Instruments"
   datetime: ""
   room: ""
-  AV: "yes"
   programparticipants:
     - Jon King
   tags:
-    - Technology
+    - technology
   description: >
     A presentation on what modular synthesizers are and why they're so cool!
     Will also include a demonstration of building a sound with modular synth
@@ -975,7 +964,7 @@
   programparticipants:
     - Chris Bell
   tags:
-    - Writing
+    - writing
   description: >
     Q&A with Detroit area small press Atthis Arts managing editor Chris
     Bell. Ask anything about the business of publishing: including
@@ -990,7 +979,7 @@
   programparticipants:
     - Ken MacGregor
   tags:
-    - Writing
+    - writing
   description: >
     In fiction (you can't really do this in nonfiction without getting
     arrested), you should be mean as hell to your characters. This is
@@ -1066,11 +1055,10 @@
 - title: "Round and Round the Kumihimo Merry-Go-Round: Exploring the Math, Motion, and Patterns of Circular Weaving"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Aurora "Rory" VanderMolen
   tags:
-    - DIY
+    - diy
   description: >
     Come join us on the Kumihimo merry-go-round, where we will discover how
     math, geometry, and rhythm spin together to create art. In this
@@ -1099,11 +1087,10 @@
 - title: "Old Nerds Drinking LIVE"
   datetime: ""
   room: ""
-  AV: "yes"
   programparticipants:
     - John Patrick
   tags:
-    - After Dark
+    - after dark
   description: >
     Guess whose back? The Old Nerds Drinking Podcast is back for it's second
     Penguicon Live show. Join myself, JohnPatrickMCP, and whoever else we
@@ -1114,12 +1101,11 @@
 - title: "Beginners Guide to Practical Podcasting"
   datetime: ""
   room: ""
-  AV: "yes"
   programparticipants:
     - John Patrick
   tags:
-    - DIY
-    - Technology
+    - diy
+    - technology
   description: >
     Twenty years after the term "Podcast" was first coined. Podcasting was a
     way to share information and connect with people around the world. It
@@ -1133,13 +1119,12 @@
 - title: "Is Fandom a Religion"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - John Patrick
   tags:
-    - Hack Your Brain
-    - Speculative Fiction
-    - Religion
+    - hack your brain
+    - speculative fiction
+    - religion
   description: >
     In the new millennium there has been a struggle amongst younger people
     to find meaning and satisfaction in a world that is increasingly
@@ -1151,12 +1136,11 @@
 - title: "Introduction to Miniature Painting"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - John Patrick
   tags:
-    - DIY
-    - Gaming
+    - diy
+    - gaming
   description: >
     As gaming is pushing into the mainstream, having painted miniatures to
     go along with your RPG or Board Game can be a great way to make your
@@ -1168,11 +1152,10 @@
 - title: "The World of Solo Gaming"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - John Patrick
   tags:
-    - Gaming
+    - gaming
   description: >
     The greatest enemy of the gaming hobby has always been scheduling.
     Trying to find people to play with, or against, who are free at the same
@@ -1184,7 +1167,6 @@
 - title: "Ask A Baker"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Erika Wagner
   tags:
@@ -1197,11 +1179,10 @@
 - title: "Dungeon Master Secret Society"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Erika Wagner
   tags:
-    - Gaming
+    - gaming
   description: >
     DMs, GMs, Storytellers, Keepers, Facilitators, we are siblings behind
     the screen, the masters of the maps, the dealers of the dice! Gather to
@@ -1212,12 +1193,11 @@
 - title: "Boots on the Ground: Writing About Real World Locations"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - A. Carina Spears
   tags:
     - Food
-    - Writing
+    - writing
   description: >
     You research, you read up on them, you look up maps, but how different
     would your books be if you visited real world sites in person instead of
@@ -1228,7 +1208,6 @@
 - title: "Black Butler Tea Party"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - A. Carina Spears
   tags:
@@ -1241,11 +1220,10 @@
 - title: "Cope or Nope: How to Adult Like a Real Grown Up"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Beth Bondono
   tags:
-    - Hack Your Brain
+    - hack your brain
   description: >
     It's hard to manage all the things that are part and parcel of adult
     living. Dishes, laundry, cooking, and more can all sometimes feel
@@ -1256,7 +1234,6 @@
 - title: "Everything You Wanted to Know About Coffee But Were Too Afraid to Ask"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Beth Bondono
   tags:
@@ -1269,11 +1246,10 @@
 - title: "A Family Friendly Chemical Magic Show"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Shawn Hitchcock
   tags:
-    - Science
+    - science
   description: >
     This would be a kid-friendly, family friendly series of chemistry
     demonstrations with prizes that would be an hour long.
@@ -1281,12 +1257,11 @@
 - title: "Creature Eyeballs"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Gnora Ford-Lepthien
   tags:
-    - Cosplay
-    - DIY
+    - cosplay
+    - diy
   description: >
     Learn how to make various types of eyes for costumes and props.
     Materials will be provided to make an eye.
@@ -1294,11 +1269,10 @@
 - title: "Doctor Who BoF"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Gnora Ford-Lepthien
   tags:
-    - Speculative Fiction
+    - speculative fiction
   description: >
     Gather together with fellow Whovians to discuss your favourite monsters,
     your least favourite stories, and the current state of the show!
@@ -1306,11 +1280,10 @@
 - title: "Running LARPs for Fun and Profit!*"
   datetime: ""
   room: ""
-  AV: "no"
   programparticipants:
     - Gnora Ford-Lepthien
   tags:
-    - Gaming
+    - gaming
   description: >
     Have you ever wanted to run your own Live Action Role Playing game?
     Learn the ins and outs of running LARPs for your friends or at
@@ -1326,7 +1299,7 @@
     - Evan Dicken
     - Christine Daigle
   tags:
-    - Writing
+    - writing
   description: >
     We're surrounded by distractions and it's easier than ever to
     procrastinate your writing. How do professionals make sure they keep
@@ -1342,7 +1315,7 @@
     - Tracy Barnett
     - Evan Dicken
   tags:
-    - Writing
+    - writing
   description: >
     How do you get a job in an industry that doesn't have a "Help Wanted"
     sign for writers? Whether you're looking to script branching dialogue
@@ -1358,7 +1331,7 @@
   programparticipants:
     - Storm Humbert
   tags:
-    - Writing
+    - writing
   description: >
     Making sure our magic (or advanced tech) serves our purpose" This
     workshop with Storm Humbert will discuss magic system design theory and
@@ -1372,7 +1345,7 @@
   programparticipants:
     - Katie Spina
   tags:
-    - Writing
+    - writing
   description: >
     So you're inspired to write a dystopia but not sure where to start. This
     workshop walks you through the rules of a dystopia and the multiple
@@ -1386,7 +1359,7 @@
   programparticipants:
     - Leslie Gulvas
   tags:
-    - Writing
+    - writing
   description: >
     Our written voice gives us a connection to our readers. It is important
     to be truthful to the readers. Through our characters and the situations
@@ -1408,7 +1381,7 @@
     - Tracy Barnett
     - Sarah Hans
   tags:
-    - Writing
+    - writing
   description: >
     Self-published authors discuss why they chose the self-published route
     and detail just how they went about publishing their own books.
@@ -1424,7 +1397,7 @@
     - Llewella Forgie
     - Matt Betts
   tags:
-    - Writing
+    - writing
   description: >
     Outlining your novel can speed your writing and help you get to the
     finish line. Authors explore different ways to write an outline for your
@@ -1440,7 +1413,7 @@
     - Sarah Hans
     - Matt Betts
   tags:
-    - Writing
+    - writing
   description: >
     Horror authors discuss why readers love the horror genre, why they write
     it, and what modern classics you should check out.
@@ -1452,7 +1425,7 @@
   programparticipants:
     - Storm Humbert
   tags:
-    - Writing
+    - writing
   description: >
     This workshop with Storm Humber will focus on breaking down what it
     means to have a prose style (spoiler, everyone does) and how we go about
@@ -1466,7 +1439,7 @@
   programparticipants:
     - Llewella Forgie
   tags:
-    - Writing
+    - writing
   description: >
     This is an interactive workshop where Llewella will help you reach an
     understanding of how authors use the setting of their story to do more.
@@ -1484,8 +1457,8 @@
     - Jarod K. Anderson
     - Christine Daigle
   tags:
-    - Writing
-    - Speculative Fiction
+    - writing
+    - speculative fiction
   description: >
     We'll talk about navigating book contracts for authors and poets
     publishing with traditional and small presses. We'll examine pitfalls
@@ -1516,7 +1489,7 @@
     - Leslie Gulvas
     - Jennifer Blackstream
   tags:
-    - Writing
+    - writing
   description: >
     Tropes and stereotypes in your books can be upsetting to readers if
     they're not carefully handled. Authors discuss how to avoid using
@@ -1534,7 +1507,7 @@
     - Paul Michael Peters
     - Storm Humbert
   tags:
-    - Writing
+    - writing
   description: >
     Short story writers discuss how ideas can be turned into short stories
     that sell for cold, hard cash.
@@ -1550,8 +1523,8 @@
     - Evan Dicken
     - Katie Spina
   tags:
-    - Writing
-    - Speculative Fiction
+    - writing
+    - speculative fiction
   description: >
     Science fiction novels used to be short, what we'd now call novellas or
     even novellettes. Hard science was prioritized, with characters like
@@ -1571,7 +1544,7 @@
     - Ryan Rose
     - David Weber
   tags:
-    - Writing
+    - writing
   description: >
     The PenguiCon 2026 Author Guests of Honor will answer your questions
     about their work and careers.
@@ -1587,7 +1560,7 @@
     - Paul Michael Peters
     - Stephanie Loree
   tags:
-    - Writing
+    - writing
   description: >
     Got an idea you want to turn into a story? Seasoned pros will walk you
     through the process of turning an idea into a story with all the
@@ -1604,7 +1577,7 @@
     - Ray Tabler
     - Paul Michael Peters
   tags:
-    - Writing
+    - writing
   description: >
     Authors discuss what they've learned about writing, publishing, and
     marketing they wish they'd known when they first started.
@@ -1620,8 +1593,8 @@
     - Paul Michael Peters
     - Evan Dicken
   tags:
-    - Writing
-    - Speculative Fiction
+    - writing
+    - speculative fiction
   description: >
     Fiction requires creating interesting, immersive worlds, especially in
     Fantasy, SciFi, and Horror. Panelists discuss the most popular worlds in
@@ -1639,7 +1612,7 @@
     - Matt Betts
     - Jean Davis
   tags:
-    - Writing
+    - writing
   description: >
     An exploration of the various paths to becoming a published author and
     finding your audience, whether you want to be traditionally published,
@@ -1656,7 +1629,7 @@
     - Katie Spina
     - Jarod K. Anderson
   tags:
-    - Writing
+    - writing
   description: >
     A lot of writers struggle to finish a first draft. Pros offer tips and
     tricks to stick with and finish your book, even through the dreaded
@@ -1673,7 +1646,7 @@
     - Ray Tabler
     - Tracy Barnett
   tags:
-    - Writing
+    - writing
   description: >
     Authors explain how they come up with characters that are complex,
     believable, and compelling to read about.
@@ -1688,8 +1661,8 @@
     - Jarod K. Anderson
     - Sarah Hans
   tags:
-    - Writing
-    - Speculative Fiction
+    - writing
+    - speculative fiction
   description: >
     A discussion of how to write poetry that resonates with a broad audience
     and challenges traditional ideas of verse. Poets will discuss
@@ -1708,7 +1681,7 @@
     - Valtinen Erik Karille
     - Ray Tabler
   tags:
-    - Writing
+    - writing
   description: >
     "Romantasy" is considered by many to be a hot "new" genre. What's the
     deal?
@@ -1723,7 +1696,7 @@
     - Stephanie Loree
     - Valtinen Erik Karille
   tags:
-    - Writing
+    - writing
   description: >
     This is a late-night panel where writers discuss the dos and don'ts of
     writing physically intimate scenes.
@@ -1739,7 +1712,7 @@
     - Jarod K. Anderson
     - David Weber
   tags:
-    - Writing
+    - writing
   description: >
     The first page of a book is the most important one, because this is
     where you grab your reader. Authors explore some of fiction's most
@@ -1755,7 +1728,7 @@
     - David Weber
     - Jarod K. Anderson
   tags:
-    - Writing
+    - writing
   description: >
     The ending of a book or series can determine whether or not readers
     review it favorably and recommend it to others. What makes a great
@@ -1772,7 +1745,7 @@
     - Llewella Forgie
     - David Weber
   tags:
-    - Writing
+    - writing
   description: >
     There's an old saying about not going into business with your friends if
     you want to remain friends. But plenty of writers have written books
@@ -1791,7 +1764,7 @@
     - Stephanie Loree
     - Leslie Gulvas
   tags:
-    - Writing
+    - writing
   description: >
     You've finished the first draft of your novel. Now what? Whether you
     plan to submit to literary agents or self-publish, the editing process
@@ -2014,7 +1987,7 @@
 - title: "Morton's Reality Machine"
   tags:
    - action adventure
-  room: "Grand Foyer - Gaming"
+  room: "Grand Foyer - gaming"
   description: >
     This is a capsule toy vending machine that dispenses destiny. Your 
     random adventure, designed by the creators of Morton's List, will 
@@ -2032,3 +2005,255 @@
     spaceship from falling apart.
   published: false
   fake: true
+- title: Defining a friend since the pandemic
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Psychotherapist Chris Craig MSW, MPCC
+  tags:
+    - hack your brain
+  description: >
+    Facilitated discussion around how people feel their friendships
+    changed since the pandemic, both online and in person.
+  published: true
+  fake: false
+- title: Home Alternative Energy Solutions
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Derek Newland
+  tags:
+    - diy
+  description: >
+    Having spent the last 15 years doing (largely) DIY wind and solar
+    setups for myself, as well as limited battery backups, generator
+    tie-ins, and solar grid tie-ins, I would like to share my experience
+    and sources with anyone wanting to test the waters and maybe do
+    their own small or single house setup. Learn about low voltage and
+    high voltage DC, battery backups, and optimal positioning.
+  published: true
+  fake: false
+- title: Intro to Self Defense
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Derek Newland
+  tags:
+    - diy
+    - Mayhem
+  description: >
+    Reworking both the title and content, this panel is about dipping
+    your toes into the world of self-defense training.  An hour long
+    Q&A. Ask your "What If"s, get thoughts and opinions not just from
+    myself but from other attendees that are experienced. I have about
+    15 years' martial arts experience, as well as hand to hand, knife,
+    gun, and even sword training.
+  published: true
+  fake: false
+- title: "Anime Robots Are People Too- the Japanese Approach."
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Paul Kemner
+  tags:
+    - anime
+  description: >
+    Japan has a different attitude to robots than the West. Instead of
+    Frankenstein and Terminator "Do not play God and create life"
+    themes, Japanese have the Shinto/Buddhist animist idea that
+    mountains, rivers, animals, and artificial objects have their own
+    spirits and are non-human persons. Let's look at some series with a
+    different view of non-human intelligences and ethics!
+  published: true
+  fake: false
+- title: "Anime Witches- Fun & Fantastic"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Paul Kemner
+  tags:
+    - anime
+  description: >
+    Witches have been weaving their spells in anime since the 60's,
+    while launching the Magical Girl genre. Whether it's enchanting
+    hijinks, learning their craft at a snooty school, chilling out,
+    saving the world, or trying to end the Hundred-Years' War in France,
+    these witches are up for any challenge!
+  published: true
+  fake: false
+- title: So You Think You Can Read Fan Fiction
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Sergio Bermudez
+  tags:
+    - after dark
+    - anime
+    - gaming
+  description: >
+    We have selected a handful of quality, dialogue heavy, fan fictions
+    to read with the audience. We run it like a workshop and try to get
+    the best, most authentic, acting experiences out of our volunteers.
+    We have a great time and still continue to see people from other
+    cons visit this one.
+  published: true
+  fake: false
+- title: "WTF is This?! The Weird World of the Internet"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Sergio Bermudez
+  tags:
+    - after dark
+  description: >
+    Hour Long Comedy variety panel meant to be a showcase of the
+    strangest content that the internet has to offer.
+  published: true
+  fake: false
+- title: "Man I Love Frogs: An Intro to Amphibian Ecology"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Sergio Bermudez
+  tags:
+    - science
+  description: >
+    An hour lecture speaking on Frog anatomy, the frogs in the Area of
+    the con, frogs from around the world, as well as the conversation
+    issues facing frog species.
+  published: true
+  fake: false
+- title: "Transhumanism: How Close are we to Cyberpunk?"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Sergio Bermudez
+  tags:
+    - science
+    - speculative fiction
+  description: >
+    This panel is entirely educational and is meant to teach about
+    subjects such as biotechnology and genetic modification through the
+    lens of Cyberpunk anime
+  published: true
+  fake: false
+- title: "Making Toys with High-voltage Electronics. Nixies, and CRT, and Magic eyes"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Keith Moore
+  tags:
+    - diy
+    - science
+    - technology
+  description: >
+    Interested in Nixies but don't know where to start?  Did you ever
+    wonder if you could make one those glowing vacuum tubes displays? Or
+    do you just want to see lots of really interesting old display
+    technologies.  This interactive session covers the basics of these
+    devices and how to use them. Dozens of hands-on toys and components
+    will be shared. Resources and recommendations will be shared so that
+    you can go away and make your own fun high-voltage devices.
+  published: true
+  fake: false
+- title: "A Brief History of High-voltage Display Technologies"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Keith Moore
+  tags:
+    - science
+    - technology
+  description: >
+    Before there were LEDs and TFTs, electronic devices through the 20th
+    century required ingenious ways of delivering information to the
+    users of radios, televisions and early computers. Think about what
+    it would be like if you had a computer with no display screen of any
+    kind.  For almost 70 years, this was a problem for all electronics.
+    There are hundreds of interesting technologies that tried to address
+    this problem. Some are very practical, and others are downright
+    crazy. And when you add in the fact that all of them run at high
+    voltages (higher than 100 volts in most cases), it adds to the
+    mystique.  This interactive session will share this history from the
+    19th through the 20th century with some hands-on examples of all of
+    the major innovations of that era: Vacuum tubes, Nixie tubes, Magic
+    eyes, CRTs, and many others.
+  published: true
+  fake: false
+- title: Intro to Goldwork Embroidery Workshop
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Erin Flores
+  tags:
+    - diy
+  description: >
+    An introduction to goldwork embroidery. The first 12 participants
+    will receive all materials needed to create a small heart.
+    Techniques taught include using purl pearl, couching, and chip work.
+  published: true
+  fake: false
+- title: How to Build a Raspberry Pi Kubernetes Cluster
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Meph
+  tags:
+    - diy
+    - technology
+  description: >
+    In this demonstration, I will show you how to build a Kubernetes
+    Cluster out of Raspberry Pis. The Rapsberry Pi platform is great for
+    self-hosting your favorite utilities, including APIs, web servers,
+    Home Assistant, MQTT, Postgresql, MySQL, SQLite, Redis, Jellyfin,
+    Sonarr, Radarr, Seerr, Immich, Jellyfin, Joplin, Navidrome,
+    Nextcloud, Gitea, Keycloak, Vaultwarden, and much, much more.
+    Instead of running a separate Pi for each service, why not build a
+    cluster that can run them all, recover from failures, replicate
+    volumes, and manage TLS certificates? Learn how to do all of this
+    and more. You are guaranteed to be shovel-ready to set up your own
+    cluster and hit the ground running.
+  published: true
+  fake: false
+- title: Seasonal Anime BoF
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Paul Kemner
+  tags:
+    - anime
+  description: >
+    Let's get together to squee about our favorite anime, manga, and
+    light novels from 2025 to the present! Guilty pleasures included.
+  published: true
+  fake: false
+- title: "Daggerheart - Search for the Ice Queen's Treasure"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Lloyd Williams
+  tags:
+    - gaming
+    - Teen
+  description: >
+    We will make characters in the new Daggerheart RPG, and our brave
+    adventureres will take those characters into the Whitewall Mountains
+    in search of the legendary treasures of the Ice Queen! Be warned,
+    old secrets and even older magics stir in the frozen mountains, and
+    what the heroes seek may not be what they find...
+  published: true
+  fake: false
+- title: "DaggerHeart - The Tomb of the Everliving"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Lloyd Williams
+  tags:
+    - gaming
+  description: >
+    Using the new Daggerheart RPG, we will make characters and send them
+    deep underground to plumb the mysterious Tomb of the Everliving.
+    Expect to encounter mysteries, treasure, and threats from a distant
+    age!
+  published: true
+  fake: false
