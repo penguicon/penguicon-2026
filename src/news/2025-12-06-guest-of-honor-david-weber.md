@@ -1,6 +1,6 @@
 ---
 title: "Guest of Honor: David Weber"
-date: 2026-12-06
+date: 2025-12-06
 author: "Jessica McQuiston"
 tags:
   - 2026
