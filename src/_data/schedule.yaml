@@ -203,7 +203,7 @@
     - Morgan Voss
   tags:
     - gaming
-    - action adventure
+    - mayhem
   description: >
     Participants design their own chess piece movement rules and then play a
     human-sized match. Strategy meets wearable signage.
@@ -443,7 +443,7 @@
   programparticipants:
     - Rich Haversmith
   tags:
-    - costuming
+    - cosplay
     - science
   description: >
     Emergency sewing, glue guns, and duct tape for costumes that did not
@@ -733,7 +733,7 @@
   programparticipants:
     - Don Chase
   tags:
-    - costuming
+    - cosplay
     - science
   description: >
     Panelists share disasters involving glue, armor, heat, and hotel
@@ -1806,7 +1806,7 @@
 - title: "Chaos Machine 2.0: Now With APIs"
   tags:
     - diy
-    - action adventure
+    - mayhem
     - tech
   description: >
     A live demo of a marble-driven contraption wired to sensors and 
@@ -1857,7 +1857,7 @@
 - title: "Geek Game Show: Obscure Command Line Trivia"
   tags:
     - gaming
-    - action adventure
+    - mayhem
   description: >
     Contestants answer terminal commands, science fiction deep cuts, 
     and bizarre historical tech facts.
@@ -1986,7 +1986,7 @@
   fake: true
 - title: "Morton's Reality Machine"
   tags:
-   - action adventure
+   - mayhem
   room: "Grand Foyer - gaming"
   description: >
     This is a capsule toy vending machine that dispenses destiny. Your 
