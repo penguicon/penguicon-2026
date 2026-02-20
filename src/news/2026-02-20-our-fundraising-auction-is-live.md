@@ -7,13 +7,13 @@ tags:
   - auction
 ---
 
-## At Penguicon, we don't just attend a convention. We build it
+### At Penguicon, we don't just attend a convention. We build it
 
 To keep our unique mix of open-source tech, sci-fi, and DIY culture thriving, we rely on the support of our community. Our annual auction is the most vital way we raise the funds necessary to secure our space, support our tracks, and keep the coffee (and chocolate) flowing.
 
 Whether you have a rare collectible to donate or you're looking for your next favorite treasure, here is how you can get involved.
 
-## The Auction Roadmap
+### The Auction Roadmap
 
 - **Feb 20 – Feb 27: Call for Donations** We are looking for the weird, the wired, and the wonderful. Books, tech gear, art, "white elephant" geekery, or even professional services; if a fellow nerd would love it, we want it!
 
@@ -21,7 +21,7 @@ Whether you have a rare collectible to donate or you're looking for your next fa
 
 - **March 15: The Results** We’ll announce the winners and send out specific instructions for material pick-up at the convention or shipping.
 
-## How to Donate
+### How to Donate
 
 Ready to clear out your "project shelf" for a good cause?
 
@@ -31,7 +31,7 @@ Ready to clear out your "project shelf" for a good cause?
 
 3. **Spread the word**: Share your donation on social media with the tag #Penguicon2026 to help build excitement!
 
-## Why Your Donation Matters
+### Why Your Donation Matters
 
 Penguicon is a 501(c)(3) non-profit, and every dollar raised goes directly back into the convention. Your donations don't just buy "stuff". They fund the panels, the hospitality suite, and the infrastructure that makes our temporary village of curious people possible.
 
