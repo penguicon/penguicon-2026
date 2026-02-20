@@ -35,7 +35,6 @@ Ready to clear out your "project shelf" for a good cause?
 
 Penguicon is a 501(c)(3) non-profit, and every dollar raised goes directly back into the convention. Your donations don't just buy "stuff". They fund the panels, the hospitality suite, and the infrastructure that makes our temporary village of curious people possible.
 
-**Let’s make this our biggest auction yet. May the source be with you!
-**
+**Let’s make this our biggest auction yet. May the source be with you!S**
 
 [Auction Item Donation Form](https://docs.google.com/forms/d/e/1FAIpQLSdyVHa2OaQhNAJW6bDOA4O49SzLrPp8dJHsLsxYZJDzJ5sWSg/viewform?fbclid=IwY2xjawQEsZ1leHRuA2FlbQIxMABicmlkETJ5dGY2WmRRaWlXYmFySjRsc3J0YwZhcHBfaWQQMjIyMDM5MTc4ODIwMDg5MgABHu2Bf8L8Od5d9KNmouWEOEJBagiJIEwXM9R-mqTHNQ-f7qoQx3DZfCo3F-dd_aem_uEZhNlRZTfSXr5bu5HWpzg)
