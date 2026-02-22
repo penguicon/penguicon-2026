@@ -993,7 +993,7 @@
   room: ""
   AV: "maybe"
   programparticipants:
-    - Andrew Popowhich
+    - Andrew 'Fish' Popowhich
   tags:
     - RPG
   description: >
@@ -1005,7 +1005,7 @@
   room: ""
   AV: "maybe"
   programparticipants:
-    - Andrew Popowhich
+    - Andrew 'Fish' Popowhich
   tags:
     - RPG
   description: >
@@ -1280,8 +1280,10 @@
 - title: "Running LARPs for Fun and Profit!*"
   datetime: ""
   room: ""
+  AV: "maybe"
   programparticipants:
     - Gnora Ford-Lepthien
+    - Erika Wagner
   tags:
     - gaming
   description: >
@@ -2257,21 +2259,15 @@
     age!
   published: true
   fake: false
-- title: "Bio-Hacking with Infrared Technology: Patching the Body with Heat"
+- title: "Industrial Automation for People Who Like Computers And Employment"
   datetime: ""
   room: ""
-  AV: "maybe"
-  programparticipants:
-    - Mona Mangan
-    - Heidi Hawkins
+  AV: "yes"
+  programparticipants: []
   tags:
-    - Hack your Body
     - technology
   description: >
-    Hack your recovery! Join an expert from Hotworx to learn how infrared
-    energy can reduce inflammation, boost circulation, and help manage pain.
-    This isn't just about the sweat, it’s about the science of how light
-    therapy helps the body heal. Whether you’re a high-intensity athlete or
-    someone managing limited mobility, learn how "passive" heat therapy can
-    be a game-changer for your physical well-being.
+    An introduction to industrial automation, the sensors, controls, and
+    devices that make trains run, buildings work, and blinkenlights blinken.
+    Come by if you want ant to see how the other half of programmers live!
   published: false

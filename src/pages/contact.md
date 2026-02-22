@@ -14,10 +14,9 @@ permalink: "/contact/index.html"
 |---|---|---|
 | ConChair | Heather Williams | conchair26@penguicon.org |
 | Accessibility | Josie Kusner | accessibility@penguicon.org |
-| Communications | Jessica McQuiston | communications@penguicon.org |
 | Gaming | Ska Green | gaming@penguicon.org |
 | Consuite | Ska Green | consuite@penguicon.org |
-| Hotel | Heidi Hawins | hotel@penguicon.org |
+| Hotel | Heather Williams | hotel@penguicon.org |
 | Logistics | Ska Green | logistics@penguicon.org |
 | Market | Alyssa | makermarket@penguicon.org |
 | Operations | James Brown | ops@penguicon.org |
