@@ -10,6 +10,5 @@ permalink: "/donate/index.html"
 
 Looking to donate art or a raffle item? Please [fill out this form](https://forms.gle/HLbWeXDMgmvcDGsYA)!
 
-For monetary donations:
-
-<givebutter-widget id="pdQ0Yj"></givebutter-widget>
+Please use [Givebutter for monetary donations](https://givebutter.com/c/TDjjcg?s=009CsQ
+)!
