@@ -2259,3 +2259,15 @@
     age!
   published: true
   fake: false
+- title: "Industrial Automation for People Who Like Computers And Employment"
+  datetime: ""
+  room: ""
+  AV: "yes"
+  programparticipants: []
+  tags:
+    - technology
+  description: >
+    An introduction to industrial automation, the sensors, controls, and
+    devices that make trains run, buildings work, and blinkenlights blinken.
+    Come by if you want ant to see how the other half of programmers live!
+  published: false
