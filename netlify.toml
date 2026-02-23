@@ -4,6 +4,7 @@
 
 [build.environment]
   EDIT_ALLOWED_ORIGINS = "https://penguicon2026.netlify.app https://penguicon.org https://2026.penguicon.org"
+  GITLAB_EDIT_FLOW = "direct"
 
 [functions]
   directory = "netlify/functions"
