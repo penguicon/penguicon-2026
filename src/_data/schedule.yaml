@@ -37,6 +37,8 @@
     In this late-night activity, game pieces are made of jello shots and 
     alcohol-filled chocolate bonbons. A player who captures an opponents' 
     piece picks it up and eats it.
+  published: false
+  fake: true
 - title: "Chocolate Ritual: Dark, Milk, and Heretical Fillings"
   datetime: ""
   room: ""
@@ -87,6 +89,8 @@
     Players meet two-to-four times per day for a few minutes at a time, to 
     resolve a turn of the game of Diplomacy. Then they go off into the 
     convention to scheme and betray each other over the weekend.
+  published: false
+  fake: true
 - title: "Anime Midnight Madness: Three Episodes Too Weird for Daytime"
   datetime: ""
   room: ""
