@@ -211,6 +211,7 @@
       noneSelector,
       valueDatasetKey,
       valueSlugDatasetKey,
+      allowEmptyItemValues = false,
     } = options;
 
     if (!container) return null;
@@ -265,6 +266,7 @@
 
     const itemMatches = (item, activeValues) => {
       const values = parseList(item.dataset[itemDatasetKey]);
+      if (values.length === 0) return allowEmptyItemValues;
       return values.some((value) => activeValues.includes(value));
     };
 
@@ -306,6 +308,7 @@
     noneSelector: '[data-participant-toggle="none"]',
     valueDatasetKey: "participant",
     valueSlugDatasetKey: "participantSlug",
+    allowEmptyItemValues: true,
   });
 
   const authorGroup = createToggleGroup({
