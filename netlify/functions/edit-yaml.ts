@@ -1,4 +1,4 @@
-import { randomBytes, timingSafeEqual } from "crypto";
+import { randomBytes, randomInt, timingSafeEqual } from "crypto";
 import * as jsYaml from "js-yaml";
 
 type EditTarget = "participants" | "schedule" | "vendors";
@@ -619,16 +619,26 @@ const buildTitle = (target: EditTarget, mode: EditMode, record: Record<string, u
   return `${verb} ${config.noun}: ${label}`;
 };
 
+type AppliedEdit = {
+  data: unknown[];
+  editedIndex: number;
+};
+
 const applyEdit = (
+  target: EditTarget,
   mode: EditMode,
   index: number | null,
   original: unknown[],
   record: Record<string, unknown>,
-): unknown[] => {
+): AppliedEdit => {
   const next = original.slice();
   if (mode === "create") {
-    next.push(record);
-    return next;
+    const createIndex = target === "schedule" ? randomInt(next.length + 1) : next.length;
+    next.splice(createIndex, 0, record);
+    return {
+      data: next,
+      editedIndex: createIndex,
+    };
   }
 
   if (index == null || index < 0 || index >= next.length) {
@@ -638,11 +648,17 @@ const applyEdit = (
   const existing = next[index];
   if (isRecord(existing)) {
     next[index] = { ...existing, ...record };
-    return next;
+    return {
+      data: next,
+      editedIndex: index,
+    };
   }
 
   next[index] = record;
-  return next;
+  return {
+    data: next,
+    editedIndex: index,
+  };
 };
 
 const tokensMatch = (provided: string, expected: string): boolean => {
@@ -798,30 +814,31 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
     }
   }
 
-  let updatedData: unknown[];
+  let appliedEdit: AppliedEdit;
   try {
     const updateIndex = normalized.value.mode === "update" ? resolvedIndex : normalized.value.index;
-    updatedData = applyEdit(normalized.value.mode, updateIndex, existingData, record);
+    appliedEdit = applyEdit(normalized.value.target, normalized.value.mode, updateIndex, existingData, record);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unable to apply edit.";
     return json(400, { error: message });
   }
+  const updatedData = appliedEdit.data;
 
   if (deepEqual(existingData, updatedData)) {
     return json(400, { error: "No changes detected." });
   }
 
   const updatedYaml = (() => {
-    const updatedIndex = normalized.value.mode === "update" ? resolvedIndex : updatedData.length - 1;
-    const renderedItem = updatedIndex != null ? renderYamlItem(normalized.value.target, updatedData[updatedIndex]) : null;
+    const updatedIndex = appliedEdit.editedIndex;
+    const renderedItem = renderYamlItem(normalized.value.target, updatedData[updatedIndex]);
     const split = renderedItem ? splitYamlListSegments(existingYaml) : null;
 
     if (split && renderedItem && split.segments.length === existingData.length) {
       if (normalized.value.mode === "update") {
-        if (resolvedIndex != null && resolvedIndex >= 0 && resolvedIndex < split.segments.length) {
-          split.segments[resolvedIndex] = {
+        if (updatedIndex >= 0 && updatedIndex < split.segments.length) {
+          split.segments[updatedIndex] = {
             body: renderedItem,
-            trailing: split.segments[resolvedIndex].trailing,
+            trailing: split.segments[updatedIndex].trailing,
           };
 
           const patched = `${split.prefix}${split.segments.map((segment) => `${segment.body}${segment.trailing}`).join("")}`;
@@ -832,17 +849,37 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
         const itemSeparator = inferItemSeparator(split.segments);
         const updatedSegments = split.segments.slice();
 
-        if (updatedSegments.length > 0) {
+        if (updatedSegments.length === 0) {
+          updatedSegments.push({
+            body: renderedItem,
+            trailing: endSeparator || "\n",
+          });
+        } else if (updatedIndex <= 0) {
+          updatedSegments.unshift({
+            body: renderedItem,
+            trailing: itemSeparator,
+          });
+        } else if (updatedIndex >= updatedSegments.length) {
           updatedSegments[updatedSegments.length - 1] = {
             body: updatedSegments[updatedSegments.length - 1].body,
             trailing: itemSeparator,
           };
-        }
 
-        updatedSegments.push({
-          body: renderedItem,
-          trailing: endSeparator || "\n",
-        });
+          updatedSegments.push({
+            body: renderedItem,
+            trailing: endSeparator || "\n",
+          });
+        } else {
+          updatedSegments[updatedIndex - 1] = {
+            body: updatedSegments[updatedIndex - 1].body,
+            trailing: itemSeparator,
+          };
+
+          updatedSegments.splice(updatedIndex, 0, {
+            body: renderedItem,
+            trailing: itemSeparator,
+          });
+        }
 
         const patched = `${split.prefix}${updatedSegments.map((segment) => `${segment.body}${segment.trailing}`).join("")}`;
         return patched.endsWith("\n") ? patched : `${patched}\n`;
