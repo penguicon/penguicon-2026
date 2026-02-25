@@ -2186,17 +2186,20 @@
     eyes, CRTs, and many others.
   published: true
   fake: false
-- title: Intro to Goldwork Embroidery Workshop
+- title: "Intro to Goldwork Embroidery Workshop"
   datetime: ""
   room: ""
+  AV: "maybe"
   programparticipants:
     - Erin Flores
   tags:
     - diy
   description: >
-    An introduction to goldwork embroidery. The first 12 participants
-    will receive all materials needed to create a small heart.
-    Techniques taught include using purl pearl, couching, and chip work.
+    A hands-on introduction to goldwork embroidery. The first 18
+    participants will receive all materials needed to create a small heart.
+    Techniques taught include using purl pearl, couching, and chip work. No
+    goldwork experience is necessary, a basic understanding of using a hand
+    sewing needle is required.
   published: true
   fake: false
 - title: How to Build a Raspberry Pi Kubernetes Cluster
