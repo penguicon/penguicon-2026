@@ -1,17 +1,3 @@
-- title: "Intro to Linux for Absolute Beginners"
-  datetime: ""
-  room: ""
-  programparticipants:
-    - Alex Vega
-    - Jordan Blumenthal
-    - Jamie Renwick
-  tags:
-    - tech
-  description: >
-    A gentle walkthrough of what Linux is, why people care, and how to try
-    it without breaking your computer. No prior technical knowledge assumed.
-  published: false
-  fake: true
 - title: Hacosot
   datetime: ""
   room: ""
@@ -335,19 +321,6 @@
     selected by audience vote.
   published: false
   fake: true
-- title: "Lockpicking for Beginners (Legally and Theoretically)"
-  datetime: ""
-  room: ""
-  programparticipants:
-    - Threemium
-    - Morgan Voss
-  tags:
-    - life
-  description: >
-    An introduction to physical security, locks as puzzles, and why doors
-    are mostly a suggestion.
-  published: false
-  fake: true
 - title: "Writing Short Stories That Don't Turn Into Novels"
   datetime: ""
   room: ""
@@ -586,19 +559,6 @@
   description: >
     How to imagine futures that are strange and challenging without
     defaulting to collapse and despair.
-  published: false
-  fake: true
-- title: "Consent, Boundaries, and Geek Spaces"
-  datetime: ""
-  room: ""
-  programparticipants:
-    - Mortimer Algonquin
-  tags:
-    - diy
-    - life
-  description: >
-    A practical discussion of how conventions and fan communities can build
-    healthier social norms.
   published: false
   fake: true
 - title: "Build a Card Game in One Hour"
@@ -1951,13 +1911,6 @@
     satellites or Mars rovers?
   published: false
   fake: true
-- title: "The Panel About Panels"
-  tags:
-    - penguicon
-  description: >
-    Meta-discussion of what makes a convention panel succeed or fail.
-  published: false
-  fake: true
 - title: "Building a Better Room Party"
   tags:
     - penguicon
@@ -2293,3 +2246,580 @@
     someone managing limited mobility, learn how "passive" heat therapy can
     be a game-changer for your physical well-being.
   published: true
+- title: "The Anime Music Video Lounge (AMVs)"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Paul Kemner
+  tags:
+    - Anime
+  description: >
+    Anime Music Videos are fan-created shorts. People with waaay too
+    much time on their hands pick a song and create a music video using
+    clips from one or more anime series. Think "I Am the Walrus" with
+    scenes from Odd Taxi, or a song from Kpop Demon Hunters with
+    battling anime magical girls. Crazy fun!
+  published: true
+  fake: false
+- title: "Real-World Romance: Anime Rebellion"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Paul Kemner
+  tags:
+    - Anime
+  description: >
+    Romance is one of the largest and fastest-growing genres of manga,
+    and successful ones become anime series. Similar to the "Clean
+    Romance" literary genre, these stories stress building
+    relationships, emotional connections, and character development
+    without graphic content. This time we're covering romances without
+    fantasy elements. School romances are popular (and we'll tell you
+    why), but there are plenty with adult characters too. If you hate
+    Hallmark movies, these series may just be for you.
+  published: true
+  fake: false
+- title: "Intro to Linux for Absolute Beginners"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Edward Platt
+    - Mike Kwiatkowsi
+  tags:
+    - Technology
+  description: >
+    A gentle walkthrough of what Linux is, why people care, and how to
+    try it without breaking your computer. No prior technical knowledge
+    assumed.
+  published: true
+  fake: false
+- title: "PSTN Demystified 2.0"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Paul Timmins
+  tags:
+    - Technology
+  description: >
+    In 2013, I explained how the telephone network worked. 13 years
+    later, I say how it works NOW, and what has changed in the last 13
+    years (and it's been a LOT)
+  published: true
+  fake: false
+- title: "Retro Game Emulation with Raspberry Pi"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Scott Zara
+  tags:
+    - Technology
+  description: >
+    Will demonstrate and assist assembly of a Raspberry Pi 4/5 kit then
+    go over methods of running retro game emulation on the Pi platform.
+    This will include flashing a microSD card with a popular emulation
+    software, going over some OS setup, and how to load and play games
+    via USB stick. We will then demonstrate a few emulated systems and
+    control options including modern console controllers and legacy CRT
+    light gun hardware.
+  published: true
+  fake: false
+- title: "Surround Sound and TV Setup and Calibration"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Scott Zara
+  tags:
+    - Technology
+  description: >
+    Demonstrate how to connect and properly setup a surround sound
+    system and display. This will include professional level calibration
+    of the speakers and display as well as best practices for speaker
+    placement and TV height and distances. May also go over wall
+    mounting a TV if interest is there.
+  published: true
+  fake: false
+- title: "Rock Band Open Play"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Scott Zara
+  tags:
+    - Gaming
+  description: >
+    I would like to setup equipment for an open Rock Band play area in
+    the evenings. Could also do Mario Kart or a selection of emulated
+    retro games.
+  published: true
+  fake: false
+- title: "Craft Supply Swap Rebirth"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Josie
+  tags:
+    - DIY
+  description: >
+    Back for the 7th year. Any crafter knows that buying, organizing,
+    and using craft supplies are 3 separate hobbies. Bring the craft
+    supplies that you no longer want or need and pick up some FREE
+    crafting items you'll actually use*. [*no promises]. Are your
+    jewelry making supplies gathering dust and you find yourself really
+    into embroidery instead? Want to begin painting, knitting, cross
+    stitching, paper crafting but don't have supplies to get started?
+    C'mon down! After the first 15 minutes - when everyone who brought
+    items has time to go through the tables - everyone else (that means
+    you!) is welcome. Come find some treasures to take home. Get set up
+    for your new hobby. For free. Items not claimed at the end of the
+    session will be donated. Please Note: Everyone will be asked to use
+    the provided hand sanitizer before digging through the Treasure
+    Hoard.
+  published: true
+  fake: false
+- title: "Worldbuilding Through Food"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Erika Wagner
+  tags:
+    - Writing
+    - Food
+    - Gaming
+  description: >
+    How cuisine, trade, and scarcity shape believable fictional cultures
+    more than maps or magic systems ever will.
+  published: true
+  fake: false
+- title: "Warfare in Science Fiction a survey"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Jeff Beeler
+  tags:
+    - Gaming
+    - Science
+    - Technology
+  description: >
+    A group discussion on how warfare is portrayed in science fiction.
+    Examples include David Weber's Honorverse, Heinlein's Starship
+    Troopers, Joe Haldeman's Starship Troopers and Arkady Martine's A
+    Desolation Called Peace. Come with your knowledge and questions.
+  published: true
+  fake: false
+- title: "Understanding Suicide"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Andrianna
+  tags:
+    - Hack your Brain
+  description: >
+    A licensed therapist covers statistics on suicide, goes over
+    resources available to those you have survived self-harm, and family
+    and friends affected by suicide. There will be a Q&A period to
+    discuss any related issues.
+  published: true
+  fake: false
+- title: "Fine Art Nude Photography with a Cell-Phone"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Kevin Nickerson
+  tags:
+    - After Dark
+  description: >
+    You don't need a fancy camera to do great photography. I'll show you
+    how to do Fine Art Nudes with your cell phone and some inexpensive
+    equipment.
+  published: true
+  fake: false
+- title: "Beginning Locksport"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Kevin Nickerson
+  tags:
+    - DIY
+  description: >
+    Learn the basics of Locksport (picking). We'll go over how pin
+    tumbler locks work and the theory of lock picking. Then you'll have
+    a chance to work with special practice locks to put the theory to
+    practice. This is intended for people who have never picked a lock
+    before. I have a limited number of practice locks and can really
+    only accommodate 10 people.
+  published: true
+  fake: false
+- title: "(Re)Create Yourself!"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Linnea Sieh
+  tags:
+    - Hack your Brain
+  description: >
+    A character creation exercise in creating your ideal you! Use skills
+    from tabletop rpgs to learn more about your strengths, values, and
+    who you want to be. Then, go forth and live your adventure!
+  published: true
+  fake: false
+- title: "Lillybrook's Fortress of Solitude"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Linnea Sieh
+  tags:
+    - Hack your Brain
+  description: >
+    A space for people who need a little bit of a rest from the busyness
+    of the Con. We will provide information on coping skills, fidgets,
+    and staff on hand to help people refresh/reorder their brains.
+  published: true
+  fake: false
+- title: "Consent, Boundaries, and Geek Spaces"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Linnea Sieh
+  tags:
+    - DIY
+  description: >
+    A practical discussion of how conventions and fan communities can
+    build healthier social norms.
+  published: true
+  fake: false
+- title: "Combat from Far Far Away"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Jamie Bliss
+  tags:
+    - Mayhem
+  description: >
+    While few media give us detailed, realistic manuals for their sword
+    combat, we do have a wealth of real-world sources for how to fight
+    with nearly any weapon imaginable. Join Jamie Bliss, LED Saber
+    combat instructor, for an interactive workshop covering one such
+    weapon. (Hands-on space limited, first come first serve.)
+  published: true
+  fake: false
+- title: "Ask a Pagan"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Paul Kemner
+  tags:
+    - Religion
+  description: >
+    Modern "paganism" is far more complex than you might think. There
+    are countless paths, often with few things in common. Everything
+    from honoring nature, updating ancient sundered religions for today,
+    sacred feminism, Wicca, some forms of witchcraft, and new
+    deliberately-constructed systems. Some have no deities, some have
+    thousands. Some employ magic, some don't. We'll include as many
+    traditions as we can. Stop by for a fascinating discussion and bring
+    your respectful questions.
+  published: true
+  fake: false
+- title: "How to Start a Union Drive"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Jamie McQuaid
+  tags:
+    - DIY
+    - Mayhem
+    - Activism and Social Movements
+  description: >
+    Start a Union
+  published: true
+  fake: false
+- title: "Taxes for sex workers, carnies, and gig workers (and any other small business)"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Melissa Gilchrist
+  tags:
+    - DIY
+  description: >
+    Intro to business income taxes for small businesses, partnerships,
+    LLCs, S-Corps and the like.
+  published: true
+  fake: false
+- title: "IT Jobs Landscape"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Bob Waltenspiel
+    - Randy Walker
+  tags:
+    - Technology
+    - DIY
+  description: >
+    Learn from the founders of IT in the D, based on close to 20 years
+    working and networking in the IT industry. They will discuss
+    personal branding, how and when to network, tips on what events to
+    attend, and lastly how to construct a resume that will attract
+    hiring managers and recruiters.
+  published: true
+  fake: false
+- title: "Networking Tips from IT in the D"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Bob Waltenspiel
+    - Randy Walker
+  tags:
+    - Technology
+    - DIY
+  description: >
+    Learn from the founders of IT in the D how to maximize your network.
+    IT in the D has been running monthly networking events for 19 years
+    and have learned a thing or two. Get some real world tips, ideas,
+    and ways to build and maxmize your network.
+  published: true
+  fake: false
+- title: "Modern Day Podcasting"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Bob Waltenspiel
+    - Randy Walker
+  tags:
+    - Technology
+    - DIY
+  description: >
+    The IT in the D Show started in 2013 when it was referred to as
+    "Internet radio", the show has since grown to add video, reels, and
+    alternative ways to get out their message. The show is up over 550
+    episodes and has been a staple in the Metro Detroit IT community.
+    Bob and Randy will discuss what the podcasting industry looks like
+    today, pointers to get started (if you haven't) and strategies to
+    grow your audience.
+  published: true
+  fake: false
+- title: "How to talk to Anyone about Anything"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Bob Waltenspiel
+  tags:
+    - DIY
+  description: >
+    Bob is the founder of IT in the D and the host of the IT in the D
+    podcast. Bob is a tech sales guy by trade and is known for sitting
+    at the corner bar stool at various dive bars talking about anything
+    to literally anyone. This session won't give you the gift of gab,
+    but you will leave better equipped to have a conversation with
+    anyone about anything. He has taught numerous courses on business
+    storytelling and has over 1,500 hours of recorded content online.
+  published: true
+  fake: false
+- title: "Feeling Nostalgic?"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Christine Stevens
+  tags:
+    - Hack your Brain
+  description: >
+    What is nostalgia? Why is feeling nostalgic so common right now, and
+    is it a good thing or a bad thing?
+  published: true
+  fake: false
+- title: "The Quantum Capacitor: New Frontiers in High-Density Electrostatic Storage"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Terry Howald
+  tags:
+    - Science
+    - Technology
+  description: >
+    While supercapacitors offer rapid charge times and virtually
+    unlimited cycle life, they have long been overshadowed by Lithium-
+    ion batteries due to their low energy density. This is because
+    traditional supercapacitor development has hit an engineering
+    plateau, constrained by the scaling laws of physical surface area
+    and liquid electrolytes. This talk introduces a shift from geometric
+    engineering to Quantum Electronic Engineering. By utilizing the
+    unique electronic properties of 2D solid-state heterostructures, we
+    can move beyond the limits of traditional electrostatic storage. We
+    will explore how 'electronic pressure' and Machine Learning-
+    accelerated lattice design allow us to rethink charge storage at the
+    atomic level, aiming to finally bridge the energy-density gap
+    between supercapacitors and high-end batteries.
+  published: true
+  fake: false
+- title: "Rawson's Realms - The Wild Wild West"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Summer Rawson
+  tags:
+    - Gaming
+  description: >
+    Rawson's Realms is a Dungeon's and Dragons event where we introduce
+    players of any experience level to our one-shot style gameplay with
+    a focus on character improv and combat. With homebrewed mechanics,
+    characters to choose from, and unlimited creative energy, get ready
+    to enter RAWSONS REALMS! The game itself is simplified for time
+    purposes but packed with tons of fun! We use lights, sounds, and
+    production elements seen in live entertainment to amplify
+    experiences for others.
+  published: true
+  fake: false
+- title: "How build your first home lab"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Mike Kwiatkowski
+  tags:
+    - Technology
+  description: >
+    Use Proxmox and an old computer or three to develop a solid home lab
+    to practice relevant IT skills. This is a brief intro to Proxmox and
+    how to use it to develop real IT experience as well as providing
+    useful computer services at home.
+  published: true
+  fake: false
+- title: "Wordpress"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Randy Walker
+  tags:
+    - Technology
+  description: >
+    WordPress is open-source software that powers over 40% of the web,
+    making it a great tool for establishing a stable home base online.
+    As platforms ebb and flow, WordPress lets you control your content,
+    your data, and your design. In this session, I'll build a self-
+    hosted WordPress site from scratch, live, walking through
+    prerequisites, installation, essential setup, customization, and
+    publishing. In this session, you'll see how approachable it is to
+    launch something you truly own and how to take control of your
+    online presence.
+  published: true
+  fake: false
+- title: "The Panel about Panels"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Kristen Eldridge
+    - Jennifer Blakenship
+  tags:
+    - DIY
+  description: >
+    Meta-discussion of what makes a convention panel succeed or fail.
+  published: true
+  fake: false
+- title: "Does AI require an ethical framework?"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Donald Mark Haynes
+    - Erika Kahler
+  tags:
+    - Technology
+  description: >
+    Generative AI (gen AI) and large language models (LLMs) are
+    revolutionizing personal and professional lives. From supercharged
+    digital assistants that manage email to seemingly omniscient
+    chatbots that can communicate with enterprise data across
+    industries, languages, and specialties, these technologies are
+    driving a new era of convenience, productivity, and connectivity. We
+    have heard horror stories of AI chatbots lying and their
+    Nazification. What is to stop them from turning evil or operating
+    under bad actors, to the detriment of individuals and society? Do we
+    require embedded control, similar to Isaac Asimov's three laws of
+    Robotics? Why not provide AI with a set of professional ethics?
+    What should those rules be? Who should monitor and police them?
+    How can they fail? And what can we do when they do fail?
+  published: true
+  fake: false
+- title: "Career Navigation Strategies - taking charge of your life"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Donald Mark Haynes
+    - Erika Kahler
+    - Doug Johnson
+  tags:
+    - Careers
+  description: >
+    What's your career navigation strategy? Work requires skills and
+    experience. It's all about gaming strategies. Are you contemplating
+    your opening, middle, or endgame? You need to assess if you are
+    going for opportunities, money, or security. Your strategy will
+    dictate your tactics. What have you been focusing on: the job
+    search, your skill set, or market demand? This will be the bulk of
+    the conversation. Bring your stories and your issues. Maybe we can
+    help you work out a strategy, or at least a few tactics. Don't waste
+    time experimenting with low-probability strategies. If you are
+    established professionally consider how to augment your current
+    skills. More importantly, how are you positioning yourself to make
+    those difficult transition points? Recent graduates need to consider
+    their entry strategy and how to maximize their career growth.
+  published: true
+  fake: false
+- title: "The Fermi Paradox"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Donald Mark Haynes
+  tags:
+    - Science
+  description: >
+    If there is intelligent life, capable of contacting us then where
+    are they? Let's explore several scenarios. This will be an open
+    panel discussion. Generally, these scenarios will fall under three
+    categories: one, they are or were already here; two, they exist, but
+    we have yet to see or hear from them and three, they don't exist. We
+    will stick to science-based concepts. So that means inter-
+    dimensional aliens who live in the sun are off the table. That's for
+    another panel. The Fermi paradox is the discrepancy between the lack
+    of conclusive evidence of advanced extraterrestrial life compared to
+    the high likelihood of its existence. My source material is Stephen
+    Webb's book: If the Universe is Teeming with Aliens - Where is
+    Everyone?
+  published: true
+  fake: false
+- title: "Technical Writing - my journey"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Donald Mark Haynes
+    - Erika Kahler
+  tags:
+    - Writing
+  description: >
+    So you want to become a technical writer. If you're in it for the
+    money or the glowing admiration of your fans, might I suggest
+    writing Urban Fantasy Porn instead? I would like this to be an open
+    exchange about the journey and process.
+  published: true
+  fake: false
+- title: "Anime Midnight Madness: Three Episodes Too Weird for Daytime"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Paul Kemner
+  tags:
+    - After Dark
+    - Anime
+  description: >
+    Anime Midnight Madness: Three Episodes Too Weird for Daytime
+  published: true
+  fake: false
+- title: "Anime After Midnight: Questionable Life Choices Edition"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Paul Kemner
+  tags:
+    - After Dark
+    - Anime
+  description: >
+    A late-night block of bizarre, hilarious, or emotionally confusing
+    anime selected by audience vote.
+  published: true
+  fake: false
