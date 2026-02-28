@@ -18,6 +18,8 @@ No payment is required up front, simply reserve your room now and pay when you c
 
 Enter the confirmation number from your hotel room reservation email to find out if it's in the Penguicon room block.
 
+<p class="contact__note">Last updated Saturday February 28.</p>
+
 <form class="contact__form hotel-confirmation__form" data-hotel-confirmation-form>
   <div class="contact__field">
     <input id="hotel-confirmation-number" name="confirmation_number" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" minlength="8" autocomplete="off" required data-hotel-confirmation-input />
