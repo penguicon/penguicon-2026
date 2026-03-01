@@ -2205,15 +2205,15 @@
 - title: "DaggerHeart - The Tomb of the Everliving"
   datetime: ""
   room: ""
+  AV: "maybe"
   programparticipants:
     - Lloyd Williams
   tags:
-    - Gaming
+    - RPG
   description: >
     Using the new Daggerheart RPG, we will make characters and send them
-    deep underground to plumb the mysterious Tomb of the Everliving.
-    Expect to encounter mysteries, treasure, and threats from a distant
-    age!
+    deep underground to plumb the mysterious Tomb of the Everliving. Expect
+    to encounter mysteries, treasure, and threats from a distant age!
   published: true
   fake: false
 - title: "Industrial Automation for People Who Like Computers And Employment"
