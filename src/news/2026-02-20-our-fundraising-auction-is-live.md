@@ -7,7 +7,7 @@ tags:
   - auction
 ---
 
-[Here's a link to the auction!](https://givebutter.com/c/TDjjcg/auction)
+[Here's a link to the auction!](https://givebutter.com/c/TDjjcg/auction) It's live until March 13.
 
 ### At Penguicon, we don't just attend a convention. We build it
 
