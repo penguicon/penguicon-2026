@@ -53,6 +53,16 @@
     really needs before it collapses into space opera.
   published: false
   fake: true
+- title: "Let's Make a Movie!"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants: []
+  tags: []
+  description: >
+    Come playtest a new RPG where you will create actors in B-movies. No
+    prior knowledge needed, just be creative.
+  published: false
 - title: "Open Source and Fan Culture: Same Tribe or Parallel Worlds?"
   datetime: ""
   room: ""
