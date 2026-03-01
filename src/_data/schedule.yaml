@@ -1131,6 +1131,7 @@
 - title: "Ask A Baker"
   datetime: ""
   room: ""
+  AV: "maybe"
   programparticipants:
     - Erika Wagner
   tags:
@@ -1139,7 +1140,7 @@
     What IS creaming? Why did my thing do that thing? How does
     bread....bread? A professional baker answers your questions on the great
     mysteries of the mixing bowl.
-  published: false
+  published: true
 - title: "Dungeon Master Secret Society"
   datetime: ""
   room: ""
