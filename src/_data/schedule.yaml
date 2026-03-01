@@ -2564,17 +2564,18 @@
 - title: "Networking Tips from IT in the D"
   datetime: ""
   room: ""
+  AV: "maybe"
   programparticipants:
     - Bob Waltenspiel
     - Randy Walker
   tags:
     - Technology
-    - DIY
+    - Careers
   description: >
-    Learn from the founders of IT in the D how to maximize your network.
-    IT in the D has been running monthly networking events for 19 years
-    and have learned a thing or two. Get some real world tips, ideas,
-    and ways to build and maxmize your network.
+    Learn from the founders of IT in the D how to maximize your network. IT
+    in the D has been running monthly networking events for 19 years and
+    have learned a thing or two. Get some real world tips, ideas, and ways
+    to build and maxmize your network.
   published: true
   fake: false
 - title: "Modern Day Podcasting"
