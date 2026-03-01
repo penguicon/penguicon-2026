@@ -2547,18 +2547,19 @@
 - title: "IT Jobs Landscape"
   datetime: ""
   room: ""
+  AV: "maybe"
   programparticipants:
     - Bob Waltenspiel
     - Randy Walker
   tags:
     - Technology
-    - DIY
+    - Careers
   description: >
     Learn from the founders of IT in the D, based on close to 20 years
-    working and networking in the IT industry. They will discuss
-    personal branding, how and when to network, tips on what events to
-    attend, and lastly how to construct a resume that will attract
-    hiring managers and recruiters.
+    working and networking in the IT industry. They will discuss personal
+    branding, how and when to network, tips on what events to attend, and
+    lastly how to construct a resume that will attract hiring managers and
+    recruiters.
   published: true
   fake: false
 - title: "Networking Tips from IT in the D"
