@@ -7,6 +7,8 @@ tags:
   - auction
 ---
 
+[Here's a link to the auction!](https://givebutter.com/c/TDjjcg/auction)
+
 ### At Penguicon, we don't just attend a convention. We build it
 
 To keep our unique mix of open-source tech, sci-fi, and DIY culture thriving, we rely on the support of our community. Our annual auction is the most vital way we raise the funds necessary to secure our space, support our tracks, and keep the coffee (and chocolate) flowing.
