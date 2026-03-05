@@ -1968,11 +1968,11 @@
   datetime: ""
   room: ""
   programparticipants:
-    - Psychotherapist Chris Craig MSW, MPCC
+    - Chris Craig
   tags:
     - Hack Your Brain
   description: >
-    Facilitated discussion around how people feel their friendships
+    Psychotherapist Chris Craig MSW, MPCC will facilitate a discussion around how people feel their friendships
     changed since the pandemic, both online and in person.
   published: true
   fake: false
@@ -2284,7 +2284,7 @@
   room: ""
   programparticipants:
     - Edward Platt
-    - Mike Kwiatkowsi
+    - Mike Kwiatkowski
   tags:
     - Technology
   description: >
