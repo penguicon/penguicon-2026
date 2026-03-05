@@ -762,7 +762,8 @@
     - DIY
   description: >
     Learn how to take 2 sticks and some string and make a dish cloth!
-  published: false
+  published: true
+  fake: false
 - title: "Crochet 101"
   datetime: ""
   room: ""
@@ -772,7 +773,8 @@
     - DIY
   description: >
     Learn to take a hook and some string and make dish cloths!
-  published: false
+  published: true
+  fake: false
 - title: "Care and Keeping of the Nerd"
   datetime: ""
   room: ""
@@ -785,7 +787,8 @@
     A workshop on using pop culture to boost mental health. Using geeky
     imagery to incorporate positive coping skills into daily life and being
     more like your nerd hero.
-  published: false
+  published: true
+  fake: false
 - title: "Making Games with OpenSouce Tools"
   datetime: ""
   room: ""
@@ -802,7 +805,8 @@
     demonstrate some of the functionality that GODOT has, resources for
     people want to learn more, and build a simple game with participant
     feedback.
-  published: false
+  published: true
+  fake: false
 - title: "Mead: It's Not Just For Vikings Anymore"
   datetime: ""
   room: ""
@@ -815,7 +819,8 @@
     including a presentation of the gear you need to make your own honey
     wine. He will also share humorous stories from his own mead making. If
     we're lucky, there will be mead on hand to sample.
-  published: false
+  published: true
+  fake: false
 - title: "Fitness Yoga"
   datetime: ""
   room: ""
@@ -830,7 +835,8 @@
     endurance through flowing sequences, bodyweight exercises, and dynamic
     movement. The class is designed to enhance both physical strength and
     mindfulness, leaving you energized, focused, and refreshed.
-  published: false
+  published: true
+  fake: false
 - title: "Becoming a Technorganic Combiner: Bringing AI, Fitness, and Cyber Hygiene Together"
   datetime: ""
   room: ""
@@ -852,7 +858,8 @@
     attendees to adopt a holistic mindset - one that harmonizes human
     performance, digital ethics, and personal well-being in the modern tech
     landscape.
-  published: false
+  published: true
+  fake: false
 - title: "Fundamental AI Prompts for Cybersecurity and Leveraging AI For SOC Analyst"
   datetime: ""
   room: ""
@@ -873,7 +880,8 @@
     workflows. Through practical examples and live demonstrations, it
     emphasizes integrating AI tools to strengthen incident response, improve
     learning, and advance cybersecurity readiness.
-  published: false
+  published: true
+  fake: false
 - title: "How To Stay Human in the Time of AI"
   datetime: ""
   room: ""
@@ -886,7 +894,8 @@
     With AI books flooding the market, how do we, as creators, stand out and
     connect with our audience. The panel will discuss tips and strategies to
     authentically connect with readers and rise above the AI slop.
-  published: false
+  published: true
+  fake: false
 - title: "What shark movies teach writers about genre expectations"
   datetime: ""
   room: ""
@@ -897,7 +906,8 @@
   description: >
     Shark movies have a lot to teach about how writers need to set and meet
     reader expectations in their genre.
-  published: false
+  published: true
+  fake: false
 - title: "Why horror?"
   datetime: ""
   room: ""
@@ -908,7 +918,8 @@
   description: >
     A discussion of what draws people, especially young people, to the
     horror genre. Why some people are drawn to horror at a very young age.
-  published: false
+  published: true
+  fake: false
 - title: "Modular Synthesizers: The Lego of Electronic Instruments"
   datetime: ""
   room: ""
@@ -920,7 +931,8 @@
     A presentation on what modular synthesizers are and why they're so cool!
     Will also include a demonstration of building a sound with modular synth
     software, and a short performance on a modular system if time permits.
-  published: false
+  published: true
+  fake: false
 - title: "Ask a publisher!"
   datetime: ""
   room: ""
@@ -935,7 +947,7 @@
     contracts, finance/accounting, distribution, crowdfunding, book design
     (layout/ebooks/audio). Questions submitted ahead of time are encouraged.
     Self-publishing questions are welcome.
-  published: false
+  published: true
 - title: "Kill 'em or make 'em wish they were dead."
   datetime: ""
   room: ""
@@ -951,7 +963,7 @@
     panel, we'll discuss how far to go, whether it's okay to kill your
     protagonist (spoiler: I have no problem doing this), and how to do it in
     a way that won't leave the reader mad at you (probably).
-  published: false
+  published: true
 - title: "Operation: Snakebite"
   datetime: ""
   room: ""
@@ -963,7 +975,7 @@
   description: >
     A ready-to-use setting for role-playing games and fiction with backdrop
     of military espionage-action.
-  published: false
+  published: true
 - title: "Cherry's Chambers"
   datetime: ""
   room: ""
@@ -975,7 +987,7 @@
   description: >
     Cherry's Chambers A ready-to-use setting for role-playing games and
     fiction in a very different kind of dungeon.
-  published: false
+  published: true
 - title: "How to not start a cult"
   datetime: ""
   room: ""
@@ -996,7 +1008,7 @@
     I'll suggest practical ways to short-circuit several kinds of
     self-reinforcing spirals of group norms, and share perspectives from
     multiple sources, plus my own experiences."
-  published: false
+  published: true
 - title: "The Comfort Cocoon"
   datetime: ""
   room: ""
@@ -1015,7 +1027,7 @@
     atrophy, leading to anxiety. This is not a moral failing, just a
     predictable cultural drift. What can we do, without nagging or shaming,
     to make group life worth the trouble?
-  published: false
+  published: true
 - title: "Round and Round the Kumihimo Merry-Go-Round: Exploring the Math, Motion, and Patterns of Circular Weaving"
   datetime: ""
   room: ""
@@ -1029,7 +1041,7 @@
     interactive session, participants will learn about the origins of this
     ancient Japanese braiding technique, get a chance to create their own
     woven patterns, and maybe even see how a LEGO robot can join the fun!
-  published: false
+  published: true
 - title: "Book Swap"
   datetime: ""
   room: ""
@@ -1047,7 +1059,7 @@
     annual Penguicon Books Swap. Bring your stacks and give them away to new
     homes or swap them for something in someone else's stack. Everyone is
     welcome, even if you don't have a stack of your own.
-  published: false
+  published: true
 - title: "Old Nerds Drinking LIVE"
   datetime: ""
   room: ""
@@ -1061,7 +1073,7 @@
     can beg, borrow, bribe or blackmail, into coming to the mics. We will
     talk of things nerdy, share some stories, share some drinks, and
     possibly have some shenanigans. Join us!
-  published: false
+  published: true
 - title: "Beginners Guide to Practical Podcasting"
   datetime: ""
   room: ""
@@ -1079,7 +1091,8 @@
     basics of starting a podcast. From what to call it, to the basics of
     recording, and how to fight the burn out. This can be the first step on
     your podcast journey.
-  published: false
+  published: true
+  fake: false
 - title: "Is Fandom a Religion"
   datetime: ""
   room: ""
@@ -1096,7 +1109,8 @@
     religions to more individual forms of spirituality. People are looking
     in new places for guidance and comfort. Can fandom be one of those
     places?
-  published: false
+  published: true
+  fake: false
 - title: "Introduction to Miniature Painting"
   datetime: ""
   room: ""
@@ -1112,7 +1126,8 @@
     painting your own miniatures. In this panel we will go over some entry
     level products and techniques that will help almost anyone get their
     minis on the table.
-  published: false
+  published: true
+  fake: false
 - title: "The World of Solo Gaming"
   datetime: ""
   room: ""
@@ -1127,7 +1142,8 @@
     Solo Gaming. While it may not be as fun as playing a game with friends,
     solo gaming can be a fun way to still game even when you are the only
     one who is free.
-  published: false
+  published: true
+  fake: false
 - title: "Ask A Baker"
   datetime: ""
   room: ""
@@ -1139,7 +1155,8 @@
     What IS creaming? Why did my thing do that thing? How does
     bread....bread? A professional baker answers your questions on the great
     mysteries of the mixing bowl.
-  published: false
+  published: true
+  fake: false
 - title: "Dungeon Master Secret Society"
   datetime: ""
   room: ""
@@ -1153,7 +1170,8 @@
     share tales of anguish and triumph, get advice, and seek support,
     whether you've been running games for twenty years or are still trying
     to schedule your first session.
-  published: false
+  published: true
+  fake: false
 - title: "Boots on the Ground: Writing About Real World Locations"
   datetime: ""
   room: ""
@@ -1168,7 +1186,8 @@
     just doing your homework online? Is it worth a trip? Meet an author who
     did both and find out what is different. Get a chance to hear about
     England, Ireland, Scotland, France, Canada, Japan, and the Bahamas.
-  published: false
+  published: true
+  fake: false
 - title: "Black Butler Tea Party"
   datetime: ""
   room: ""
@@ -1180,7 +1199,8 @@
     Relax for a while with your favorite Shinigami/Grim Reapers and enjoy
     some tea, games, and maybe win some prizes. Just a cozy cool-down
     between other events
-  published: false
+  published: true
+  fake: false
 - title: "Cope or Nope: How to Adult Like a Real Grown Up"
   datetime: ""
   room: ""
@@ -1194,7 +1214,8 @@
     overwhelming, especially when brain issues make it harder than normal.
     This panel will help you find ways to handle the things life throws at
     you.
-  published: false
+  published: true
+  fake: false
 - title: "Everything You Wanted to Know About Coffee But Were Too Afraid to Ask"
   datetime: ""
   room: ""
@@ -1206,7 +1227,8 @@
     A seasoned coffee shop barista is here to share the tips and tricks for
     ordering the best coffee, spill the tea about nightmare customers (and
     how to not be one), and answer your most (french) pressing questions.
-  published: false
+  published: true
+  fake: false
 - title: "A Family Friendly Chemical Magic Show"
   datetime: ""
   room: ""
@@ -1217,7 +1239,8 @@
   description: >
     This would be a kid-friendly, family friendly series of chemistry
     demonstrations with prizes that would be an hour long.
-  published: false
+  published: true
+  fake: false
 - title: "Creature Eyeballs"
   datetime: ""
   room: ""
@@ -1229,7 +1252,8 @@
   description: >
     Learn how to make various types of eyes for costumes and props.
     Materials will be provided to make an eye.
-  published: false
+  published: true
+  fake: false
 - title: "Doctor Who BoF"
   datetime: ""
   room: ""
@@ -1240,7 +1264,8 @@
   description: >
     Gather together with fellow Whovians to discuss your favourite monsters,
     your least favourite stories, and the current state of the show!
-  published: false
+  published: true
+  fake: false
 - title: "Running LARPs for Fun and Profit!*"
   datetime: ""
   room: ""
@@ -1254,7 +1279,8 @@
     Have you ever wanted to run your own Live Action Role Playing game?
     Learn the ins and outs of running LARPs for your friends or at
     conventions. *there is no profit
-  published: false
+  published: true
+  fake: false
 - title: "Writer's Block in the Age of Distraction"
   datetime: "Friday 3:00 PM"
   room: ""
@@ -1271,7 +1297,8 @@
     procrastinate your writing. How do professionals make sure they keep
     putting down words in the face of a world on fire, smartphones full of
     notifications, and impostor syndrome?
-  published: false
+  published: true
+  fake: false
 - title: "Will Write for Loot: How to Start Writing for Games"
   datetime: "Friday 4:00 PM"
   room: ""
@@ -1289,7 +1316,8 @@
     create your own board game, or publish your own tabletop RPG adventures,
     the path to entry can feel like a locked high-level dungeon. This
     session is a roadmap for the aspiring pro across all platforms.
-  published: false
+  published: true
+  fake: false
 - title: "Magic as Metaphor"
   datetime: "Saturday 10:00 AM"
   room: ""
@@ -1303,7 +1331,8 @@
     workshop with Storm Humbert will discuss magic system design theory and
     methods for making sure our magic is more than just window
     dressing--that it's operating meaningfully at all levels of our story.
-  published: false
+  published: true
+  fake: false
 - title: "World Building in a Dystopia"
   datetime: "Saturday 11:00 AM"
   room: ""
@@ -1317,7 +1346,8 @@
     workshop walks you through the rules of a dystopia and the multiple
     approaches to world/story building while leaving time to discuss
     works/ideas in progress and workshop them as a group.
-  published: false
+  published: true
+  fake: false
 - title: "Writing Truth in Fiction"
   datetime: "Saturday 1:00 PM"
   room: ""
@@ -1335,7 +1365,8 @@
     disbelief and accept the world we've created. If what you've written
     doesn't feel real to you, the writer, the reader won't believe it
     either.
-  published: false
+  published: true
+  fake: false
 - title: "Self-Publishing 101"
   datetime: "Saturday 2:00 PM"
   room: ""
@@ -1351,7 +1382,8 @@
   description: >
     Self-published authors discuss why they chose the self-published route
     and detail just how they went about publishing their own books.
-  published: false
+  published: true
+  fake: false
 - title: "Outline like a Pro"
   datetime: "Saturday 3:00 PM"
   room: ""
@@ -1368,7 +1400,8 @@
     Outlining your novel can speed your writing and help you get to the
     finish line. Authors explore different ways to write an outline for your
     novel.
-  published: false
+  published: true
+  fake: false
 - title: "We Love to be Scared"
   datetime: "Saturday 4:00 PM"
   room: ""
@@ -1383,7 +1416,8 @@
   description: >
     Horror authors discuss why readers love the horror genre, why they write
     it, and what modern classics you should check out.
-  published: false
+  published: true
+  fake: false
 - title: "What is Style, and Do I Have It?"
   datetime: "Saturday 4:00 PM"
   room: ""
@@ -1397,7 +1431,8 @@
     means to have a prose style (spoiler, everyone does) and how we go about
     discovering, fine-tuning, foregrounding, and capitalizing on our
     personal styles.
-  published: false
+  published: true
+  fake: false
 - title: "The Wicked, Weird and Wild Side of Setting"
   datetime: "Saturday 5:00 PM"
   room: ""
@@ -1412,7 +1447,8 @@
     Subjects covered may include using the setting to show emotion, to
     foreshadow, to show an aspect of character, and weaving the setting in
     so it doesn't slow down the story.
-  published: false
+  published: true
+  fake: false
 - title: "Navigating Contracts for Authors"
   datetime: ""
   room: ""
@@ -1429,7 +1465,8 @@
     We'll talk about navigating book contracts for authors and poets
     publishing with traditional and small presses. We'll examine pitfalls
     and red flags, common terms, and when to get a professional's opinion.
-  published: false
+  published: true
+  fake: false
 - title: "Crowdfunding Your Way to Success"
   datetime: ""
   room: ""
@@ -1444,7 +1481,8 @@
     Crowdfunding has taken the world by storm as a way for creatives to fund
     their projects. Writers reveal how crowdfunding has helped to make their
     projects a reality.
-  published: false
+  published: true
+  fake: false
 - title: "Avoiding Problematic Stereotypes and Tropes"
   datetime: "Sunday 1:00 PM"
   room: ""
@@ -1461,7 +1499,8 @@
     they're not carefully handled. Authors discuss how to avoid using
     stereotyped characters and offensive tropes, and also how to turn them
     on their heads to write better fiction.
-  published: false
+  published: true
+  fake: false
 - title: "The Art of the Short Story"
   datetime: ""
   room: ""
@@ -1498,7 +1537,8 @@
     to Science Fiction stories. In what other ways has Science Fiction
     changed since its inception? Why did these changes come about, and what
     do they mean for authors now?
-  published: false
+  published: true
+  fake: false
 - title: "Ask the Author Guests of Honor"
   datetime: ""
   room: ""
@@ -1514,7 +1554,8 @@
   description: >
     The PenguiCon 2026 Author Guests of Honor will answer your questions
     about their work and careers.
-  published: false
+  published: true
+  fake: false
 - title: "Fiction Writing: Where to Begin"
   datetime: ""
   room: ""
@@ -1531,7 +1572,8 @@
     Got an idea you want to turn into a story? Seasoned pros will walk you
     through the process of turning an idea into a story with all the
     necessary elements.
-  published: false
+  published: true
+  fake: false
 - title: "What I Wish I'd Known"
   datetime: "Sunday 11:00 AM"
   room: ""
@@ -1547,7 +1589,8 @@
   description: >
     Authors discuss what they've learned about writing, publishing, and
     marketing they wish they'd known when they first started.
-  published: false
+  published: true
+  fake: false
 - title: "Effective Worldbuilding"
   datetime: ""
   room: ""
@@ -1566,7 +1609,8 @@
     Fantasy, SciFi, and Horror. Panelists discuss the most popular worlds in
     fiction and why they stand out, as well as how the panelists create the
     worlds they use in their fiction.
-  published: false
+  published: true
+  fake: false
 - title: "The Paths to Publishing"
   datetime: ""
   room: ""
@@ -1583,7 +1627,8 @@
     An exploration of the various paths to becoming a published author and
     finding your audience, whether you want to be traditionally published,
     published with small or medium presses, or self-published.
-  published: false
+  published: true
+  fake: false
 - title: "Maintaining Motivation"
   datetime: ""
   room: ""
@@ -1600,7 +1645,8 @@
     A lot of writers struggle to finish a first draft. Pros offer tips and
     tricks to stick with and finish your book, even through the dreaded
     Middle.
-  published: false
+  published: true
+  fake: false
 - title: "Creating Compelling Characters with Agency"
   datetime: ""
   room: ""
@@ -1636,7 +1682,8 @@
     can make it more accessible. Panelists will also detail markets and
     opportunities for speculative poets, and give the audience prompts to
     help them get started on their own poems.
-  published: false
+  published: true
+  fake: false
 - title: "Fantasy+Romance=Romantasy"
   datetime: ""
   room: ""
@@ -1651,7 +1698,8 @@
   description: >
     "Romantasy" is considered by many to be a hot "new" genre. What's the
     deal?
-  published: false
+  published: true
+  fake: false
 - title: "Keep it Spicy: Writing Intimate Scenes"
   datetime: ""
   room: ""
@@ -1666,7 +1714,8 @@
   description: >
     This is a late-night panel where writers discuss the dos and don'ts of
     writing physically intimate scenes.
-  published: false
+  published: true
+  fake: false
 - title: "Hook Your Reader: Starting Your Book"
   datetime: ""
   room: ""
@@ -1683,7 +1732,8 @@
     The first page of a book is the most important one, because this is
     where you grab your reader. Authors explore some of fiction's most
     powerful opening lines and discuss how they write their own.
-  published: false
+  published: true
+  fake: false
 - title: "Finishing Strong: Writing a Great Ending"
   datetime: ""
   room: ""
@@ -1699,7 +1749,8 @@
     The ending of a book or series can determine whether or not readers
     review it favorably and recommend it to others. What makes a great
     ending to a book or series that will leave your readers satisfied?
-  published: false
+  published: true
+  fake: false
 - title: "How to Collaborate with Friends and Not Kill Each Other"
   datetime: ""
   room: ""
@@ -1718,7 +1769,8 @@
     with their friends. Authors who have experience collaborating will
     discuss the process and how to maintain a friendship in the face of
     disagreements.
-  published: false
+  published: true
+  fake: false
 - title: "The Dreaded Second Draft: Editing Your Novel"
   datetime: ""
   room: ""
@@ -1737,7 +1789,8 @@
     is crucial to streamlining your plot, intensifying your character arcs,
     and sharpening your prose. Authors discuss how to use reader feedback
     and structure your edits to make your novel stand out.
-  published: false
+  published: true
+  fake: false
 - title: "Concert: The Erstwhile Duke of Portland"
   datetime: ""
   room: ""
