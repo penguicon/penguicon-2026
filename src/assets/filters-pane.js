@@ -212,6 +212,7 @@
       valueDatasetKey,
       valueSlugDatasetKey,
       allowEmptyItemValues = false,
+      allowNoneToMatchEmptyItemValues = false,
     } = options;
 
     if (!container) return null;
@@ -266,6 +267,9 @@
 
     const itemMatches = (item, activeValues) => {
       const values = parseList(item.dataset[itemDatasetKey]);
+      if (activeValues.length === 0) {
+        return allowNoneToMatchEmptyItemValues && values.length === 0;
+      }
       if (values.length === 0) return allowEmptyItemValues;
       return values.some((value) => activeValues.includes(value));
     };
@@ -308,7 +312,7 @@
     noneSelector: '[data-participant-toggle="none"]',
     valueDatasetKey: "participant",
     valueSlugDatasetKey: "participantSlug",
-    allowEmptyItemValues: true,
+    allowNoneToMatchEmptyItemValues: true,
   });
 
   const authorGroup = createToggleGroup({
@@ -353,7 +357,6 @@
     items.forEach((item) => {
       const visible = groups.every((group) => {
         const activeValues = group.getActiveValues();
-        if (activeValues.length === 0) return false;
         return group.itemMatches(item, activeValues);
       });
       if (!visible) {
