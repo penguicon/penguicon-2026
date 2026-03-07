@@ -334,6 +334,18 @@
     demands a trilogy.
   published: false
   fake: true
+- title: "Kaffeeklatsch-Vera West"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Vera West
+  tags:
+    - Writing
+    - Food
+  description: >
+    Spend an hour sitting, drinking coffee, and talking with Vera West.
+  published: true
 - title: "The Ritual of the Command Line"
   datetime: ""
   room: ""
