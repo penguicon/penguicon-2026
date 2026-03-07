@@ -454,6 +454,18 @@
     production.
   published: false
   fake: true
+- title: "Kaffeeklatsch-Katie Spina"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Katie Spina
+  tags:
+    - Writing
+    - Food
+  description: >
+    Spend an hour sitting, drinking coffee, and talking with Katie Spina.
+  published: true
 - title: "Worldbuilding with Spreadsheets"
   datetime: ""
   room: ""
