@@ -1348,6 +1348,19 @@
     works/ideas in progress and workshop them as a group.
   published: true
   fake: false
+- title: "Kaffeeklatsch-Paul Michael Peters"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Paul Michael Peters
+  tags:
+    - Writing
+    - Food
+  description: >
+    Spend an hour sitting, drinking coffee, and talking with Paul Michael
+    Peters.
+  published: true
 - title: "Writing Truth in Fiction"
   datetime: "Saturday 1:00 PM"
   room: ""
