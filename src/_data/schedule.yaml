@@ -214,6 +214,19 @@
     is "people who like Linux and Victorian horror."
   published: false
   fake: true
+- title: "Kaffeklastch with Jennifer Blackstream"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Jennifer Blackstream
+  tags:
+    - Writing
+    - Food
+  description: >
+    Spend an hour sitting, drinking coffee, and talking with Jennifer
+    Blackstream.
+  published: true
 - title: "Buffy, Rewatched by Engineers"
   datetime: ""
   room: ""
