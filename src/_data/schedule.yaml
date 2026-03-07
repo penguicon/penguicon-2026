@@ -1093,6 +1093,18 @@
     your podcast journey.
   published: true
   fake: false
+- title: "Kaffeklasch with Ryan Rose"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Ryan Rose
+  tags:
+    - Writing
+    - Food
+  description: >
+    Spend an hour sitting, having coffee, and talking with Ryan Rose.
+  published: true
 - title: "Is Fandom a Religion"
   datetime: ""
   room: ""
