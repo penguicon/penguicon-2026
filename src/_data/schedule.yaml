@@ -691,6 +691,18 @@
     packaging.
   published: false
   fake: true
+- title: "Kaffeeklatsch-Leslie Gulvas"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Leslie Gulvas
+  tags:
+    - Writing
+    - Food
+  description: >
+    Spend an hour sitting, drinking coffee, and talking with Leslie Gulvas.
+  published: true
 - title: "Costume Failure Stories"
   datetime: ""
   room: ""
