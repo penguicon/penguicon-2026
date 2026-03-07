@@ -200,6 +200,19 @@
     human-sized match. Strategy meets wearable signage.
   published: false
   fake: true
+- title: "Kaffeeklatsch-Stephanie Loree"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Stephanie Loree
+  tags:
+    - Writing
+    - Food
+  description: >
+    Spend an hour sitting, drinking coffee, and talking with Stephanie
+    Loree.
+  published: true
 - title: "Podcasting for Weird Niches"
   datetime: ""
   room: ""
