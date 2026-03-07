@@ -65,3 +65,7 @@ If you and another attendee already have reservations and want your rooms next t
 Fill out the form in the link below, and we’ll be in touch! (FYI on the room party situation [here](/news/regarding-room-parties/)!)
 
 <a class="button" href="https://forms.gle/PBkMjFov3xV8oXHFA">Suite Request Form</a>
+
+# Hotel Request Form
+
+[Please fill out this form if you have any kind of special request for your room this year at Penguicon.  Want to be on a quiet floor, need a roll out bed, want to throw a room party?  This is your form!](https://docs.google.com/forms/d/12UdWH5f_gPI0Wp-nh-h9l-79sc6sThzlRER4t2MPznw/viewform?edit_requested=true)

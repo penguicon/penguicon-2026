@@ -27,3 +27,7 @@ This doesn’t mean room parties are axed, it means we are trying to be adaptabl
 JZer is the concom room party contact and I will work close with JZer on the next steps. If you have any questions about room parties I would contact JZer at [roomparties@penguicon.org](mailto:roomparties@penguicon.org) or I’m happy to answer any time at hotel@penguicon.org [Edit: please email [conchair26@penguicon.org](mailto:conchair26@penguicon.org)].
 
 I also recommend anyone who is interested in room parties to join the ConCom meeting on Saturday (there’s a zoom link as well). If you can help us brainstorm how to move forward with our limitations I really want to hear it. We know this is really important and we want to try to do everything we can to make it work.
+
+# Request Form
+
+__UPDATE:__ [Please fill out this form if you have any kind of special request for your room this year at Penguicon.  Want to be on a quiet floor, need a roll out bed, want to throw a room party?  This is your form!](https://docs.google.com/forms/d/12UdWH5f_gPI0Wp-nh-h9l-79sc6sThzlRER4t2MPznw/viewform?edit_requested=true)
