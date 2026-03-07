@@ -1093,6 +1093,18 @@
     your podcast journey.
   published: true
   fake: false
+- title: "Kaffeeklatsch-Ray Tabler"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Ray Tabler
+  tags:
+    - Writing
+    - Food
+  description: >
+    Spend an hour sitting, drinking coffee, and talking with Ray Tabler.
+  published: false
 - title: "Is Fandom a Religion"
   datetime: ""
   room: ""
