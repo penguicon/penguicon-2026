@@ -1813,6 +1813,18 @@
     install Linux, recover files, or declare honorable retirement.
   published: false
   fake: true
+- title: "Kaffeeklatsch with Jean Davis"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Jean Davis
+  tags:
+    - Writing
+    - Food
+  description: >
+    Spend an hour hanging out, drinking coffee, and talking with Jean Davis.
+  published: true
 - title: "The Great Fandom/Open Source Analogy Debate"
   tags:
     - Speculative Fiction
