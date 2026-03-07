@@ -481,6 +481,18 @@
     sympathetic witnesses.
   published: false
   fake: true
+- title: "Kaffeeklatsch with Ken MacGregor"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Ken MacGregor
+  tags:
+    - Writing
+    - Food
+  description: >
+    Spend an hour sitting, drinking coffee, and talking with Ken MacGregor.
+  published: true
 - title: "The Physics of Giant Robots"
   datetime: ""
   room: ""
