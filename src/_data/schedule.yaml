@@ -1981,6 +1981,18 @@
     handhelds.
   published: false
   fake: true
+- title: "Writing Short Stories that don't Turn into Novels"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Jean Davis
+  tags:
+    - Writing
+  description: >
+    Tips and tricks for finishing fiction before it grows out of control and
+    demands a trilogy.
+  published: true
 - title: "Writing Hopeful Futures"
   tags:
     - Writing
