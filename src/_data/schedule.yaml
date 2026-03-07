@@ -561,6 +561,18 @@
     defaulting to collapse and despair.
   published: false
   fake: true
+- title: "Kaffeeklatsch with Storm Humbert"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Storm Humbert
+  tags:
+    - Writing
+    - Food
+  description: >
+    Spend an hour sitting, drinking coffee, and talking with Storm Humbert.
+  published: false
 - title: "Build a Card Game in One Hour"
   datetime: ""
   room: ""
