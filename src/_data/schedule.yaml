@@ -2227,6 +2227,19 @@
     cluster and hit the ground running.
   published: true
   fake: false
+- title: "Kaffeeklatsch with David Weber"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - David Weber
+  tags:
+    - Writing
+    - Food
+  description: >
+    Spend an hour hanging out, drinking coffee, and talking with David
+    Weber.
+  published: true
 - title: Seasonal Anime BoF
   datetime: ""
   room: ""
