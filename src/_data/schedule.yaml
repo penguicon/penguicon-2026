@@ -2346,6 +2346,19 @@
     assumed.
   published: true
   fake: false
+- title: "Kaffeeklatsch-Jarod K. Anderson"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Jarod K. Anderson
+  tags:
+    - Writing
+    - Food
+  description: >
+    Spend an hour sitting, drinking coffee, and talking with Jarod Anderson.
+    .
+  published: false
 - title: "PSTN Demystified 2.0"
   datetime: ""
   room: ""
