@@ -1825,7 +1825,7 @@ hr,
 .goh__grid {
   display: grid;
   gap: 1.2rem;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .goh__card {
@@ -1879,6 +1879,18 @@ hr,
   color: var(--fg-color);
   background: linear-gradient(90deg, rgba(8, 8, 16, 0.85), rgba(38, 0, 56, 0.85));
   text-shadow: var(--text-shadow);
+}
+
+@media (min-width: 521px) {
+  .goh__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 761px) {
+  .goh__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .contact {

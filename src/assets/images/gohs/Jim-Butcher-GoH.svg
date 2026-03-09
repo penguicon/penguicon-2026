@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-labelledby="title desc">
+  <title id="title">Jim Butcher</title>
+  <desc id="desc">Guest of Honor placeholder image for Jim Butcher.</desc>
+  <defs>
+    <linearGradient id="backgroundGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0e1a" />
+      <stop offset="55%" stop-color="#1c1032" />
+      <stop offset="100%" stop-color="#042a34" />
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#b73aff" />
+      <stop offset="100%" stop-color="#00f3ff" />
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" fill="url(#backgroundGradient)" />
+  <rect x="18" y="18" width="264" height="264" rx="24" fill="none" stroke="url(#accentGradient)" stroke-width="4" />
+  <circle cx="150" cy="110" r="56" fill="#ffffff" fill-opacity="0.08" />
+  <text x="150" y="128" fill="#f6f7fb" font-family="Georgia, serif" font-size="42" font-weight="700" text-anchor="middle">JB</text>
+  <text x="150" y="210" fill="#f6f7fb" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="1.5" text-anchor="middle">JIM BUTCHER</text>
+  <text x="150" y="238" fill="#9be8ff" font-family="Arial, sans-serif" font-size="16" letter-spacing="3" text-anchor="middle">GUEST OF HONOR</text>
+</svg>

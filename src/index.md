@@ -87,6 +87,12 @@ If you enjoy thoughtful conversations, hands-on making, and communities that val
           <figcaption class="goh__name">Tanuki Dan</figcaption>
         </a>
       </figure>
+      <figure class="goh__card">
+        <a class="goh__card-link" href="/news/guest-of-honor-jim-butcher/">
+          <img class="goh__image" src="/assets/images/gohs/Jim-Butcher-GoH.svg" alt="Jim Butcher" loading="lazy" />
+          <figcaption class="goh__name">Jim Butcher</figcaption>
+        </a>
+      </figure>
     </div>
   </div>
 </section>
