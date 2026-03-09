@@ -1,5 +1,5 @@
 import { randomBytes, randomInt, timingSafeEqual } from "crypto";
-import * as jsYaml from "js-yaml";
+import jsYaml from "js-yaml";
 
 type EditTarget = "participants" | "schedule" | "vendors";
 type EditMode = "create" | "update";
@@ -555,6 +555,11 @@ const truncateForLog = (value: string, limit: number): string => {
   return `${value.slice(0, limit)}…`;
 };
 
+const describeError = (error: unknown): string => {
+  if (error instanceof Error && error.message.trim()) return error.message.trim();
+  return "Unknown error.";
+};
+
 const formatGitLabError = (body: unknown, status: number): string => {
   if (typeof body === "string") {
     const trimmed = body.trim();
@@ -587,7 +592,20 @@ const gitlabFetchJson = async (
   url: string,
   init: RequestInit,
 ): Promise<{ ok: true; value: unknown } | { ok: false; status: number; error: string; details: unknown }> => {
-  const response = await fetch(url, init);
+  let response: Response;
+  try {
+    response = await fetch(url, init);
+  } catch (error) {
+    const message = describeError(error);
+    console.error("GitLab request threw before a response was received.", { url, error });
+    return {
+      ok: false,
+      status: 502,
+      error: `Unable to reach GitLab: ${message}`,
+      details: message,
+    };
+  }
+
   const contentType = response.headers.get("content-type") || "";
   const body: unknown = await (async () => {
     if (!contentType.includes("application/json")) return response.text();
@@ -691,6 +709,7 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
     return json(415, { error: "Content-Type must be application/json." });
   }
 
+  try {
   const parsedBody = parseJsonBody(event.body);
   if (!parsedBody.ok) return json(400, { error: parsedBody.error });
 
@@ -990,4 +1009,11 @@ export const handler = async (event: HandlerEvent): Promise<HandlerResponse> => 
     targetBranch,
     title,
   });
+  } catch (error) {
+    console.error("Unhandled edit-yaml error.", {
+      error,
+      message: describeError(error),
+    });
+    return json(500, { error: "Unexpected server error while processing edit." });
+  }
 };
