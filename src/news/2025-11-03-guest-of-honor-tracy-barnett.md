@@ -8,7 +8,7 @@ tags:
 ---
 
 <figure class="news-goh-figure">
-  <img class="news-goh-figure__image" src="/assets/images/gohs/Tracy-Barnett-GoH-300x300.png" alt="Tracy Barnett" loading="lazy" />
+  <img class="news-goh-figure__image" src="/assets/images/tracy-barnett.png" alt="Tracy Barnett" loading="lazy" />
 </figure>
 
 A warm Penguicon welcome to our newest Guest of Honor: Tracy Barnett!

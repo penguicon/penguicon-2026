@@ -71,7 +71,7 @@ If you enjoy thoughtful conversations, hands-on making, and communities that val
       </figure>
       <figure class="goh__card">
         <a class="goh__card-link" href="/news/guest-of-honor-tracy-barnett/">
-          <img class="goh__image" src="/assets/images/gohs/Tracy-Barnett-GoH-300x300.png" alt="Tracy Barnett" loading="lazy" />
+          <img class="goh__image" src="/assets/images/tracy-barnett.png" alt="Tracy Barnett" loading="lazy" />
           <figcaption class="goh__name">Tracy Barnett</figcaption>
         </a>
       </figure>
@@ -89,7 +89,7 @@ If you enjoy thoughtful conversations, hands-on making, and communities that val
       </figure>
       <figure class="goh__card">
         <a class="goh__card-link" href="/news/guest-of-honor-jim-butcher/">
-          <img class="goh__image" src="/assets/images/gohs/Jim-Butcher-GoH.svg" alt="Jim Butcher" loading="lazy" />
+          <img class="goh__image" src="/assets/images/jim-butcher.png" alt="Jim Butcher" loading="lazy" />
           <figcaption class="goh__name">Jim Butcher</figcaption>
         </a>
       </figure>
