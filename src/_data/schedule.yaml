@@ -2877,3 +2877,83 @@
     anime selected by audience vote.
   published: true
   fake: false
+- title: "The Apocalypse Never Looked So Comfy"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Paul Kemner
+  tags:
+    - Anime
+  description: >
+    Humanity is on the way out. Is it War? Disease? Climate Change?
+    Aliens? Who knows? Is there a Mad Max-style fight for the last
+    crumbs? Nope! These folks are tending their gardens, looking at the
+    submerged cities, touring incomprehensible ruins, watching nature
+    reclaim the planet, and quietly sipping the last stocks of coffee.
+    We'll check out this intriguing anime subgenre.
+  published: true
+  fake: false
+- title: "Stitch & Bitch"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Peggy Zdila
+  tags:
+    - DIY
+  description: >
+    Bring your own project, whether sewing, embroidery, knitting,
+    crochet, etc. Hang out, chat and work on your project with other
+    enthusiasts.
+  published: true
+  fake: false
+- title: "Draw & Jaw"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Peggy Zdila
+  tags:
+    - DIY
+  description: >
+    Draw, or work in another medium. Bring your own paper, board, canvas
+    or whatever and supplies. Hang out, chat and work on your project
+    with other enthusiasts.
+  published: true
+  fake: false
+- title: "Brain Health Session: Depression"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Ian Sterrett
+  tags:
+    - Hack Your Brain
+  description: >
+    I've been through a lot over the past year and I feel that others
+    have been through a lot too. Let's have deep talk.. or not. It's up
+    to you.
+  published: true
+  fake: false
+- title: "Inclusion Track"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Ian Sterrett
+  tags:
+    - Hack Your Brain
+    - Diversity
+  description: >
+    Videos talking about different invisible disabilities like Autism
+    and ADHD among other things.
+  published: true
+  fake: false
+- title: "A brief discussion about Autism: The new DHM 5, RFK and HHS"
+  datetime: ""
+  room: ""
+  programparticipants:
+    - Ian Sterrett
+  tags:
+    - Hack Your Brain
+  description: >
+    Let's have a great discussion about Autism and see what services
+    thare are right now.
+  published: true
+  fake: false
