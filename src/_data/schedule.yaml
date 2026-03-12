@@ -2707,19 +2707,19 @@
 - title: "Rawson's Realms - The Wild Wild West"
   datetime: ""
   room: ""
+  AV: "maybe"
   programparticipants:
     - Summer Rawson
   tags:
-    - Gaming
+    - RPG
   description: >
     Rawson's Realms is a Dungeon's and Dragons event where we introduce
-    players of any experience level to our one-shot style gameplay with
-    a focus on character improv and combat. With homebrewed mechanics,
-    characters to choose from, and unlimited creative energy, get ready
-    to enter RAWSONS REALMS! The game itself is simplified for time
-    purposes but packed with tons of fun! We use lights, sounds, and
-    production elements seen in live entertainment to amplify
-    experiences for others.
+    players of any experience level to our one-shot style gameplay with a
+    focus on character improv and combat. With homebrewed mechanics,
+    characters to choose from, and unlimited creative energy, get ready to
+    enter RAWSONS REALMS! The game itself is simplified for time purposes
+    but packed with tons of fun! We use lights, sounds, and production
+    elements seen in live entertainment to amplify experiences for others.
   published: true
   fake: false
 - title: "How build your first home lab"
