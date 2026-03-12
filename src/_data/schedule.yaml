@@ -13,6 +13,18 @@
     place after midnight, preferably in the lobby near the stairs and fountain.
   published: false
   fake: true
+- title: "Writing Short Stories That Don't Turn Into Novels"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Jean Davis
+  tags:
+    - Writing
+  description: >
+    Tips and tricks for finishing fiction before it grows out of control and
+    demands a trilogy.
+  published: false
 - tile: After Dark Boardgame
   datetime: ""
   room: ""
@@ -2260,22 +2272,23 @@
 - title: "DaggerHeart - The Tomb of the Everliving"
   datetime: ""
   room: ""
+  AV: "maybe"
   programparticipants:
     - Lloyd Williams
   tags:
-    - Gaming
+    - RPG
   description: >
     Using the new Daggerheart RPG, we will make characters and send them
-    deep underground to plumb the mysterious Tomb of the Everliving.
-    Expect to encounter mysteries, treasure, and threats from a distant
-    age!
+    deep underground to plumb the mysterious Tomb of the Everliving. Expect
+    to encounter mysteries, treasure, and threats from a distant age!
   published: true
   fake: false
 - title: "Industrial Automation for People Who Like Computers And Employment"
   datetime: ""
   room: ""
   AV: "yes"
-  programparticipants: []
+  programparticipants:
+    - Raymond Garety III
   tags:
     - Technology
   description: >
@@ -2707,19 +2720,19 @@
 - title: "Rawson's Realms - The Wild Wild West"
   datetime: ""
   room: ""
+  AV: "maybe"
   programparticipants:
     - Summer Rawson
   tags:
-    - Gaming
+    - RPG
   description: >
     Rawson's Realms is a Dungeon's and Dragons event where we introduce
-    players of any experience level to our one-shot style gameplay with
-    a focus on character improv and combat. With homebrewed mechanics,
-    characters to choose from, and unlimited creative energy, get ready
-    to enter RAWSONS REALMS! The game itself is simplified for time
-    purposes but packed with tons of fun! We use lights, sounds, and
-    production elements seen in live entertainment to amplify
-    experiences for others.
+    players of any experience level to our one-shot style gameplay with a
+    focus on character improv and combat. With homebrewed mechanics,
+    characters to choose from, and unlimited creative energy, get ready to
+    enter RAWSONS REALMS! The game itself is simplified for time purposes
+    but packed with tons of fun! We use lights, sounds, and production
+    elements seen in live entertainment to amplify experiences for others.
   published: true
   fake: false
 - title: "How build your first home lab"
