@@ -2275,7 +2275,8 @@
   datetime: ""
   room: ""
   AV: "yes"
-  programparticipants: []
+  programparticipants:
+    - Raymond Garety III
   tags:
     - Technology
   description: >
