@@ -441,6 +441,12 @@
   description: ""
   website1: ""
   website2: ""
+- name: Richard C. White
+  guestofhonor: false
+  filename: richard-c-white
+  description: ""
+  website1: ""
+  website2: ""
 - name: Bill Korsak
   guestofhonor: false
   filename: bill-korsak
@@ -462,8 +468,6 @@
 - name: Fyra B. Ginn
   guestofhonor: false
   filename: fyra-b-ginn
->>>>>>> src/_data/programparticipants.yaml
->>>>>>> src/_data/programparticipants.yaml
   description: ""
   website1: ""
   website2: ""
