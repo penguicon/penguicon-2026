@@ -447,3 +447,23 @@
   description: ""
   website1: ""
   website2: ""
+- name: Kristen Eldridge
+  guestofhonor: false
+  filename: kristen-eldridge
+  description: ""
+  website1: ""
+  website2: ""
+- name: Cyndi Chadwick
+  guestofhonor: false
+  filename: cyndi-chadwick
+  description: ""
+  website1: ""
+  website2: ""
+- name: Fyra B. Ginn
+  guestofhonor: false
+  filename: fyra-b-ginn
+>>>>>>> src/_data/programparticipants.yaml
+>>>>>>> src/_data/programparticipants.yaml
+  description: ""
+  website1: ""
+  website2: ""
