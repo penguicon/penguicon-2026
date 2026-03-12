@@ -2243,17 +2243,18 @@
 - title: "Daggerheart - Search for the Ice Queen's Treasure"
   datetime: ""
   room: ""
+  AV: "maybe"
   programparticipants:
     - Lloyd Williams
   tags:
-    - Gaming
     - Teen
+    - RPG
   description: >
     We will make characters in the new Daggerheart RPG, and our brave
-    adventureres will take those characters into the Whitewall Mountains
-    in search of the legendary treasures of the Ice Queen! Be warned,
-    old secrets and even older magics stir in the frozen mountains, and
-    what the heroes seek may not be what they find...
+    adventureres will take those characters into the Whitewall Mountains in
+    search of the legendary treasures of the Ice Queen! Be warned, old
+    secrets and even older magics stir in the frozen mountains, and what the
+    heroes seek may not be what they find...
   published: true
   fake: false
 - title: "DaggerHeart - The Tomb of the Everliving"
