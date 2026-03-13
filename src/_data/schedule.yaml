@@ -520,6 +520,20 @@
     fantasy and SF settings.
   published: false
   fake: true
+- title: "Writer Beware: How Not to Get Published"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Richard C. White
+  tags:
+    - Writing
+  description: >
+    Richard C. White, a member of SFWA's Writer Beware, will give a
+    presentation to help writers recognize good vs bad agents, publishers,
+    editors, etc. He'll also discuss how to help independent publishers
+    avoid the growing market trying to separate the writer from their money.
+  published: true
 - title: "Speedrunning: Games as Performance Art"
   datetime: ""
   room: ""
