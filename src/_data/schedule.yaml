@@ -2804,6 +2804,18 @@
     How can they fail? And what can we do when they do fail?
   published: true
   fake: false
+- title: "Let's Make a Movie!"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants:
+    - Bill Korsak
+  tags:
+    - RPG
+  description: >
+    Come playtest a new RPG where you will create actors in B-movies. No
+    prior knowledge needed, just be creative.
+  published: false
 - title: "Career Navigation Strategies - taking charge of your life"
   datetime: ""
   room: ""
