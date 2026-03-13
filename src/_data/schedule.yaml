@@ -37,6 +37,19 @@
     piece picks it up and eats it.
   published: false
   fake: true
+- title: "How to Choose your Next Programming Language"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants: []
+  tags:
+    - Technology
+  description: >
+    Costs. Benefits. Trade-offs. How to match your language choice to your
+    application area and where in the stack you operate. With historical
+    perspective on the long-term Transit language evolution. Also, how AI
+    matters.
+  published: false
 - title: "Chocolate Ritual: Dark, Milk, and Heretical Fillings"
   datetime: ""
   room: ""
