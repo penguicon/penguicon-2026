@@ -493,6 +493,18 @@
     sympathetic witnesses.
   published: false
   fake: true
+- title: "How to Succed at Vibecoding without really trying"
+  datetime: ""
+  room: ""
+  AV: "maybe"
+  programparticipants: []
+  tags:
+    - Technology
+  description: >
+    There are only three things you need to do to produce large volumes of
+    high-quality code using robot friends, and you should be doing two of
+    them already. This talk will explain all.
+  published: false
 - title: "The Physics of Giant Robots"
   datetime: ""
   room: ""
