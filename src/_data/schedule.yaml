@@ -25,6 +25,7 @@
     Tips and tricks for finishing fiction before it grows out of control and
     demands a trilogy.
   published: false
+  fake: false
 - tile: After Dark Boardgame
   datetime: ""
   room: ""
@@ -50,6 +51,7 @@
     perspective on the long-term Transit language evolution. Also, how AI
     matters.
   published: false
+  fake: false
 - title: "Chocolate Ritual: Dark, Milk, and Heretical Fillings"
   datetime: ""
   room: ""
@@ -518,6 +520,7 @@
     high-quality code using robot friends, and you should be doing two of
     them already. This talk will explain all.
   published: false
+  fake: false
 - title: "The Physics of Giant Robots"
   datetime: ""
   room: ""
@@ -559,6 +562,7 @@
     editors, etc. He'll also discuss how to help independent publishers
     avoid the growing market trying to separate the writer from their money.
   published: true
+  fake: false
 - title: "Speedrunning: Games as Performance Art"
   datetime: ""
   room: ""
@@ -999,6 +1003,7 @@
     (layout/ebooks/audio). Questions submitted ahead of time are encouraged.
     Self-publishing questions are welcome.
   published: true
+  fake: false
 - title: "Kill 'em or make 'em wish they were dead."
   datetime: ""
   room: ""
@@ -1015,6 +1020,7 @@
     protagonist (spoiler: I have no problem doing this), and how to do it in
     a way that won't leave the reader mad at you (probably).
   published: true
+  fake: false
 - title: "Operation: Snakebite"
   datetime: ""
   room: ""
@@ -1027,6 +1033,7 @@
     A ready-to-use setting for role-playing games and fiction with backdrop
     of military espionage-action.
   published: true
+  fake: false
 - title: "Cherry's Chambers"
   datetime: ""
   room: ""
@@ -1039,6 +1046,7 @@
     Cherry's Chambers A ready-to-use setting for role-playing games and
     fiction in a very different kind of dungeon.
   published: true
+  fake: false
 - title: "How to not start a cult"
   datetime: ""
   room: ""
@@ -1060,6 +1068,7 @@
     self-reinforcing spirals of group norms, and share perspectives from
     multiple sources, plus my own experiences."
   published: true
+  fake: false
 - title: "The Comfort Cocoon"
   datetime: ""
   room: ""
@@ -1079,6 +1088,7 @@
     predictable cultural drift. What can we do, without nagging or shaming,
     to make group life worth the trouble?
   published: true
+  fake: false
 - title: "Round and Round the Kumihimo Merry-Go-Round: Exploring the Math, Motion, and Patterns of Circular Weaving"
   datetime: ""
   room: ""
@@ -1093,6 +1103,7 @@
     ancient Japanese braiding technique, get a chance to create their own
     woven patterns, and maybe even see how a LEGO robot can join the fun!
   published: true
+  fake: false
 - title: "Book Swap"
   datetime: ""
   room: ""
@@ -1111,6 +1122,7 @@
     homes or swap them for something in someone else's stack. Everyone is
     welcome, even if you don't have a stack of your own.
   published: true
+  fake: false
 - title: "Old Nerds Drinking LIVE"
   datetime: ""
   room: ""
@@ -1125,6 +1137,7 @@
     talk of things nerdy, share some stories, share some drinks, and
     possibly have some shenanigans. Join us!
   published: true
+  fake: false
 - title: "Beginners Guide to Practical Podcasting"
   datetime: ""
   room: ""
@@ -1572,6 +1585,7 @@
     Short story writers discuss how ideas can be turned into short stories
     that sell for cold, hard cash.
   published: true
+  fake: false
 - title: "The Evolution of Science Fiction"
   datetime: ""
   room: ""
@@ -1718,6 +1732,7 @@
     Authors explain how they come up with characters that are complex,
     believable, and compelling to read about.
   published: true
+  fake: false
 - title: "Poetry Isn't Dead, It's Undead"
   datetime: ""
   room: ""
@@ -2341,6 +2356,7 @@
     devices that make trains run, buildings work, and blinkenlights blinken.
     Come by if you want to see how the other half of programmers live!
   published: true
+  fake: false
 - title: "Bio-Hacking with Infrared Technology: Patching the Body with Heat"
   datetime: ""
   room: ""
@@ -2359,6 +2375,7 @@
     someone managing limited mobility, learn how "passive" heat therapy can
     be a game-changer for your physical well-being.
   published: true
+  fake: false
 - title: "The Anime Music Video Lounge (AMVs)"
   datetime: ""
   room: ""
@@ -2861,6 +2878,7 @@
     Come playtest a new RPG where you will create actors in B-movies. No
     prior knowledge needed, just be creative.
   published: false
+  fake: false
 - title: "Career Navigation Strategies - taking charge of your life"
   datetime: ""
   room: ""
