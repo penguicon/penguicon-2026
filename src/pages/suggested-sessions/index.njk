@@ -13,7 +13,10 @@ permalink: "/suggested-sessions/index.html"
 <p>These are potential session ideas that still need someone to bring them to life. Pick one, click <strong>Run this session</strong>, edit the title and description if you want to, and tell us how to contact you. Instead of a "like" button, we have a "woulattend" button. (Only for those currently registered for Penguicon 2026, please.)</p>
 
 {% if suggestedSchedule.length %}
-<section class="suggested-session-list" aria-label="Suggested sessions" data-expand-target>
+<div class="suggested-session-list__meta">
+  <button class="button button--ghost suggested-session-list__sort" type="button" data-suggested-session-sort>Sort by Wouldattend</button>
+</div>
+<section class="suggested-session-list" aria-label="Suggested sessions" data-expand-target data-suggested-session-list>
   {% for item in suggestedSchedule %}
   {% set tagList = item.tags | asArray %}
   {% set sessionId = item | suggestedSessionId %}

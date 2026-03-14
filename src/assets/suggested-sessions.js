@@ -1,7 +1,8 @@
 (() => {
   const recordsScript = document.querySelector("[data-suggested-session-records]");
+  const list = document.querySelector("[data-suggested-session-list]");
   const panel = document.querySelector("[data-suggested-session-panel]");
-  const form = document.querySelector("[data-suggested-session-form]");
+  const sortButton = document.querySelector("[data-suggested-session-sort]");
   const titleInput = document.querySelector("[data-suggested-session-title]");
   const descriptionInput = document.querySelector("[data-suggested-session-description]");
   const tagsInput = document.querySelector("[data-suggested-session-tags]");
@@ -14,8 +15,8 @@
 
   if (
     !(recordsScript instanceof HTMLScriptElement)
+    || !(list instanceof HTMLElement)
     || !(panel instanceof HTMLElement)
-    || !(form instanceof HTMLFormElement)
     || !(titleInput instanceof HTMLInputElement)
     || !(descriptionInput instanceof HTMLTextAreaElement)
     || !(tagsInput instanceof HTMLInputElement)
@@ -39,12 +40,13 @@
 
   if (!records.length) return;
 
-  const buttons = Array.from(document.querySelectorAll("[data-suggested-session-select]"))
+  const buttons = Array.from(list.querySelectorAll("[data-suggested-session-select]"))
     .filter((button) => button instanceof HTMLButtonElement);
   if (!buttons.length) return;
 
-  const sessionItems = Array.from(document.querySelectorAll("[data-suggested-session-item]"))
+  const sessionItems = Array.from(list.querySelectorAll("[data-suggested-session-item]"))
     .filter((item) => item instanceof HTMLElement);
+  if (records.length !== sessionItems.length) return;
 
   const toStringValue = (value) => {
     if (value == null) return "";
@@ -68,29 +70,117 @@
       .replace(/^-+|-+$/g, "");
   };
 
-  const setSelectedState = (index) => {
+  const getRandomInteger = (maxExclusive) => {
+    if (!Number.isInteger(maxExclusive) || maxExclusive <= 0) return 0;
+    if (typeof window !== "undefined" && window.crypto && typeof window.crypto.getRandomValues === "function") {
+      const values = new Uint32Array(1);
+      window.crypto.getRandomValues(values);
+      return Math.floor((values[0] / 4294967296) * maxExclusive);
+    }
+    return Math.floor(Math.random() * maxExclusive);
+  };
+
+  const shuffleArray = (items) => {
+    const next = items.slice();
+    for (let index = next.length - 1; index > 0; index -= 1) {
+      const swapIndex = getRandomInteger(index + 1);
+      const current = next[index];
+      next[index] = next[swapIndex];
+      next[swapIndex] = current;
+    }
+    return next;
+  };
+
+  const normalizeSessionId = (value) => {
+    return toStringValue(value).toLowerCase();
+  };
+
+  const getNumericDatasetValue = (item, key) => {
+    const raw = item.dataset[key];
+    const parsed = Number.parseInt(raw || "", 10);
+    if (!Number.isFinite(parsed)) return 0;
+    return parsed;
+  };
+
+  const recordBySessionId = new Map();
+  const itemBySessionId = new Map();
+  const buttonBySessionId = new Map();
+
+  sessionItems.forEach((item, index) => {
+    const fallbackSessionId = `suggested-session-${index}`;
+    const sessionId = normalizeSessionId(item.dataset.sessionId) || fallbackSessionId;
+    item.dataset.sessionId = sessionId;
+    item.dataset.randomOrder = "0";
+    item.dataset.wouldattendCount = "0";
+    itemBySessionId.set(sessionId, item);
+
+    const record = records[index];
+    if (record && typeof record === "object") {
+      recordBySessionId.set(sessionId, record);
+    }
+
+    const button = item.querySelector("[data-suggested-session-select]");
+    if (button instanceof HTMLButtonElement) {
+      button.dataset.sessionId = sessionId;
+      buttonBySessionId.set(sessionId, button);
+    }
+  });
+
+  if (!recordBySessionId.size || !buttonBySessionId.size) return;
+
+  const shuffledItems = shuffleArray(sessionItems);
+  shuffledItems.forEach((item, index) => {
+    item.dataset.randomOrder = String(index);
+  });
+
+  let selectedSessionId = "";
+  let sortMode = "random";
+
+  const movePanelAfterSelectedItem = () => {
+    if (!selectedSessionId) return;
+    const selectedItem = itemBySessionId.get(selectedSessionId);
+    if (!(selectedItem instanceof HTMLElement)) return;
+    selectedItem.insertAdjacentElement("afterend", panel);
+  };
+
+  const applyCurrentOrder = () => {
+    const orderedItems = sessionItems.slice().sort((leftItem, rightItem) => {
+      if (sortMode === "wouldattend") {
+        const countDifference = getNumericDatasetValue(rightItem, "wouldattendCount")
+          - getNumericDatasetValue(leftItem, "wouldattendCount");
+        if (countDifference !== 0) return countDifference;
+      }
+      return getNumericDatasetValue(leftItem, "randomOrder")
+        - getNumericDatasetValue(rightItem, "randomOrder");
+    });
+
+    const fragment = document.createDocumentFragment();
+    orderedItems.forEach((item) => {
+      fragment.appendChild(item);
+    });
+    list.appendChild(fragment);
+    movePanelAfterSelectedItem();
+  };
+
+  const setSelectedState = (sessionId) => {
     buttons.forEach((button) => {
-      const buttonIndex = Number.parseInt(button.dataset.suggestedSessionIndex || "", 10);
-      const selected = buttonIndex === index;
-      button.setAttribute("aria-pressed", selected ? "true" : "false");
+      const buttonSessionId = normalizeSessionId(button.dataset.sessionId);
+      button.setAttribute("aria-pressed", buttonSessionId === sessionId ? "true" : "false");
     });
 
     sessionItems.forEach((item) => {
-      const itemIndex = Number.parseInt(item.dataset.suggestedSessionIndex || "", 10);
-      item.classList.toggle("is-selected", itemIndex === index);
+      const itemSessionId = normalizeSessionId(item.dataset.sessionId);
+      item.classList.toggle("is-selected", itemSessionId === sessionId);
     });
   };
 
-  const selectSession = (index) => {
-    if (!Number.isInteger(index)) return;
-    if (index < 0 || index >= records.length) return;
+  const selectSession = (sessionId) => {
+    const normalizedSessionId = normalizeSessionId(sessionId);
+    if (!normalizedSessionId) return;
 
-    const record = records[index];
+    const record = recordBySessionId.get(normalizedSessionId);
     if (!record || typeof record !== "object") return;
-    const selectedItem = sessionItems.find((item) => {
-      const itemIndex = Number.parseInt(item.dataset.suggestedSessionIndex || "", 10);
-      return itemIndex === index;
-    });
+    const selectedItem = itemBySessionId.get(normalizedSessionId);
     if (!(selectedItem instanceof HTMLElement)) return;
 
     const title = toStringValue(record.title);
@@ -105,9 +195,10 @@
     sourceInput.value = window.location.pathname || "/suggested-sessions/";
     originalTitleInput.value = title;
     originalDescriptionInput.value = description;
-    selectedItem.insertAdjacentElement("afterend", panel);
+    selectedSessionId = normalizedSessionId;
+    movePanelAfterSelectedItem();
     panel.hidden = false;
-    setSelectedState(index);
+    setSelectedState(normalizedSessionId);
 
     if (!nameInput.value.trim()) {
       nameInput.focus();
@@ -116,10 +207,35 @@
 
   buttons.forEach((button) => {
     button.addEventListener("click", () => {
-      const index = Number.parseInt(button.dataset.suggestedSessionIndex || "", 10);
-      selectSession(index);
+      const sessionId = normalizeSessionId(button.dataset.sessionId);
+      selectSession(sessionId);
     });
   });
+
+  if (sortButton instanceof HTMLButtonElement) {
+    sortButton.addEventListener("click", () => {
+      sortMode = "wouldattend";
+      applyCurrentOrder();
+    });
+  }
+
+  window.addEventListener("wouldattend:countchange", (event) => {
+    if (!(event instanceof CustomEvent)) return;
+    const sessionId = normalizeSessionId(event.detail?.sessionId);
+    if (!sessionId) return;
+    const item = itemBySessionId.get(sessionId);
+    if (!(item instanceof HTMLElement)) return;
+
+    const count = Number(event.detail?.count);
+    const normalizedCount = Number.isFinite(count) ? Math.max(0, Math.floor(count)) : 0;
+    item.dataset.wouldattendCount = String(normalizedCount);
+
+    if (sortMode === "wouldattend") {
+      applyCurrentOrder();
+    }
+  });
+
+  applyCurrentOrder();
 })();
 
 (() => {
@@ -430,11 +546,18 @@
   if (!buttonBySessionId.size) return;
 
   const setCount = (sessionId, nextValue) => {
-    const countElement = countBySessionId.get(sessionId);
-    if (!(countElement instanceof HTMLElement)) return;
     const parsed = Number(nextValue);
     const normalizedCount = Number.isFinite(parsed) ? Math.max(0, Math.floor(parsed)) : 0;
-    countElement.textContent = String(normalizedCount);
+    const countElement = countBySessionId.get(sessionId);
+    if (countElement instanceof HTMLElement) {
+      countElement.textContent = String(normalizedCount);
+    }
+    window.dispatchEvent(new CustomEvent("wouldattend:countchange", {
+      detail: {
+        sessionId,
+        count: normalizedCount,
+      },
+    }));
   };
 
   const setVotedState = (sessionId, voted) => {

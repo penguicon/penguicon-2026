@@ -1102,7 +1102,16 @@ h3:focus-within .heading-anchor {
 
 .page-suggested-sessions .suggested-session-list__meta {
   margin: 0.9rem 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
   color: var(--muted-color);
+  font-family: var(--font-human);
+}
+
+.page-suggested-sessions .suggested-session-list__sort {
+  min-width: 0;
   font-family: var(--font-human);
 }
 
