@@ -30,4 +30,4 @@ I also recommend anyone who is interested in room parties to join the ConCom mee
 
 # Request Form
 
-__UPDATE:__ [Please fill out this form if you have any kind of special request for your room this year at Penguicon.  Want to be on a quiet floor, need a roll out bed, want to throw a room party?  This is your form!](https://docs.google.com/forms/d/12UdWH5f_gPI0Wp-nh-h9l-79sc6sThzlRER4t2MPznw/viewform?edit_requested=true)
+__UPDATE:__ [Please fill out this form](https://docs.google.com/forms/d/12UdWH5f_gPI0Wp-nh-h9l-79sc6sThzlRER4t2MPznw/viewform?edit_requested=true) if you have any kind of special request for your room this year at Penguicon.  Want to be on a quiet floor, need a roll out bed, want to throw a room party?  This is your form!
