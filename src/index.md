@@ -94,5 +94,12 @@ If you enjoy thoughtful conversations, hands-on making, and communities that val
         </a>
       </figure>
     </div>
+    <h3 class="goh__subtitle">Guest Of Honor Emeritus</h3>
+    <div class="goh__grid">
+      <figure class="goh__card">
+        <img class="goh__image" src="/assets/images/gohs/Eric_S_Raymond.png" alt="Eric S. Raymond" loading="lazy" />
+        <figcaption class="goh__name">Eric S. Raymond</figcaption>
+      </figure>
+    </div>
   </div>
 </section>
