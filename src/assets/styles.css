@@ -1044,6 +1044,37 @@ h3:focus-within .heading-anchor {
   gap: 1.2rem;
 }
 
+.page-schedule .schedule-live-callout {
+  margin: -0.25rem 0 1.4rem;
+}
+
+.page-schedule .schedule-live-callout a {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(255, 41, 117, 0.5);
+  border-radius: 14px;
+  background:
+    linear-gradient(135deg, rgba(255, 41, 117, 0.16) 0%, rgba(0, 243, 255, 0.12) 100%),
+    rgba(10, 12, 22, 0.75);
+  box-shadow: inset 0 0 12px rgba(255, 41, 117, 0.08), 0 0 20px rgba(0, 243, 255, 0.08);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.3vw, 1.25rem);
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-wrap: balance;
+}
+
+.page-schedule .schedule-live-callout a::after {
+  display: none;
+}
+
+.page-schedule .schedule-live-callout a:hover,
+.page-schedule .schedule-live-callout a:focus {
+  border-color: rgba(0, 243, 255, 0.55);
+  box-shadow: inset 0 0 12px rgba(255, 41, 117, 0.12), 0 0 24px rgba(0, 243, 255, 0.14);
+}
+
 .page-schedule .schedule-list.is-collapsed {
   gap: 0.8rem;
 }

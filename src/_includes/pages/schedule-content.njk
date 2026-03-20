@@ -5,6 +5,11 @@
   {% set scheduleTitle = "Schedule for presenter " ~ presetParticipant %}
 {% endif %}
 <h1>{{ scheduleTitle }}</h1>
+{% if not presetTag and not presetParticipant %}
+<p class="schedule-live-callout">
+  <a href="https://penguicon2026.sched.com/list/simple"><strong>The schedule is now live on Sched with days and times!</strong></a>
+</p>
+{% endif %}
 
 {% set visibleSchedule = schedule | excludeFake %}
 <section class="schedule-list" data-expand-target>
