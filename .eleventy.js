@@ -598,7 +598,7 @@ module.exports = function (eleventyConfig) {
    * @param {{ getAll: () => unknown[] }} collectionApi
    * @returns {unknown[]}
    */
-  const getRawScheduleData = (collectionApi) => {
+  const getLocalScheduleData = (collectionApi) => {
     const items = typeof collectionApi?.getAll === "function" ? collectionApi.getAll() : [];
     for (const item of items) {
       const schedule = item?.data?.schedule;
@@ -611,8 +611,21 @@ module.exports = function (eleventyConfig) {
    * @param {{ getAll: () => unknown[] }} collectionApi
    * @returns {unknown[]}
    */
+  const getLiveScheduleData = (collectionApi) => {
+    const items = typeof collectionApi?.getAll === "function" ? collectionApi.getAll() : [];
+    for (const item of items) {
+      const liveSchedule = item?.data?.liveScheduleData?.items;
+      if (Array.isArray(liveSchedule)) return liveSchedule;
+    }
+    return [];
+  };
+
+  /**
+   * @param {{ getAll: () => unknown[] }} collectionApi
+   * @returns {unknown[]}
+   */
   const getScheduleData = (collectionApi) => {
-    return excludeFakeEntries(getRawScheduleData(collectionApi));
+    return excludeFakeEntries(getLiveScheduleData(collectionApi));
   };
 
   /**
@@ -620,7 +633,7 @@ module.exports = function (eleventyConfig) {
    * @returns {unknown[]}
    */
   const getSuggestedScheduleData = (collectionApi) => {
-    return includeFakeEntries(getRawScheduleData(collectionApi));
+    return includeFakeEntries(getLocalScheduleData(collectionApi));
   };
 
   eleventyConfig.addCollection("scheduleTags", (collectionApi) => {

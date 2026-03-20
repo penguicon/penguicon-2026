@@ -12,6 +12,7 @@
 {% endif %}
 
 {% set visibleSchedule = schedule | excludeFake %}
+{% set renderedCount = 0 %}
 <section class="schedule-list" data-expand-target>
   {% for item in visibleSchedule %}
   {% set tagList = item.tags | asArray %}
@@ -19,6 +20,7 @@
   {% set matchesTag = (not presetTag) or (tagList | includesValue(presetTag)) %}
   {% set matchesParticipant = (not presetParticipant) or (participantList | includesValue(presetParticipant)) %}
   {% if matchesTag and matchesParticipant %}
+    {% set renderedCount = renderedCount + 1 %}
     <article class="schedule-item" data-filter-item data-tags="{{ tagList | safeJson }}" data-participants="{{ participantList | safeJson }}">
       <header class="schedule-item__header">
         <h2>{{ item.title }}</h2>
@@ -34,3 +36,9 @@
   {% endif %}
   {% endfor %}
 </section>
+{% if renderedCount == 0 %}
+<section class="panel">
+  <p>No schedule sessions match this view right now.</p>
+  <p>This page reflects what's currently on Sched. You can <a href="{{ liveScheduleData.listUrl }}">go directly to Sched</a> to make your own custom itinerary!</p>
+</section>
+{% endif %}

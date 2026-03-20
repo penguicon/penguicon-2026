@@ -1,128 +1,15 @@
 ---
 layout: layouts/edit-base.njk
 title: "Edit Schedule"
-description: "Create or update schedule items."
+description: "The site schedule is pulled directly from Sched."
 permalink: "/edit-schedule/index.html"
 bodyClass: "page-edit-schedule"
 ---
 
 <h1>Edit Schedule</h1>
 
-{% set visibleSchedule = schedule | excludeFake %}
-{% set visibleParticipants = programparticipants | excludeFake %}
 <section class="edit-card" aria-label="Instructions">
-  <p class="edit-meta">Submits a GitLab change that updates <code>src/_data/schedule.yaml</code>.</p>
-  <p class="edit-meta">Existing schedule items: <strong>{{ visibleSchedule | length }}</strong></p>
+  <p class="edit-meta">The public site schedule is pulled directly from Sched during the build process.</p>
+  <p class="edit-meta">Do not edit <code>src/_data/schedule.yaml</code> for public schedule changes.</p>
+  <p class="edit-meta">Make all schedule edits in <a href="https://penguicon2026.sched.com/" rel="noopener noreferrer">Sched</a>, then run a new site build after those changes are saved.</p>
 </section>
-
-<section class="edit-card" aria-label="Schedule form">
-  <noscript>
-    <p class="edit-meta">This editor requires JavaScript.</p>
-  </noscript>
-  <form class="edit-form" name="edit-schedule" method="post" data-edit-form data-edit-target="schedule">
-
-    <div class="edit-field">
-      <label for="schedule-mode">Action</label>
-      <select id="schedule-mode" name="mode">
-        <option value="create">Create new</option>
-        <option value="update" selected>Update existing</option>
-      </select>
-      <p class="edit-help">Switch to “Create new” to start with a blank form.</p>
-	    </div>
-
-	    <div class="edit-field">
-	      <label for="schedule-search">Search</label>
-	      <input id="schedule-search" name="search" type="search" data-edit-search />
-	      <p class="edit-help" data-edit-search-meta></p>
-	    </div>
-
-	    <div class="edit-field">
-	      <label for="schedule-index">Existing schedule item</label>
-	      <select id="schedule-index" name="index">
-	        <option value="">Select an item…</option>
-	      </select>
-	    </div>
-
-    <div class="edit-field">
-      <label for="schedule-title">Title</label>
-      <input id="schedule-title" name="title" type="text" required />
-    </div>
-
-    <div class="edit-field">
-      <label for="schedule-datetime">Date/time</label>
-      <input id="schedule-datetime" name="datetime" type="text" placeholder="YYYY-MM-DD HH:MM" />
-    </div>
-
-    <div class="edit-field">
-      <label for="schedule-room">Room</label>
-      <input id="schedule-room" name="room" type="text" />
-    </div>
-
-    <div class="edit-field">
-      <label for="schedule-AV">AV</label>
-      <select id="schedule-AV" name="AV">
-        <option value="yes">yes</option>
-        <option value="no">no</option>
-        <option value="maybe" selected>maybe</option>
-      </select>
-    </div>
-
-	    <div class="edit-field">
-	      <label for="schedule-programparticipants">Program participants</label>
-	      <textarea id="schedule-programparticipants" name="programparticipants" placeholder="One per line (or comma-separated)" data-edit-list-picker="programparticipants"></textarea>
-	    </div>
-
-	    <div class="edit-field">
-	      <label for="schedule-tags">Tags</label>
-	      <textarea id="schedule-tags" name="tags" placeholder="One per line (or comma-separated)" data-edit-list-picker="tags"></textarea>
-	    </div>
-
-    <div class="edit-field">
-      <label for="schedule-description">Description</label>
-      <textarea id="schedule-description" name="description"></textarea>
-    </div>
-
-    <div class="edit-field edit-field--checkbox">
-      <input id="schedule-published" name="published" type="checkbox" />
-      <label for="schedule-published">Published</label>
-    </div>
-
-    <div class="edit-field">
-      <label for="schedule-summary">Change summary</label>
-      <input id="schedule-summary" name="summary" type="text" placeholder="Optional (used in merge request title)" />
-    </div>
-
-	    <div class="edit-field">
-	      <label for="schedule-editToken">Edit token</label>
-	      <input id="schedule-editToken" name="editToken" type="password" required />
-	      <p class="edit-help">Provided by site admin.</p>
-	    </div>
-
-	    <div class="edit-field edit-field--checkbox">
-	      <input id="schedule-rememberToken" name="rememberToken" type="checkbox" />
-	      <label for="schedule-rememberToken">Remember token on this device</label>
-	    </div>
-
-	    <div class="edit-actions">
-	      <button class="edit-button" type="submit">Submit change</button>
-	    </div>
-
-	    <div class="edit-status" data-edit-status aria-live="polite"></div>
-
-	    <script type="application/json" data-edit-options="programparticipants">
-	      [
-	      {% for participant in visibleParticipants %}
-	        {{ participant.name | safeJson | safe }}{% if not loop.last %},{% endif %}
-	      {% endfor %}
-	      ]
-	    </script>
-
-		    <script type="application/json" data-edit-options="tags">
-		      {{ collections.scheduleTags | safeJson | safe }}
-		    </script>
-
-	    <script type="application/json" data-edit-records>
-	      {{ visibleSchedule | safeJson | safe }}
-	    </script>
-	  </form>
-	</section>
