@@ -1,7 +1,11 @@
+const fs = require("node:fs");
 const https = require("node:https");
+const path = require("node:path");
+const yaml = require("js-yaml");
 
 const SCHEDULE_SOURCE_URL = "https://penguicon2026.sched.com/api/session/list";
 const SCHEDULE_LIST_URL = "https://penguicon2026.sched.com/list/simple";
+const LOCAL_SCHEDULE_FALLBACK_PATH = path.join(__dirname, "schedule.yaml");
 
 /**
  * @param {string} value
@@ -94,8 +98,31 @@ const formatSessionDatetime = (startValue, endValue) => {
 /**
  * @returns {string}
  */
+const getSchedApiKey = () => {
+  return String(process.env.SCHED_API_KEY || "").trim();
+};
+
+/**
+ * @returns {boolean}
+ */
+const localScheduleFallbackEnabled = () => {
+  if (getSchedApiKey()) return false;
+
+  const environmentMarkers = [
+    process.env.URL,
+    process.env.DEPLOY_URL,
+    process.env.DEPLOY_PRIME_URL,
+    process.env.CONTEXT,
+  ];
+
+  return environmentMarkers.every((value) => String(value || "").trim().length === 0);
+};
+
+/**
+ * @returns {string}
+ */
 const buildSchedApiUrl = () => {
-  const apiKey = String(process.env.SCHED_API_KEY || "").trim();
+  const apiKey = getSchedApiKey();
   if (!apiKey) {
     throw new Error("Missing required SCHED_API_KEY environment variable for Sched schedule import.");
   }
@@ -199,7 +226,99 @@ const normalizeSession = (rawSession) => {
   };
 };
 
+/**
+ * @param {unknown} value
+ * @returns {string[]}
+ */
+const normalizeStringList = (value) => {
+  if (Array.isArray(value)) {
+    return value
+      .map((item) => String(item || "").trim())
+      .filter(Boolean);
+  }
+
+  const text = String(value || "").trim();
+  return text ? [text] : [];
+};
+
+/**
+ * @param {unknown} rawSession
+ * @returns {{
+ *   title: string,
+ *   datetime: string,
+ *   room: string,
+ *   tags: string[],
+ *   programparticipants: string[],
+ *   description: string
+ * } | null}
+ */
+const normalizeLocalScheduleItem = (rawSession) => {
+  if (!rawSession || typeof rawSession !== "object" || Array.isArray(rawSession)) return null;
+  if (rawSession.fake === true) return null;
+
+  const title = String(rawSession.title || "").trim();
+  if (!title) return null;
+
+  return {
+    title,
+    datetime: String(rawSession.datetime || "").trim(),
+    room: String(rawSession.room || "").trim(),
+    tags: normalizeStringList(rawSession.tags),
+    programparticipants: normalizeStringList(rawSession.programparticipants),
+    description: stripHtml(String(rawSession.description || "").trim()),
+  };
+};
+
+/**
+ * @returns {Promise<{
+ *   items: Array<{
+ *     title: string,
+ *     datetime: string,
+ *     room: string,
+ *     tags: string[],
+ *     programparticipants: string[],
+ *     description: string
+ *   }>,
+ *   listUrl: string,
+ *   sourceUrl: string,
+ *   isFallback: boolean
+ * }>}
+ */
+const loadLocalScheduleFallback = async () => {
+  try {
+    const fileContents = fs.readFileSync(LOCAL_SCHEDULE_FALLBACK_PATH, "utf8");
+    const parsed = yaml.load(fileContents);
+    const items = Array.isArray(parsed)
+      ? parsed
+        .map((session) => normalizeLocalScheduleItem(session))
+        .filter(Boolean)
+      : [];
+
+    console.warn("[liveScheduleData] SCHED_API_KEY is not set. Using local schedule.yaml fallback for local development.");
+
+    return {
+      items,
+      listUrl: SCHEDULE_LIST_URL,
+      sourceUrl: SCHEDULE_SOURCE_URL,
+      isFallback: true,
+    };
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Unknown error.";
+    console.warn(`[liveScheduleData] Failed to load local schedule fallback: ${message}`);
+    return {
+      items: [],
+      listUrl: SCHEDULE_LIST_URL,
+      sourceUrl: SCHEDULE_SOURCE_URL,
+      isFallback: true,
+    };
+  }
+};
+
 module.exports = async () => {
+  if (localScheduleFallbackEnabled()) {
+    return loadLocalScheduleFallback();
+  }
+
   const responseText = await requestText(buildSchedApiUrl());
   const trimmedResponse = responseText.trim();
   if (trimmedResponse.startsWith("ERR:")) {
