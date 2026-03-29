@@ -12,7 +12,7 @@ permalink: "/feedback/index.html"
       <h1 id="feedback-title">Tell us how Penguicon 2026 went</h1>
       <p class="contact__note">This form is for general post-con feedback. Leave your name and email blank if you would rather stay anonymous.</p>
       <p class="contact__note">If you need help with urgent accessibility, safety, or Code of Conduct issues, use the <a href="/contact/">Contact page</a> or the reporting information on the <a href="/coc/">Code of Conduct page</a> instead.</p>
-      <form class="contact__form" name="post-con-feedback-2026" method="POST" action="/feedback/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+      <form class="contact__form" name="post-con-feedback-2026" method="POST" action="/feedback/thanks/" data-netlify="true" netlify-honeypot="bot-field" data-feedback-form>
         <input type="hidden" name="form-name" value="post-con-feedback-2026" />
         <p class="contact__hidden">
           <label>Don't fill this out if you're human: <input name="bot-field" /></label>
@@ -82,7 +82,10 @@ permalink: "/feedback/index.html"
           </label>
         </div>
         <button class="button" type="submit">Send Feedback</button>
+        <p class="contact__note" role="status" aria-live="polite" hidden data-feedback-form-status></p>
       </form>
     </div>
   </div>
 </section>
+
+<script src="/assets/feedback-form.js" defer></script>
